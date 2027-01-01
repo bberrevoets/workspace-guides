@@ -162,7 +162,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <h1>Open Points</h1>
     <p class="lead">Everything in this project that is not finished, not tried or not decided, in one list. Each
       point says what it is, what it waits for and who can act on it.</p>
-    <p class="status">Last updated: <strong>2027-01-01</strong>. Claude keeps this page: a point is added when
+    <p class="status">Last updated: <strong>2027-01-02</strong>. Claude keeps this page: a point is added when
       something is left open, moved when what it waited for has happened, and taken off when it is done or
       dropped. What the extension does and how it is built is in the <a href="../../README.md">README</a>; this
       page holds what is still to do.</p>
@@ -251,7 +251,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
         <span class="sub" id="now-split"></span></div>
       <div class="counter"><span class="label">On the road to the Marketplace</span>
         <span class="value" id="road-n">0</span>
-        <span class="sub">Lists B and C: next is your policy on the publisher's page (OP-07)</span></div>
+        <span class="sub">Lists B and C: your policy is made, next is the check that it fits (OP-07)</span></div>
     </div>
     <div class="filters" role="group" aria-label="Show the points of">
       <span class="label">Who acts</span>
@@ -284,19 +284,21 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
   <section id="grp-C" class="group" aria-labelledby="grp-C-h">
     <h2 id="grp-C-h"><span class="gl">C</span>Release work<span class="gc" data-count="C"></span></h2>
     <p>What has to be in place before the first version goes to the Marketplace, in the order it has to
-      happen: first your policy on the publisher's page (OP-07), then the first release (OP-10), which is also
+      happen: first your policy on the publisher's page (OP-07: made, the check that it fits is next), then the first release (OP-10), which is also
       the proof that the release workflow works (OP-08). The pictures for the Marketplace page are in (OP-09,
       under <a href="#closed-h">Closed</a>).</p>
     <ol class="items" data-group="C">
-      <li data-id="OP-07" data-who="bert" data-since="2027-01-01" data-ask="Is the policy made?"><input type="checkbox" aria-label="OP-07 settled">
-        <div><div class="title"><span class="n">OP-07</span><span class="text">Tell the Marketplace that this repository may publish</span></div>
+      <li data-id="OP-07" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-07 settled">
+        <div><div class="title"><span class="n">OP-07</span><span class="text">The Marketplace policy is made: check that it fits</span></div>
           <div class="why"><b>What</b>Publishing without a stored password is called Trusted Publishing: on the
             page of your publisher, BerrevoetsSystems, you tell the Marketplace once that a named workflow in
             this GitHub repository may publish for you. Git Info Extension is published that way. Only you can
-            do this: it needs your login on the publisher's page. The workflow it names is written (OP-08),
-            so this is the next step on the road.</div>
-          <div class="why"><b>How</b>Open the publisher's page (the link below) and sign in. Open the publisher
-            <strong>BerrevoetsSystems</strong>, choose <strong>Trusted Publishing</strong>, open <strong>Create</strong> and fill in:
+            do this: it needs your login on the publisher's page. <strong>You made the policy on 2027-01-02</strong>
+            ("Created the policy OP-07"). What is left is Claude's: the check that it fits. That check is a run
+            of the release workflow started by hand, and GitHub only offers it once the workflow is in
+            <code>main</code>, so it waits for pull request 12 to be merged.</div>
+          <div class="why"><b>What you filled in</b>On the publisher's page, under the publisher
+            <strong>BerrevoetsSystems</strong>, <strong>Trusted Publishing</strong>, <strong>Create</strong>:
             <table class="fill">
               <tr><th>Policy name</th><td><code>Workspace Guides release</code></td><td>Any name: it is only a label</td></tr>
               <tr><th>Repository owner</th><td><code>bberrevoets</code></td><td>Your GitHub login, letter for letter</td></tr>
@@ -304,11 +306,11 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
               <tr><th>Workflow</th><td><code>release.yml</code></td><td>The file name only</td></tr>
               <tr><th>Environment</th><td>leave empty</td><td>The workflow uses none</td></tr>
             </table>
-            Then choose <strong>Create</strong>, and tell Claude. Claude starts the workflow by hand: that run signs in to
-            the Marketplace, publishes nothing, and shows whether the policy fits.</div>
+            Claude starts the workflow by hand: that run signs in to the Marketplace, publishes nothing, and
+            shows whether the policy fits. If it does not, one of these five values differs.</div>
           <div class="why"><b>Done when</b>The sign-in check of the workflow is green.</div>
           <div class="why"><b>More</b><a href="https://marketplace.visualstudio.com/manage">The publisher's page</a></div>
-          <div class="meta"><span class="chip who">You</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+          <div class="meta"><span class="chip who">Claude, after the merge of pull request 12</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
       <li data-id="OP-08" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-08 settled">
         <div><div class="title"><span class="n">OP-08</span><span class="text">The release workflow: written, not used yet</span></div>
           <div class="why"><b>What</b>A script that GitHub runs when a version is released. Claude wrote it on
