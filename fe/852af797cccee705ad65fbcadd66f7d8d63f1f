@@ -1,0 +1,23 @@
+AGENTS.md
+  s_95c0d9b77b55ad::t_a3d5c9a2c737f1 151-157
+.vscode/settings.json
+  s_95c0d9b77b55ad::t_bbe64961370d1c 1-6
+CHANGELOG.md
+  s_95c0d9b77b55ad::t_0777cdaa4ad17d 30-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fe852af797cccee705ad65fbcadd66f7d8d63f1f",
+  "prompts": {},
+  "sessions": {
+    "s_95c0d9b77b55ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "854ed12f-4c34-49fd-ad8e-c7f66ecf6135",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
