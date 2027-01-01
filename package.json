@@ -2,7 +2,7 @@
   "name": "workspace-guides",
   "displayName": "Workspace Guides",
   "description": "Open the interactive HTML guides that live in your project in a VS Code tab. Ticks and answers are stored as text next to the guide, so they can go into git.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "BerrevoetsSystems",
   "icon": "media/icon.png",
   "private": true,
@@ -130,14 +130,14 @@
       "explorer/context": [
         {
           "command": "workspaceGuides.openFile",
-          "when": "resourceExtname == .html || resourceExtname == .htm",
+          "when": "resourceExtname =~ /^\\.html?$/i",
           "group": "navigation@9"
         }
       ],
       "editor/title": [
         {
           "command": "workspaceGuides.openFile",
-          "when": "resourceExtname == .html || resourceExtname == .htm",
+          "when": "resourceExtname =~ /^\\.html?$/i",
           "group": "navigation"
         },
         {
@@ -205,7 +205,7 @@
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test \"out/test/unit/**/*.test.js\"",
     "test:integration": "npm run compile && node out/test/integration/runTest.js",
-    "package": "vsce package --out build/",
+    "package": "node -e \"require('fs').mkdirSync('build', { recursive: true })\" && vsce package --out build/",
     "vscode:prepublish": "npm run compile",
     "icon": "node tools/make-icon.js",
     "playground": "node tools/playground.js"

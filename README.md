@@ -9,7 +9,7 @@ A guide here is an ordinary, standalone HTML page: a check list, a test procedur
 manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
 Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
 
-**State:** version 0.3.0 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
+**State:** version 0.3.1 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
 
 ## What it does
 
@@ -31,7 +31,7 @@ Markdown file shows plain text. Workspace Guides shows the same page inside VS C
 
 | You want to | Do this |
 | --- | --- |
-| Open a guide | Click it in the **Guides** view, or right-click any `.html` file and choose **Open as Guide** |
+| Open a guide | Click it in the **Guides** view, or right-click any `.html` or `.htm` file (also `.HTML`) and choose **Open as Guide** |
 | Pick a guide by name | `Ctrl+Shift+P`, **Workspace Guides: Open Guide...** |
 | Reload the guide | `Ctrl+R` in its tab (`Cmd+R` on a Mac), or the reload button in the tab's title bar |
 | Search in the guide | `Ctrl+F` in its tab |
@@ -128,7 +128,7 @@ Until it is in the Marketplace the extension is one file, `workspace-guides-<ver
 ```sh
 npm install
 npm run package
-code --install-extension build/workspace-guides-0.3.0.vsix
+code --install-extension build/workspace-guides-0.3.1.vsix
 ```
 
 Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.
@@ -178,6 +178,11 @@ Not done yet, and all of it is needed first:
 - Publishing without a stored token: a *Trusted Publishing* policy for this repository on the publisher's page
   (<https://marketplace.visualstudio.com/manage>) and a release workflow that runs `npx @vscode/vsce publish --oidc`.
   The checkout in that workflow needs Git LFS, because the icon is an LFS file.
+  A stored token (a personal access token) is no way around this. Publishing needs the kind of token that counts for
+  "all accessible organizations", which Microsoft calls a global token, and its
+  [publishing page](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) says that those
+  are retired on 27 January 2027; the Azure DevOps blog adds that they stop working after that date. Read on
+  2027-01-01, in the page's version of 2026-12-15. The date has moved once, from 1 December 2026.
 - Screenshots in this README. The Marketplace fetches a README's pictures from GitHub, which works now that the
   repository is public: the icon, a file in Git LFS, already comes through that way.
 - `"private": true` out of `package.json`, as the last step.
@@ -193,6 +198,8 @@ repository is public, both since 2027-01-01.
 ## Conventions
 
 - **Branching:** GitHub Flow. `main` is protected and accepts changes only through pull requests.
+- **Checks:** GitHub builds and tests every pull request on Linux and on Windows ([ci.yml](.github/workflows/ci.yml)):
+  the unit tests, the Markdown check and the package. Both must be green before a pull request can merge.
 - **Markdown:** linted with `markdownlint-cli2`, 180 character limit.
 
   ```sh

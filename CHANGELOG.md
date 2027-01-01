@@ -53,6 +53,13 @@ Author: *Claude*
   a name that a removed one left reserved, and nothing holds a name until the first release, so the search is
   repeated just before it. `AGENTS.md` has the result and how to search, the README lists the repeat under *Before a
   Marketplace release*, and OP-01 is under "Closed" on the open-points page.
+- **Documents only: publishing with a stored token ends on 27 January 2027** (2027-01-01, Bert: "perform all open
+  points in list A"; this is OP-02). The hand-over had the date from a helper program and nobody had checked it.
+  Claude read Microsoft's publishing page itself (its version of 2026-12-15): "On January 27, 2027, global Personal
+  Access Tokens (PATs) in Azure DevOps are retired." A token for publishing has to be such a global one ("All
+  accessible organizations"). The Azure DevOps blog post the page links to says that the tokens stop working after
+  that date, and that the date was moved from 1 December 2026. So the hand-over was right, and the plan stays to
+  publish without a token (Trusted Publishing). The README has it under *Before a Marketplace release*.
 - **The repository is public** (2027-01-01, Bert's answer to open point OP-06: "Public from now"; until then his
   choice was "private until the release"). Other developers can read the code and report a fault, and the
   Marketplace can fetch the README's pictures from GitHub. A public repository shows its whole history, so Claude
@@ -70,6 +77,24 @@ Author: *Claude*
 ### Fixed
 
 Author: *Claude*
+
+- **0.3.1, development only: `npm run package` works in a fresh copy of the repository** (2027-01-01). The command
+  told the packaging tool to write into `build/`, a folder that is not in git. Without the folder the tool stopped
+  with an error on Linux, and on Windows it wrote the package as a file named `build`, with no ending. On Bert's PC
+  the folder had existed since the first build, so it never showed there; the README's *Installing* steps failed for
+  anybody who started from a fresh clone. Found by the first run of the new checks on GitHub (below). The command
+  now makes the folder first; tried in a fresh copy on Windows and by GitHub on both systems.
+
+- **0.3.1: "Open as Guide" shows for a file named `.HTML` too** (2027-01-01, Bert: "perform all open points in list
+  A"; this is OP-04). The entry in the right-click menu of the Explorer, and the button in the title bar of an editor,
+  showed only for a name that ends in `.html` or `.htm` in small letters: the condition in `package.json` compared
+  the ending letter for letter. A file named `Manual.HTML` got no entry, although the Guides list finds such a file
+  since 0.2.1. The condition is now a pattern that ignores case (`resourceExtname =~ /^\.html?$/i`), so every
+  spelling of the two endings counts and nothing else (`.xhtml`, `.html5`). A new unit test takes the pattern out of
+  `package.json` and tries it on both kinds; a second one checks that the icon is a real PNG and not the pointer file
+  of a checkout without Git LFS. 57 unit tests and the 9 checks in the test copy of VS Code pass. Installed on
+  PCKantoor as 0.3.1. **Seen by Bert on PCKantoor (2027-01-01):** on a file named `Manual.HTML` the entry is in the
+  right-click menu and the button is in the editor's title bar ("Yes, it shows and the button works.").
 
 - **0.2.1: the Guides list finds guides in a folder spelled `Docs/guides`** (2027-01-01, Bert: "weatherstation does
   not see the guides"; WeatherMonitor keeps its seven guides in `Docs/guides`, with a capital D). VS Code's file
@@ -96,6 +121,15 @@ Author: *Claude*
 ### Added
 
 Author: *Claude*
+
+- **GitHub checks every pull request by itself** (2027-01-01, Bert: "perform all open points in list A"; this is
+  OP-03). Until now the tests ran only when Claude ran them. The new workflow `.github/workflows/ci.yml`, a script
+  that GitHub runs, does the same on a Linux and on a Windows machine for every pull request to `main`, and for
+  `main` after a merge: install, build, the unit tests, the Markdown check, the package, and a look whether the
+  package is where the README says. The ruleset "Protect main" now asks for both checks (`test (ubuntu-latest)`,
+  `test (windows-latest)`): a pull request cannot merge until both are green. It is the first time the unit tests
+  ran on Linux: all 57 pass there. The first run also found a fault, in the package command (above, under Fixed).
+  Not part of it: the window test, which needs a screen (offered as OP-25 on the open-points page).
 
 - **The MIT licence** (2027-01-01, Bert's answer to open point OP-05: "MIT"). A licence says what others may do with
   the code; without one nobody may use or copy it. New: the file `LICENSE`, worded as in Bert's Git Info Extension
