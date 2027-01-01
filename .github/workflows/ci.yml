@@ -1,0 +1,49 @@
+# Checks every pull request to main, and main itself after a merge.
+# On Linux and on Windows: install, build, unit tests, the Markdown check, and the package.
+# Not here: the window test (npm run test:integration). It needs a screen, and it stays a test to run by hand.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # The ruleset "Protect main" asks for both checks by name: "test (ubuntu-latest)" and "test (windows-latest)".
+  # After renaming this job or changing the list of systems, change the ruleset too, or no pull request can merge.
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout, with the files in Git LFS (the icon)
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      # Node 22 is the oldest version the project supports (README, Developing).
+      - name: Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build and unit tests
+        run: npm test
+
+      # The version is fixed here because markdownlint-cli2 is not one of the project's development tools.
+      - name: Markdown check
+        run: npx --yes markdownlint-cli2@0.22.1 "**/*.md"
+
+      - name: Package
+        run: npm run package
