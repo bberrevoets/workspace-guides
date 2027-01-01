@@ -8,6 +8,8 @@ out/test/**
 **/*.map
 **/*.ts
 test-fixtures/**
+# The project's own guides (the open-points page): for the people who work on the extension, not for its users
+docs/**
 build/**
 node_modules/**
 tsconfig.json
