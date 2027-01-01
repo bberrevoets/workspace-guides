@@ -32,7 +32,12 @@ Author: *Claude*
   `test-fixtures/` as guides of this workspace. They store something as soon as they load, so opening one wrote an
   answers file into the fixtures, which the integration test then copied and started from. `.vscode/settings.json`
   now sets `workspaceGuides.exclude` to the default folders plus `test-fixtures`. Bert looked at the Guides view
-  afterwards: "yes, the sample guides are gone". `F5` still opens the real fixtures folder and can write there.
+  afterwards: "yes, the sample guides are gone". `F5` still opened the real fixtures folder then: the next point.
+- **Development only, not in the package: `F5` opens a throw-away copy of the sample guides** (2027-01-01, Bert:
+  "let F5 open a throw-away copy too"). The launch configuration *Run Extension* opened the real
+  `test-fixtures/workspace`, so trying the sample guides there wrote answers files into the fixtures. It now runs
+  `npm run playground` first (new `tools/playground.js`), which makes `build/playground` a fresh copy of the
+  fixtures, and opens that. Every `F5` starts from the sample guides as they are in git.
 
 ### Fixed
 

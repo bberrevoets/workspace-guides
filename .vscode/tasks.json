@@ -7,6 +7,13 @@
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": "$tsc",
       "label": "npm: compile"
+    },
+    {
+      "type": "npm",
+      "script": "playground",
+      "dependsOn": "npm: compile",
+      "problemMatcher": [],
+      "label": "npm: playground"
     }
   ]
 }
