@@ -179,7 +179,7 @@ npx markdownlint-cli2 "**/*.md"
   in `package.json` (0.3.1). `==` compares letter for letter, so `Manual.HTML` got no "Open as Guide". In the JSON
   file the backslash is written twice; VS Code supports the flags `i`, `s`, `m` and `u`. No test can open a menu:
   `manifest.test.ts` takes the pattern out of the manifest and tries it on the spellings, and the menu itself is for
-  Bert to look at.
+  a person to look at (Bert saw it with 0.3.1 on a file named `Manual.HTML`: "Yes, it shows and the button works.").
 - **The Guides list's file watcher keeps its lower-case pattern** (`**/*.{html,htm}` in `guideTree.ts`). On Windows
   it reports a new `Fresh-B.HTML` and `Fresh-C.Htm` all the same (tried 2027-01-01 in the test copy of VS Code, next
   to a pattern with character sets: both saw the same four files). Not tried on Linux: that is part of OP-11.

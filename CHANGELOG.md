@@ -93,7 +93,8 @@ Author: *Claude*
   spelling of the two endings counts and nothing else (`.xhtml`, `.html5`). A new unit test takes the pattern out of
   `package.json` and tries it on both kinds; a second one checks that the icon is a real PNG and not the pointer file
   of a checkout without Git LFS. 57 unit tests and the 9 checks in the test copy of VS Code pass. Installed on
-  PCKantoor as 0.3.1; whether the entry shows is for Bert to try, on `build/try-op-04/Manual.HTML`.
+  PCKantoor as 0.3.1. **Seen by Bert on PCKantoor (2027-01-01):** on a file named `Manual.HTML` the entry is in the
+  right-click menu and the button is in the editor's title bar ("Yes, it shows and the button works.").
 
 - **0.2.1: the Guides list finds guides in a folder spelled `Docs/guides`** (2027-01-01, Bert: "weatherstation does
   not see the guides"; WeatherMonitor keeps its seven guides in `Docs/guides`, with a capital D). VS Code's file

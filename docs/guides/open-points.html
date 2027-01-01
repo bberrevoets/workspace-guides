@@ -265,21 +265,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-A" class="group" aria-labelledby="grp-A-h">
     <h2 id="grp-A-h"><span class="gl">A</span>Can be done now<span class="gc" data-count="A"></span></h2>
-    <p>Nothing has to be decided or to happen first. What is here now is yours: a try-out of something Claude
-      built.</p>
+    <p>Nothing has to be decided or to happen first: say which one to start.</p>
     <ol class="items" data-group="A">
-      <li data-id="OP-04" data-who="bert" data-since="2027-01-01" data-ask="Does the entry show?"><input type="checkbox" aria-label="OP-04 settled">
-        <div><div class="title"><span class="n">OP-04</span><span class="text">Try "Open as Guide" on a file named <code>.HTML</code> in capitals</span></div>
-          <div class="why"><b>What</b>Right-clicking an HTML file showed "Open as Guide" only when its name ended
-            in <code>.html</code> or <code>.htm</code> in small letters. Claude changed that on 2027-01-01:
-            version 0.3.1 counts every spelling of the two endings, and it is installed on PCKantoor. The tests
-            pass, but no test can open a menu: that it really shows is yours to see.</div>
-          <div class="why"><b>How</b>Reload the window first (<code>Ctrl+Shift+P</code>, "Reload Window"). In the
-            Explorer of this project, open the folder <code>build/try-op-04</code>, right-click
-            <code>Manual.HTML</code> and look for "Open as Guide". Then open that file as text and look for the
-            same button at the top right of the editor.</div>
-          <div class="why"><b>Done when</b>You saw the entry on that file, and said so.</div>
-          <div class="meta"><span class="chip who">You</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
 
@@ -499,6 +486,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-04</span>"Open as Guide" was missing for a file named <code>.HTML</code> in capitals</div>
+          <div class="why">Done 2027-01-01, on Bert's word ("perform all open points in list A"). The rule in <code>package.json</code> compared the file ending letter for letter; since version 0.3.1 it ignores upper and lower case, so every spelling of <code>.html</code> and <code>.htm</code> counts. A new unit test tries the rule on the spellings. Bert tried it on PCKantoor with a file named <code>Manual.HTML</code>, in the right-click menu and with the button in the editor: "Yes, it shows and the button works."</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-03</span>Let GitHub check every pull request by itself</div>
           <div class="why">Done 2027-01-01, on Bert's word ("perform all open points in list A"). A workflow, a script that GitHub runs, now builds the extension, runs the unit tests and the Markdown check and makes the package, on a Linux and on a Windows machine, for every pull request. Pull request 11 shows both checks green, and the ruleset "Protect main" asks for them: nothing merges until both pass. Its first run found a fault: <code>npm run package</code> failed in a fresh copy of the repository, because the folder <code>build</code> is not in git. That is repaired. The window test is not part of the checks: offered as OP-25.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-02</span>Check the date on which publishing with a stored token ends</div>
