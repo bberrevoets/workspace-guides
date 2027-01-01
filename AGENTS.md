@@ -10,7 +10,8 @@ alone does not tell you.
 - **Company:** Berrevoets Systems
 - **Author:** Bert Berrevoets
 - **Contact:** <bert@berrevoets.net>
-- **Remote:** <https://github.com/bberrevoets/workspace-guides> (private)
+- **Remote:** <https://github.com/bberrevoets/workspace-guides> (public since 2027-01-01)
+- **Licence:** MIT ([LICENSE](LICENSE), and `license` in `package.json`)
 
 ## Workflow Rules
 
@@ -40,6 +41,16 @@ alone does not tell you.
   rules are in the comment at the top of the page, with the next free number. Bert's ticks and answers are in
   `open-points.answers.json` next to it, once he has ticked something: read that file at the start of a session,
   act on what is new, and commit it once per session on the session's branch.
+- **Everything here is readable by everyone** (public since 2027-01-01): files, commit messages, pull request texts,
+  the open-points page and its answers file, and the notes the tool git-ai hangs on each commit (`refs/notes/ai`:
+  which lines an AI wrote, no chat text). Keep out what is not for the world: passwords and tokens, addresses inside
+  Bert's network, folders of his machines, and the insides of his private projects. Before it went public Claude
+  searched the whole history for those and found none; Bert's e-mail address and the names of his machines and of
+  two private projects (FilamentScale, WeatherMonitor) were in it and stay.
+- **GitHub watches for stored passwords** (Bert, 2027-01-01, open point OP-24: "yes"): secret scanning and push
+  protection are on in the repository's settings. A push that holds something that looks like a key or token is
+  refused. Never go around that: take the secret out of the commit and tell Bert. Read the state with
+  `gh api repos/bberrevoets/workspace-guides --jq .security_and_analysis`.
 <!-- repo-init:end -->
 
 ## Project Overview
@@ -53,7 +64,8 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
 - **State:** active. Version 0.3.0 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
-  published yet. What a release still needs is in README *Before a Marketplace release* (publisher id, licence, icon).
+  published yet. What a release still needs is in README *Before a Marketplace release* (Trusted Publishing, the
+  release workflow, screenshots).
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
   token). The publisher is part of the extension's id: never change it after a release.
@@ -78,7 +90,8 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
   Colours and shapes come from the skill `berrevoets-systems-brand`. Icon: his choice B of three candidates, the
   steps of a guide as solder points on a copper trace.
 - **Decisions (Bert, 2027-01-01):** answers in a text file, not SQLite; the file is meant to go into git; own
-  repository; private until the release.
+  repository. First "private until the release"; the same evening, on the open-points page: the MIT licence (OP-05,
+  "MIT") and the repository public at once (OP-06, "Public from now"). Claude made it public that evening.
 
 ## Commands
 
@@ -121,7 +134,8 @@ npx markdownlint-cli2 "**/*.md"
 | `test-fixtures/workspace/` | Three sample guides and a Markdown file; the tests and `F5` each work on a copy |
 | `tools/playground.js` | `npm run playground`: copies the sample guides to `build/playground` for `F5` |
 | `docs/guides/open-points.html` | The project's open points, a guide itself; not in the package |
-| `.vscodeignore` | What stays out of the package; the package holds `package.json`, README, CHANGELOG, `out/`, `media/` |
+| `LICENSE` | The MIT licence; the packaging tool puts it into the package as `LICENSE.txt` |
+| `.vscodeignore` | What stays out of the package; it holds `package.json`, README, CHANGELOG, LICENSE, `out/`, `media/` |
 | `out/`, `build/`, `.vscode-test/`, `node_modules/` | Generated, not in git |
 
 ## Conventions
@@ -180,7 +194,12 @@ npx markdownlint-cli2 "**/*.md"
 - **The icon is a PNG in Git LFS** (`media/icon.png`, 256 × 256): the Marketplace refuses an SVG as icon. Change
   `media/icon.svg`, run `npm run icon`, commit both. The drawing and `tools/` stay out of the package
   (`.vscodeignore`). A clone or a CI checkout without LFS has a pointer file in its place and packages a broken icon.
-- **`npm run package` passes `--skip-license`** until the repository has a `LICENSE`; take the flag out then.
+- **`npm run package` checks for the licence** (since 2027-01-01; before that it passed `--skip-license`). The
+  package holds 15 files, `LICENSE.txt` among them. The copyright line in `LICENSE` is worded as in Git Info
+  Extension: "Bert Berrevoets, Berrevoets Systems".
+- **A picture in Git LFS shows through GitHub's raw address** now that the repository is public:
+  `https://github.com/bberrevoets/workspace-guides/raw/HEAD/media/icon.png` gives the real PNG, not the pointer file
+  (tried 2027-01-01). That is the address the packaging tool turns a relative picture link in the README into.
 - **The sample guides store something the moment they load,** so opening one writes an answers file into
   `test-fixtures/`. The integration test copies that folder as it is, stray files included, and then starts from a
   wrong state (it waits for "opened 1 time"). Two ways in, both closed: the installed extension's Guides list in

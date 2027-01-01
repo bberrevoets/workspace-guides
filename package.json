@@ -9,6 +9,7 @@
   "author": {
     "name": "Bert Berrevoets"
   },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/bberrevoets/workspace-guides.git"
@@ -204,7 +205,7 @@
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test \"out/test/unit/**/*.test.js\"",
     "test:integration": "npm run compile && node out/test/integration/runTest.js",
-    "package": "vsce package --out build/ --skip-license",
+    "package": "vsce package --out build/",
     "vscode:prepublish": "npm run compile",
     "icon": "node tools/make-icon.js",
     "playground": "node tools/playground.js"
