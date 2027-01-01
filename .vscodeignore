@@ -11,8 +11,12 @@ test-fixtures/**
 build/**
 node_modules/**
 tsconfig.json
+*.code-workspace
 .gitignore
 .gitattributes
 .markdownlint*
 AGENTS.md
 CLAUDE.md
+# The icon's drawing and the script that makes the PNG from it: the package carries media/icon.png only
+media/icon.svg
+tools/**

@@ -46,8 +46,14 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
-- **State:** active. Version 0.1.1 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
+- **State:** active. Version 0.2.0 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
   published yet. What a release still needs is in README *Before a Marketplace release* (publisher id, licence, icon).
+- **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
+  (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
+  token). The publisher is part of the extension's id: never change it after a release.
+- **Brand:** Berrevoets Systems (Bert, 2027-01-01: "at least the extension must be branded by Berrevoets Systems").
+  Colours and shapes come from the skill `berrevoets-systems-brand`. Icon: his choice B of three candidates, the
+  steps of a guide as solder points on a copper trace.
 - **Decisions (Bert, 2027-01-01):** answers in a text file, not SQLite; the file is meant to go into git; own
   repository; private until the release.
 
@@ -84,6 +90,7 @@ npx markdownlint-cli2 "**/*.md"
 | `src/core/html.ts` | `prepareGuideHtml()`: the additions to the page's head; title; security policy |
 | `src/core/links.ts` | `classifyLink()`: what a link in a guide points to |
 | `media/bridge.js` | The script that runs inside the guide's page (plain JavaScript, not compiled) |
+| `media/icon.svg` | The icon's drawing, the source; `npm run icon` (`tools/make-icon.js`) makes `media/icon.png` from it |
 | `src/test/unit/` | Unit tests, `node:test`; `bridge.test.ts` runs `bridge.js` in a stand-in page (`node:vm`) |
 | `src/test/integration/` | `runTest.ts` starts the test VS Code; `index.ts` runs inside it |
 | `test-fixtures/workspace/` | Three sample guides and a Markdown file, for the tests and for `F5` |
@@ -123,5 +130,8 @@ npx markdownlint-cli2 "**/*.md"
   at 22, the Node of the oldest VS Code the extension supports.
 - **`npm audit` reports `minimatch` (moderate) through `@vscode/vsce`:** the packaging tool, not part of the extension.
   The extension has no runtime dependencies; keep it that way unless there is a strong reason.
+- **The icon is a PNG in Git LFS** (`media/icon.png`, 256 × 256): the Marketplace refuses an SVG as icon. Change
+  `media/icon.svg`, run `npm run icon`, commit both. The drawing and `tools/` stay out of the package
+  (`.vscodeignore`). A clone or a CI checkout without LFS has a pointer file in its place and packages a broken icon.
 - **`npm run package` passes `--skip-license`** until the repository has a `LICENSE`; take the flag out then.
 - Messages for the user start with `Workspace Guides:` and are plain sentences.

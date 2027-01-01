@@ -238,8 +238,13 @@ export class GuidePanel implements vscode.Disposable {
         try {
             html = fs.readFileSync(this.guidePath, 'utf8');
         } catch (error) {
-            this.panel.webview.html = `<!doctype html><meta charset="utf-8"><body style="font-family: sans-serif; padding: 2rem">
-                <h2>This guide cannot be read</h2><p>${escapeHtml(this.guidePath)}</p><p>${escapeHtml((error as Error).message)}</p></body>`;
+            // The one page of the extension's own: in the Berrevoets Systems colours, light and dark.
+            this.panel.webview.html = `<!doctype html><meta charset="utf-8"><style>
+                body { font-family: "Segoe UI", Arial, sans-serif; padding: 32px; background: #F6F4EF; color: #1E2328; }
+                h2 { color: #9C4F1F; } code { font-family: Consolas, monospace; }
+                @media (prefers-color-scheme: dark) { body { background: #16191D; color: #EDE8DE; } h2 { color: #E3A172; } }
+                </style><body><h2>This guide cannot be read</h2><p><code>${escapeHtml(this.guidePath)}</code></p>
+                <p>${escapeHtml((error as Error).message)}</p></body>`;
             return;
         }
 
