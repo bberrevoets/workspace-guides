@@ -1,0 +1,20 @@
+docs/guides/open-points.html
+  s_616be0a4ec8071::t_a00bc9c5357e72 165,254,287,291-292,296-299,309-310,313
+  s_616be0a4ec8071::t_59227fbf214c3b 300-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d69439ae56d5ee522d84f9819f394a8ca6d478e",
+  "prompts": {},
+  "sessions": {
+    "s_616be0a4ec8071": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a1dc67f-dbaf-42c0-9767-0cb692cf4651",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
