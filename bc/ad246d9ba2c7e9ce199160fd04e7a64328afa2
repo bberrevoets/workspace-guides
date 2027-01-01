@@ -1,0 +1,25 @@
+AGENTS.md
+  s_671e550b72d0a2::t_a3eab23edbc10d 126-127
+CHANGELOG.md
+  s_671e550b72d0a2::t_aafdeeefd90441 40-43
+src/guideTree.ts
+  s_671e550b72d0a2::t_3258a60f0ac571 37-38,50-51
+src/test/integration/index.ts
+  s_671e550b72d0a2::t_99eb03ab4d60aa 134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bcad246d9ba2c7e9ce199160fd04e7a64328afa2",
+  "prompts": {},
+  "sessions": {
+    "s_671e550b72d0a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "596813e3-4d51-4dfe-935b-9a25304e87b6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
