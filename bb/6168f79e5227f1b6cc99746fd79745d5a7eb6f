@@ -1,0 +1,21 @@
+.github/workflows/ci.yml
+  s_616be0a4ec8071::t_6b2668bb4bad0b 50-54
+package.json
+  s_616be0a4ec8071::t_6ceebcfd6db818 208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bb6168f79e5227f1b6cc99746fd79745d5a7eb6f",
+  "prompts": {},
+  "sessions": {
+    "s_616be0a4ec8071": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a1dc67f-dbaf-42c0-9767-0cb692cf4651",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
