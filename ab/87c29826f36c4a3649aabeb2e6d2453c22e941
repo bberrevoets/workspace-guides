@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_671e550b72d0a2::t_068bb02e01cc8e 41-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab87c29826f36c4a3649aabeb2e6d2453c22e941",
+  "prompts": {},
+  "sessions": {
+    "s_671e550b72d0a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "596813e3-4d51-4dfe-935b-9a25304e87b6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
