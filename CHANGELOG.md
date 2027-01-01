@@ -39,7 +39,10 @@ Author: *Claude*
   `npm run playground` first (new `tools/playground.js`), which makes `build/playground` a fresh copy of the
   fixtures, and opens that. Every `F5` starts from the sample guides as they are in git. Bert tried it: "yes, F5
   works"; his tick landed in `build/playground/docs/guides/sample.answers.json` and nothing changed under
-  `test-fixtures/`.
+  `test-fixtures/`. With that window still open, `npm run playground` stopped on his screen with
+  `EPERM, Permission denied` and left the copy untouched: Windows does not remove a folder that a window is open
+  on. Bert chose "Renew the copy anyway", so the script now empties the folder and fills it again, and the folder
+  itself stays.
 
 ### Fixed
 

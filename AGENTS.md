@@ -157,7 +157,9 @@ npx markdownlint-cli2 "**/*.md"
   default folders and adds `test-fixtures`; and `F5`, which opens the copy `build/playground` and not the fixtures.
   The copy sits in `build/` on purpose: that folder is already out of git, out of the package, out of the Markdown
   check and out of the Guides list, and a folder inside the repository is trusted along with it (the extension is
-  off in an untrusted folder). Only "Open as Guide" on a sample file itself still writes. Before a commit
+  off in an untrusted folder). `tools/playground.js` empties that folder and fills it again; it never removes the
+  folder itself, because Windows refuses that (`EPERM`) while a window of an earlier `F5` is open on it (Bert's
+  terminal, 2027-01-01). Only "Open as Guide" on a sample file itself still writes. Before a commit
   `git status` must show nothing under `test-fixtures/` that you did not mean to change: restore
   `existing.answers.json` and delete any other `*.answers.json` there.
 - Messages for the user start with `Workspace Guides:` and are plain sentences.
