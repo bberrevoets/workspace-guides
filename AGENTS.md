@@ -75,8 +75,9 @@ npx markdownlint-cli2 "**/*.md"
   `test-fixtures/workspace` to a temporary folder, uses the clipboard and puts back what was on it. Tell Bert before
   running it. Its output is full of VS Code's own messages (`[RemoteAgentHostProtocol] ... Could not list installed
   MCP servers`): noise from a fresh profile; look for the `ok` / `FAIL` lines and `all 9 checks passed`.
-- `F5` (launch configuration *Run Extension*) starts a second VS Code window with the extension and the sample guides.
-  That is long-running: ask Bert first.
+- `F5` (launch configuration *Run Extension*) starts a second VS Code window with the extension and a fresh copy of
+  the sample guides in `build/playground` (`npm run playground`, run by the launch itself after the compile). What is
+  ticked there is gone at the next `F5`. That window is long-running: ask Bert first.
 
 ## Repository Layout
 
@@ -94,7 +95,8 @@ npx markdownlint-cli2 "**/*.md"
 | `media/icon.svg` | The icon's drawing, the source; `npm run icon` (`tools/make-icon.js`) makes `media/icon.png` from it |
 | `src/test/unit/` | Unit tests, `node:test`; `bridge.test.ts` runs `bridge.js` in a stand-in page (`node:vm`) |
 | `src/test/integration/` | `runTest.ts` starts the test VS Code; `index.ts` runs inside it |
-| `test-fixtures/workspace/` | Three sample guides and a Markdown file, for the tests and for `F5` |
+| `test-fixtures/workspace/` | Three sample guides and a Markdown file; the tests and `F5` each work on a copy |
+| `tools/playground.js` | `npm run playground`: copies the sample guides to `build/playground` for `F5` |
 | `.vscodeignore` | What stays out of the package; the package holds `package.json`, README, CHANGELOG, `out/`, `media/` |
 | `out/`, `build/`, `.vscode-test/`, `node_modules/` | Generated, not in git |
 
@@ -150,9 +152,14 @@ npx markdownlint-cli2 "**/*.md"
 - **`npm run package` passes `--skip-license`** until the repository has a `LICENSE`; take the flag out then.
 - **The sample guides store something the moment they load,** so opening one writes an answers file into
   `test-fixtures/`. The integration test copies that folder as it is, stray files included, and then starts from a
-  wrong state (it waits for "opened 1 time"). Two ways in: the installed extension's Guides list in this workspace,
-  closed by `workspaceGuides.exclude` in [.vscode/settings.json](.vscode/settings.json), which repeats the default
-  folders and adds `test-fixtures`; and `F5`, which opens the real `test-fixtures/workspace`, still open. "Open as
-  Guide" on a sample file writes too. Before a commit `git status` must show nothing under `test-fixtures/` that you
-  did not mean to change: restore `existing.answers.json` and delete any other `*.answers.json` there.
+  wrong state (it waits for "opened 1 time"). Two ways in, both closed: the installed extension's Guides list in
+  this workspace, by `workspaceGuides.exclude` in [.vscode/settings.json](.vscode/settings.json), which repeats the
+  default folders and adds `test-fixtures`; and `F5`, which opens the copy `build/playground` and not the fixtures.
+  The copy sits in `build/` on purpose: that folder is already out of git, out of the package, out of the Markdown
+  check and out of the Guides list, and a folder inside the repository is trusted along with it (the extension is
+  off in an untrusted folder). `tools/playground.js` empties that folder and fills it again; it never removes the
+  folder itself, because Windows refuses that (`EPERM`) while a window of an earlier `F5` is open on it (Bert's
+  terminal, 2027-01-01). Only "Open as Guide" on a sample file itself still writes. Before a commit
+  `git status` must show nothing under `test-fixtures/` that you did not mean to change: restore
+  `existing.answers.json` and delete any other `*.answers.json` there.
 - Messages for the user start with `Workspace Guides:` and are plain sentences.

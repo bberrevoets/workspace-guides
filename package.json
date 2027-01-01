@@ -206,7 +206,8 @@
     "test:integration": "npm run compile && node out/test/integration/runTest.js",
     "package": "vsce package --out build/ --skip-license",
     "vscode:prepublish": "npm run compile",
-    "icon": "node tools/make-icon.js"
+    "icon": "node tools/make-icon.js",
+    "playground": "node tools/playground.js"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",

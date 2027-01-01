@@ -144,10 +144,12 @@ npm test                 # unit tests, plain Node, a few seconds
 npm run test:integration # the extension in a separate copy of VS Code (a window opens for some seconds)
 npm run package          # build/workspace-guides-<version>.vsix
 npm run icon             # media/icon.png from media/icon.svg, after a change to the drawing
+npm run playground       # build/playground: a fresh copy of the sample guides (F5 runs this itself)
 ```
 
-`F5` in VS Code starts a second VS Code window with the extension loaded and the sample guides of
-`test-fixtures/workspace` open.
+`F5` in VS Code starts a second VS Code window with the extension loaded and the sample guides open. That window
+works on a fresh copy of `test-fixtures/workspace`, made in `build/playground` at every start: tick and try what you
+like, the sample guides in git stay as they are, and the next `F5` starts clean again.
 
 The integration test downloads its own copy of VS Code into `.vscode-test/` the first time (about 150 MB). It uses
 the clipboard for a moment and puts back what was on it.
