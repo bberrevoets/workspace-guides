@@ -8,8 +8,11 @@ out/test/**
 **/*.map
 **/*.ts
 test-fixtures/**
-# The project's own guides (the open-points page): for the people who work on the extension, not for its users
+# The project's own guides (the open-points page) and the pictures of the README: not for the package. The Marketplace
+# fetches the pictures from GitHub.
 docs/**
+# The example project
+examples/**
 build/**
 node_modules/**
 tsconfig.json

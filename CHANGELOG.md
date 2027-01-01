@@ -122,6 +122,26 @@ Author: *Claude*
 
 Author: *Claude*
 
+- **Development only: a release on GitHub publishes to the Marketplace** (2027-01-01, Bert: "perform all open points
+  in list c, in the correct order needed"; this is OP-08). New workflow `.github/workflows/release.yml`: when a
+  release is published on GitHub it checks that the tag is `v` + the version in `package.json`, runs the unit tests,
+  makes the package, attaches it to the release and publishes that same file with `vsce publish --oidc`. No stored
+  token: the Marketplace trusts this workflow file in this repository through the publisher's Trusted Publishing
+  policy. Started by hand, the workflow only checks that sign-in and publishes nothing. New `tools/release.js` holds
+  the two checks. **Found on the way:** the line `"private": true` in `package.json`, kept as a lock against
+  publishing by accident, does not stop the packaging tool, which never reads it. The workflow now refuses to
+  publish while the line is there, so it is the lock it was meant to be. Tried on Bert's PC: the check in each of
+  its cases. Not tried yet, because they need the policy and a real release: the sign-in and the publishing itself.
+- **Pictures in the README, and an example project** (2027-01-01, OP-09; Bert chose "a new demo guide", made "by
+  program"). `examples/workspace` is a small made-up project, a sensor board, with three guides: a first power-up
+  check with tick boxes, three fields for a reading with an automatic check and a drawing of the board, half done;
+  an enclosure assembly, finished; and a calibration nobody started. Two of them come with their answers file. The
+  README shows two pictures of it: the Guides list next to an open guide, and a guide with its answers file beside
+  it. `npm run screenshots` makes the pictures again: it starts the test copy of VS Code on a copy of the example
+  and takes them by program, at a fixed size, so they look the same on every machine. The pictures are in
+  `docs/images` (Git LFS) and not in the package: the Marketplace fetches them from GitHub. The example stays out
+  of the package and out of this repository's own Guides list.
+
 - **GitHub checks every pull request by itself** (2027-01-01, Bert: "perform all open points in list A"; this is
   OP-03). Until now the tests ran only when Claude ran them. The new workflow `.github/workflows/ci.yml`, a script
   that GitHub runs, does the same on a Linux and on a Windows machine for every pull request to `main`, and for

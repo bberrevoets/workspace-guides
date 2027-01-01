@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "guide": "enclosure-assembly.html",
+  "progress": {
+    "done": 4,
+    "total": 4
+  },
+  "storage": {
+    "example-enclosure-assembly": {
+      "ticks": {
+        "inserts": true,
+        "board": true,
+        "screws": true,
+        "lid": true
+      },
+      "readings": {}
+    }
+  }
+}

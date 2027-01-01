@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First power-up check</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body data-key="example-first-power-up">
+<main class="wide">
+  <header>
+    <div class="kicker">Sensor board · revision B</div>
+    <h1>First power-up check</h1>
+    <p class="lead">A new board gets power for the first time. Eight steps, three of them with a reading: tick each
+      step when it is done and type what the meter shows. How the board is wired is in the
+      <a href="../../README.md#the-board">README</a>.</p>
+  </header>
+
+  <section class="card progress" aria-label="How far you are">
+    <div class="bar"><span></span></div>
+    <output></output>
+  </section>
+
+  <div class="columns">
+  <aside class="card">
+    <h2>Where to measure</h2>
+    <figure>
+      <svg viewBox="0 0 560 230" role="img" aria-label="Top view of the sensor board with its three test points">
+        <rect x="30" y="20" width="500" height="190" rx="12" fill="var(--board)"/>
+        <g fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+          <path d="M74 115 H150"/><path d="M214 115 H300"/><path d="M256 115 V78"/><path d="M190 140 V176 H340 V166"/>
+          <path d="M380 110 H440 V70 H466"/><path d="M380 140 H452"/>
+        </g>
+        <rect x="18" y="92" width="58" height="46" rx="5" fill="#c9ced6"/><text x="47" y="120" text-anchor="middle" font-size="12" fill="#1c2430">USB</text>
+        <rect x="150" y="96" width="64" height="44" rx="4" fill="#20262e"/><text x="182" y="123" text-anchor="middle" font-size="12" fill="#e7ebf0">3.3 V</text>
+        <text x="182" y="88" text-anchor="middle" font-size="11" fill="#e7ebf0">regulator</text>
+        <rect x="300" y="86" width="80" height="80" rx="4" fill="#20262e"/><text x="340" y="130" text-anchor="middle" font-size="12" fill="#e7ebf0">controller</text>
+        <circle cx="474" cy="70" r="9" fill="#f5d04a"/><text x="474" y="50" text-anchor="middle" font-size="11" fill="#e7ebf0">LED</text>
+        <g><rect x="452" y="124" width="58" height="34" rx="3" fill="#20262e"/>
+          <circle cx="466" cy="141" r="4" fill="var(--copper)"/><circle cx="481" cy="141" r="4" fill="var(--copper)"/><circle cx="496" cy="141" r="4" fill="var(--copper)"/>
+          <text x="481" y="176" text-anchor="middle" font-size="11" fill="#e7ebf0">serial</text></g>
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <circle cx="112" cy="115" r="11" fill="var(--tp-5v)" stroke="#fff" stroke-width="2"/><text x="112" y="150" fill="#fff">TP1</text>
+          <circle cx="256" cy="78" r="11" fill="var(--tp-3v3)" stroke="#fff" stroke-width="2"/><text x="256" y="58" fill="#fff">TP2</text>
+          <circle cx="262" cy="176" r="11" fill="var(--tp-gnd)" stroke="#fff" stroke-width="2"/><text x="262" y="203" fill="#fff">TP3</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span style="--dot: var(--tp-5v)">TP1: 5 V in</span>
+        <span style="--dot: var(--tp-3v3)">TP2: 3.3 V rail</span>
+        <span style="--dot: var(--tp-gnd)">TP3: ground, the black lead goes here</span>
+      </div>
+      <figcaption>Top view, with the USB socket on the left.</figcaption>
+    </figure>
+  </aside>
+
+  <section>
+    <h2>The steps</h2>
+    <ol class="steps">
+      <li><input type="checkbox" id="look"><div><label for="look">Look the board over</label>
+        <div class="what">No solder bridges, no part turned the wrong way, nothing missing.</div></div></li>
+      <li><input type="checkbox" id="short"><div><label for="short">No short between 5 V and ground</label>
+        <div class="what">Power off. Meter on resistance, between TP1 and TP3.</div>
+        <div class="reading"><input id="r-short" inputmode="decimal" aria-label="Resistance between TP1 and TP3 in kilo-ohm"
+          data-min="1" data-unit="kΩ" data-wrong="a short: do not power the board"> kΩ
+          <span class="expect">expected: more than 1 kΩ</span><span class="verdict"></span></div></div></li>
+      <li><input type="checkbox" id="power"><div><label for="power">Give it 5 V, limited to 100 mA</label>
+        <div class="what">From a bench supply with the current limit set first, not from a computer.</div></div></li>
+      <li><input type="checkbox" id="rail"><div><label for="rail">Measure the 3.3 V rail</label>
+        <div class="what">Meter on DC volts, between TP2 and TP3.</div>
+        <div class="reading"><input id="r-rail" inputmode="decimal" aria-label="Voltage on TP2 in volt"
+          data-expect="3.3" data-tol="3" data-unit="V" data-wrong="the regulator is not regulating: power off"> V
+          <span class="expect">expected: 3.30 V ± 3 %</span><span class="verdict"></span></div></div></li>
+      <li><input type="checkbox" id="current"><div><label for="current">Read the current on the supply</label>
+        <div class="what">With nothing connected to the board but power.</div>
+        <div class="reading"><input id="r-current" inputmode="decimal" aria-label="Supply current in milli-ampere"
+          data-max="60" data-unit="mA" data-wrong="too much: look for a hot part"> mA
+          <span class="expect">expected: 60 mA at most</span><span class="verdict"></span></div></div></li>
+      <li><input type="checkbox" id="led"><div><label for="led">The LED blinks once a second</label>
+        <div class="what">The test program that is on a new controller does this.</div></div></li>
+      <li><input type="checkbox" id="flash"><div><label for="flash">Load the firmware</label>
+        <div class="what">Over the serial pins, with the loader of the project.</div></div></li>
+      <li><input type="checkbox" id="ready"><div><label for="ready">The serial port says "ready"</label>
+        <div class="what">At 115200 baud, within two seconds after a reset.</div></div></li>
+    </ol>
+  </section>
+  </div>
+
+  <section class="card">
+    <div class="actions">
+      <button type="button" class="primary" id="copy">Copy results</button>
+      <button type="button" id="reset">Start again</button>
+      <span class="said" role="status"></span>
+    </div>
+    <textarea class="copyout" hidden readonly aria-label="The results as text"></textarea>
+  </section>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

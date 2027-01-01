@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enclosure assembly</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body data-key="example-enclosure-assembly">
+<main>
+  <header>
+    <div class="kicker">Sensor board · revision B</div>
+    <h1>Enclosure assembly</h1>
+    <p class="lead">The tested board goes into its case. Four steps, in this order.</p>
+  </header>
+
+  <section class="card progress" aria-label="How far you are">
+    <div class="bar"><span></span></div>
+    <output></output>
+  </section>
+
+  <section>
+    <h2>The steps</h2>
+    <ol class="steps">
+      <li><input type="checkbox" id="inserts"><div><label for="inserts">Press the four threaded inserts into the base</label>
+        <div class="what">With a soldering iron at 220 °C, straight down, flush with the surface.</div></div></li>
+      <li><input type="checkbox" id="board"><div><label for="board">Lay the board on the posts</label>
+        <div class="what">The USB socket points to the opening in the short side.</div></div></li>
+      <li><input type="checkbox" id="screws"><div><label for="screws">Fit the four M3 × 6 screws</label>
+        <div class="what">Hand-tight: the posts are plastic.</div></div></li>
+      <li><input type="checkbox" id="lid"><div><label for="lid">Click the lid on</label>
+        <div class="what">The light pipe sits over the LED.</div></div></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="actions">
+      <button type="button" id="reset">Start again</button>
+      <span class="said" role="status"></span>
+    </div>
+  </section>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

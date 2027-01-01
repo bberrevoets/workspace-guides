@@ -9,6 +9,8 @@ A guide here is an ordinary, standalone HTML page: a check list, a test procedur
 manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
 Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
 
+![The Guides list in the Explorer, and a guide open in a tab with its ticked steps and checked readings](docs/images/guide-in-vscode.png)
+
 **State:** version 0.3.1 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
 
 ## What it does
@@ -45,6 +47,8 @@ that are skipped; upper and lower case make no difference in either.
 A guide tab comes back after a restart of VS Code, scrolled to where you were.
 
 ## The answers file
+
+![A guide with its answers file open next to it: the ticks and readings as text](docs/images/answers-file.png)
 
 ```json
 {
@@ -145,6 +149,7 @@ npm run test:integration # the extension in a separate copy of VS Code (a window
 npm run package          # build/workspace-guides-<version>.vsix
 npm run icon             # media/icon.png from media/icon.svg, after a change to the drawing
 npm run playground       # build/playground: a fresh copy of the sample guides (F5 runs this itself)
+npm run screenshots      # docs/images: the pictures of this README, from the example project (a window opens)
 ```
 
 `F5` in VS Code starts a second VS Code window with the extension loaded and the sample guides open. That window
@@ -171,29 +176,50 @@ Everything that is not finished, not tried or not decided is on one page:
 [docs/guides/open-points.html](docs/guides/open-points.html). It is a guide itself: open it from the **Guides** view
 of this repository, tick what is settled and fill in an answer where a point asks for one.
 
-## Before a Marketplace release
+## An example to try
 
-Not done yet, and all of it is needed first:
+[examples/workspace](examples/workspace) is a small made-up project with three guides: one half done, one finished
+and one not started. Open that folder in VS Code and look at the **Guides** view. The two pictures in this README
+show it; `npm run screenshots` makes them again (a window of the test copy of VS Code opens for half a minute).
 
-- Publishing without a stored token: a *Trusted Publishing* policy for this repository on the publisher's page
-  (<https://marketplace.visualstudio.com/manage>) and a release workflow that runs `npx @vscode/vsce publish --oidc`.
-  The checkout in that workflow needs Git LFS, because the icon is an LFS file.
-  A stored token (a personal access token) is no way around this. Publishing needs the kind of token that counts for
-  "all accessible organizations", which Microsoft calls a global token, and its
-  [publishing page](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) says that those
-  are retired on 27 January 2027; the Azure DevOps blog adds that they stop working after that date. Read on
-  2027-01-01, in the page's version of 2026-12-15. The date has moved once, from 1 December 2026.
-- Screenshots in this README. The Marketplace fetches a README's pictures from GitHub, which works now that the
-  repository is public: the icon, a file in Git LFS, already comes through that way.
-- `"private": true` out of `package.json`, as the last step.
+## Releasing
+
+A release published on GitHub puts that version in the Visual Studio Marketplace
+([release.yml](.github/workflows/release.yml)):
+
+1. In a pull request: raise `version` in `package.json` and write the `CHANGELOG.md` entry.
+2. On GitHub, make a release on `main` with the tag `v` + that version, for example `v0.4.0`.
+3. The workflow checks that the tag fits `package.json`, runs the unit tests, makes the package, attaches it to the
+   release and publishes it. A tag that does not fit stops it before anything is published.
+
+No stored token is involved. The Marketplace trusts this repository and that workflow file through a *Trusted
+Publishing* policy of the publisher, made once on <https://marketplace.visualstudio.com/manage> (repository owner
+`bberrevoets`, repository `workspace-guides`, workflow `release.yml`, no environment). Started by hand on GitHub
+(**Actions**, **Release**, **Run workflow**), the workflow only checks that sign-in and publishes nothing.
+
+A stored token (a personal access token) is no way around this. Publishing needs the kind of token that counts for
+"all accessible organizations", which Microsoft calls a global token, and its
+[publishing page](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) says that those
+are retired on 27 January 2027; the Azure DevOps blog adds that they stop working after that date. Read on
+2027-01-01, in the page's version of 2026-12-15. The date has moved once, from 1 December 2026.
+
+### Before the first release
+
+Not done yet:
+
+- The Trusted Publishing policy on the publisher's page. Only Bert can make it: it needs his login.
+- `"private": true` out of `package.json`, as the last step. The packaging tool does not look at that line, so the
+  release workflow does: while it is there, nothing is published.
 - Just before publishing, one more search of the Marketplace for the two names (see below): nothing holds a name until
   the first version is published.
+- The first version in the Marketplace will be 0.4.0 (Bert, 2027-01-01). Microsoft advises an even middle number for
+  a normal release and an odd one for a pre-release.
 
 Done: the publisher is `BerrevoetsSystems`, the same Marketplace publisher as Bert's Visual Studio extension Git Info
 Extension (one publisher holds extensions for Visual Studio and for VS Code), and the icon is in (`media/icon.png`).
 The Marketplace wants an extension's short name (`workspace-guides`) and its display name ("Workspace Guides") each to
 be unique; both were free on 2027-01-01, when no extension of any publisher had either. The licence is MIT and the
-repository is public, both since 2027-01-01.
+repository is public, both since 2027-01-01. The release workflow and the pictures in this README are in.
 
 ## Conventions
 

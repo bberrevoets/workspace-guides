@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "guide": "first-power-up.html",
+  "progress": {
+    "done": 5,
+    "total": 8
+  },
+  "storage": {
+    "example-first-power-up": {
+      "ticks": {
+        "look": true,
+        "short": true,
+        "power": true,
+        "rail": true,
+        "current": true
+      },
+      "readings": {
+        "r-short": "12.4",
+        "r-rail": "3.28",
+        "r-current": "41"
+      }
+    }
+  }
+}
