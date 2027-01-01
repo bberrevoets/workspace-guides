@@ -7,7 +7,7 @@ A guide here is an ordinary, standalone HTML page: a check list, a test procedur
 manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
 Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
 
-**State:** version 0.1.0, the first working version (2027-01-01). Not in the Marketplace yet.
+**State:** version 0.1.1 (2027-01-01), the first working version with one fix. Not in the Marketplace yet.
 
 ## What it does
 
@@ -16,8 +16,9 @@ Markdown file shows plain text. Workspace Guides shows the same page inside VS C
   guide: `check.html` gets `check.answers.json`. It is readable, it shows in a diff, and whether it goes into git is up
   to you.
 - **Follows links the right way.** A link to a Markdown file opens VS Code's Markdown preview, at the heading the link
-  names. A link to another guide opens that guide. A web address opens in your web browser. A jump inside the page
-  just scrolls.
+  names. A link to another guide opens that guide. Both open as a tab next to the guide, in the same editor group,
+  also when the guide sits in a split view. A web address opens in your web browser. A jump inside the page just
+  scrolls.
 - **Lists the guides** of the workspace in the **Guides** view of the Explorer side bar, by their title.
 - **Reloads by itself** when the guide file changes, and when the answers file changes outside VS Code (a `git pull`,
   another program).
@@ -111,7 +112,7 @@ Until it is in the Marketplace the extension is one file, `workspace-guides-<ver
 ```sh
 npm install
 npm run package
-code --install-extension build/workspace-guides-0.1.0.vsix
+code --install-extension build/workspace-guides-0.1.1.vsix
 ```
 
 Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.

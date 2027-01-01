@@ -100,18 +100,31 @@ export async function run(): Promise<void> {
             },
         ],
         [
-            'copying in a guide reaches the clipboard, and a Markdown link opens the Markdown preview',
+            'copying in a guide reaches the clipboard',
             async () => {
+                // A second editor group, with the focus: the guide opens there, away from the first group.
+                await vscode.window.showTextDocument(guide('sample.html'), { viewColumn: vscode.ViewColumn.Two });
                 await vscode.commands.executeCommand('workspaceGuides.openFile', guide('linked.html'));
                 await waitFor('linked-copied', () => answers('linked.answers.json')?.['linked-copied']);
                 assert.equal(await vscode.env.clipboard.readText(), 'from the guide');
-                await waitFor('a Markdown preview tab', () =>
-                    vscode.window.tabGroups.all
-                        .flatMap((group) => group.tabs)
-                        .some((tab) => tab.input instanceof vscode.TabInputWebview && /markdown\.preview/.test(tab.input.viewType))
-                        ? true
-                        : undefined,
-                );
+            },
+        ],
+        [
+            'a Markdown link opens the Markdown preview in the guide\'s own editor group, at the heading',
+            async () => {
+                const groupOf = (isWanted: (tab: vscode.Tab) => boolean) =>
+                    vscode.window.tabGroups.all.find((group) => group.tabs.some(isWanted));
+                const isGuide = (tab: vscode.Tab) => tab.label === 'Guide That Clicks';
+                const isPreview = (tab: vscode.Tab) =>
+                    tab.input instanceof vscode.TabInputCustom && tab.input.viewType === 'vscode.markdown.preview.editor';
+
+                const previewGroup = await waitFor('a Markdown preview tab', () => groupOf(isPreview));
+                assert.equal(groupOf(isGuide)?.viewColumn, vscode.ViewColumn.Two, 'the guide is in the second group');
+                assert.equal(previewGroup.viewColumn, vscode.ViewColumn.Two, 'the preview is in the same group as the guide');
+                const preview = previewGroup.tabs.find(isPreview)?.input as vscode.TabInputCustom;
+                assert.equal(path.basename(preview.uri.fsPath), 'notes.md');
+                assert.equal(preview.uri.fragment, 'second-part', 'the heading of the link travels with the address');
+                assert.equal(vscode.window.tabGroups.all.flatMap((group) => group.tabs).filter(isPreview).length, 1);
             },
         ],
         [
