@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_95c0d9b77b55ad::t_af3a1a3e1feb0f 84-85
+docs/guides/open-points.answers.json
+  s_ea8b7894747e08::t_fec7d96a5c884b 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "afaa23450a2cc119cb1794427bbf0d8216d70030",
+  "prompts": {},
+  "sessions": {
+    "s_95c0d9b77b55ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "854ed12f-4c34-49fd-ad8e-c7f66ecf6135",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    },
+    "s_ea8b7894747e08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "463ec45a-3da5-41a8-bbff-129968ff8c41",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
