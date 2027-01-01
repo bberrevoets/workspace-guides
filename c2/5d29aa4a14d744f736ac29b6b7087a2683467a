@@ -1,0 +1,91 @@
+src/test/unit/bridge.test.ts
+  s_671e550b72d0a2::t_2e563e281f1b91 1-241
+  s_671e550b72d0a2::t_18a16a6428fbcb 242-251
+src/core/links.ts
+  s_671e550b72d0a2::t_7173078dcc8499 1-93
+src/test/unit/html.test.ts
+  s_671e550b72d0a2::t_c8894874233da2 1-71
+package.json
+  s_671e550b72d0a2::t_1f892a9d01820f 1-205
+  s_671e550b72d0a2::t_fb6a8c1cfdf10c 206-212
+src/test/unit/answers.test.ts
+  s_671e550b72d0a2::t_218935dd8b9caf 1-103
+src/test/integration/index.ts
+  s_671e550b72d0a2::t_c81871a174c964 1-147
+README.md
+  s_671e550b72d0a2::t_8e9d440276f1f0 1-155
+  s_671e550b72d0a2::t_1c841305a7285b 156-158
+  s_671e550b72d0a2::t_83cf35c33fc544 159-176
+src/extension.ts
+  s_671e550b72d0a2::t_35816414c5beea 40-44
+  s_671e550b72d0a2::t_290e45ad9380e4 1-39,45-177
+  s_671e550b72d0a2::t_a0779518e4df56 178
+src/test/unit/links.test.ts
+  s_671e550b72d0a2::t_70d117ec78aa5d 1-62
+src/core/answers.ts
+  s_671e550b72d0a2::t_d4248f4ab9e43f 1-158
+src/core/html.ts
+  s_671e550b72d0a2::t_43b1e5c1d7bdf2 1-100
+CHANGELOG.md
+  s_671e550b72d0a2::t_825259851efd80 10-39
+  s_671e550b72d0a2::t_9175c624cbfea7 7-9
+  s_671e550b72d0a2::t_c6d9b5de310f59 40-41
+  s_671e550b72d0a2::t_0cac7183cd0c73 1-6
+src/guideTree.ts
+  s_671e550b72d0a2::t_52e574ab01ef39 1-124
+src/guidePanel.ts
+  s_671e550b72d0a2::t_6ba6800de909c3 1-401
+src/test/integration/runTest.ts
+  s_671e550b72d0a2::t_37eb433be6b303 1-33
+tsconfig.json
+  s_671e550b72d0a2::t_a812fa21fac509 1-18
+media/bridge.js
+  s_671e550b72d0a2::t_63e2461b59cf4f 1-29,32-297
+  s_671e550b72d0a2::t_6f02efa14a5a63 30-31
+.gitattributes
+  s_671e550b72d0a2::t_f27aff2cb76b6a 1-14
+.gitignore
+  s_671e550b72d0a2::t_93797366bf79c5 1-19
+.markdownlint-cli2.jsonc
+  s_671e550b72d0a2::t_337256ffe67520 1-5
+.markdownlint.json
+  s_671e550b72d0a2::t_1ba5de3807cd5b 1-11
+.vscode/launch.json
+  s_671e550b72d0a2::t_2873bfa278d181 1-13
+.vscode/tasks.json
+  s_671e550b72d0a2::t_5bdb1ad8e3766d 1-12
+.vscodeignore
+  s_671e550b72d0a2::t_c410dd79da8b11 1-18
+AGENTS.md
+  s_671e550b72d0a2::t_a183bd84e6b7af 1-118
+CLAUDE.md
+  s_671e550b72d0a2::t_560345e2ad02c3 1-6
+package-lock.json
+  s_671e550b72d0a2::t_ebf05da2c1e5d2 1-2738
+test-fixtures/workspace/docs/guides/existing.answers.json
+  s_671e550b72d0a2::t_ad64cb9230594e 1-11
+test-fixtures/workspace/docs/guides/existing.html
+  s_671e550b72d0a2::t_f02865e8c73847 1-17
+test-fixtures/workspace/docs/guides/linked.html
+  s_671e550b72d0a2::t_8b664eae1ff1f1 1-20
+test-fixtures/workspace/docs/guides/sample.html
+  s_671e550b72d0a2::t_871d0d7622b020 1-48
+test-fixtures/workspace/docs/notes.md
+  s_671e550b72d0a2::t_aa8017c05638a3 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c25d29aa4a14d744f736ac29b6b7087a2683467a",
+  "prompts": {},
+  "sessions": {
+    "s_671e550b72d0a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "596813e3-4d51-4dfe-935b-9a25304e87b6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
