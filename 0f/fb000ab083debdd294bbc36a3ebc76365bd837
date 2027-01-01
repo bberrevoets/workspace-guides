@@ -1,0 +1,69 @@
+examples/workspace/docs/guides/guide.css
+  s_616be0a4ec8071::t_807fc9770fdcda 18-24
+  s_616be0a4ec8071::t_2b7a16516b10df 1-17,25-74
+examples/workspace/docs/guides/guide.js
+  s_616be0a4ec8071::t_7683e45a9a376e 1-110
+README.md
+  s_616be0a4ec8071::t_9766e2df88e52c 12-13,51-52,152,179-212,215-216,222
+AGENTS.md
+  s_616be0a4ec8071::t_8dca85fca9517c 28-36,83-85,123,132-136,159-162,166,226,234-251
+examples/workspace/README.md
+  s_616be0a4ec8071::t_f1f1a29678b8d2 1-28
+examples/workspace/docs/guides/enclosure-assembly.answers.json
+  s_616be0a4ec8071::t_5cacafb5e3c828 1-19
+examples/workspace/docs/guides/first-power-up.answers.json
+  s_616be0a4ec8071::t_5cacafb5e3c828 1-24
+examples/workspace/docs/guides/first-power-up.html
+  s_616be0a4ec8071::t_807fc9770fdcda 10,24-25,55,87
+  s_616be0a4ec8071::t_a930f907846cb4 31,44-45
+  s_616be0a4ec8071::t_7806dc5f8cf2a7 1-9,11-23,26-30,32-43,46-54,56-86,88-100
+examples/workspace/docs/guides/enclosure-assembly.html
+  s_616be0a4ec8071::t_c4efe32e811487 1-45
+.vscode/settings.json
+  s_616be0a4ec8071::t_9766e2df88e52c 5-6
+examples/workspace/docs/guides/calibration.html
+  s_616be0a4ec8071::t_8386b556a350b2 1-52
+tools/release.js
+  s_616be0a4ec8071::t_a5e9c50a046448 1-72
+CHANGELOG.md
+  s_616be0a4ec8071::t_4f53ba9bc92420 125-144
+docs/guides/open-points.html
+  s_616be0a4ec8071::t_4f53ba9bc92420 50-53,286-289,291,296-298,300-306,308-309,311,313-319,321-322,324-333,335,501-502
+  s_616be0a4ec8071::t_c94ccdae7f18f2 175,254
+  s_616be0a4ec8071::t_290c7ba27a2297 299,307
+tools/screenshots.js
+  s_616be0a4ec8071::t_96fc45d7b87743 1-23,25-84,111-125,129,140-187,189-209
+  s_616be0a4ec8071::t_2b867e18461f0d 85-105,109-110,130-133,135
+  s_616be0a4ec8071::t_807fc9770fdcda 126-128,134,136-139,188
+  s_616be0a4ec8071::t_b7fe83cc303679 24,106-108
+.vscodeignore
+  s_616be0a4ec8071::t_9766e2df88e52c 11-12,14-15
+.github/workflows/release.yml
+  s_616be0a4ec8071::t_553615a52a7767 1-91
+tools/screenshots-scenario.js
+  s_616be0a4ec8071::t_201c672ceed585 1-73
+docs/guides/open-points.answers.json
+  s_616be0a4ec8071::t_70cd2cea415ff3 6
+docs/images/answers-file.png
+  s_616be0a4ec8071::t_ec521e12adbe35 1-3
+docs/images/guide-in-vscode.png
+  s_616be0a4ec8071::t_c0251db38b61df 1-3
+package.json
+  s_616be0a4ec8071::t_1b46f972e844c2 211-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ffb000ab083debdd294bbc36a3ebc76365bd837",
+  "prompts": {},
+  "sessions": {
+    "s_616be0a4ec8071": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a1dc67f-dbaf-42c0-9767-0cb692cf4651",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
