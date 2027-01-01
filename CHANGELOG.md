@@ -37,7 +37,9 @@ Author: *Claude*
   "let F5 open a throw-away copy too"). The launch configuration *Run Extension* opened the real
   `test-fixtures/workspace`, so trying the sample guides there wrote answers files into the fixtures. It now runs
   `npm run playground` first (new `tools/playground.js`), which makes `build/playground` a fresh copy of the
-  fixtures, and opens that. Every `F5` starts from the sample guides as they are in git.
+  fixtures, and opens that. Every `F5` starts from the sample guides as they are in git. Bert tried it: "yes, F5
+  works"; his tick landed in `build/playground/docs/guides/sample.answers.json` and nothing changed under
+  `test-fixtures/`.
 
 ### Fixed
 
