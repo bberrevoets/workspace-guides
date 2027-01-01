@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body data-key="example-calibration">
+<main>
+  <header>
+    <div class="kicker">Sensor board · revision B</div>
+    <h1>Calibration</h1>
+    <p class="lead">The sensor is set against a reference thermometer at two temperatures. Nobody has started this
+      guide yet, so it has no answers file.</p>
+  </header>
+
+  <section class="card progress" aria-label="How far you are">
+    <div class="bar"><span></span></div>
+    <output></output>
+  </section>
+
+  <section>
+    <h2>The steps</h2>
+    <ol class="steps">
+      <li><input type="checkbox" id="settle"><div><label for="settle">Let board and reference settle for ten minutes</label>
+        <div class="what">Side by side, out of the draught.</div></div></li>
+      <li><input type="checkbox" id="room"><div><label for="room">Note the difference at room temperature</label>
+        <div class="what">Sensor reading minus reference reading.</div>
+        <div class="reading"><input id="r-room" inputmode="decimal" aria-label="Difference at room temperature in degrees Celsius"
+          data-min="-0.5" data-max="0.5" data-unit="°C" data-wrong="more than half a degree off: check the sensor's solder joints"> °C
+          <span class="expect">expected: between −0.5 and +0.5 °C</span><span class="verdict"></span></div></div></li>
+      <li><input type="checkbox" id="warm"><div><label for="warm">Note the difference at 40 °C</label>
+        <div class="what">In the warm box, after another ten minutes.</div>
+        <div class="reading"><input id="r-warm" inputmode="decimal" aria-label="Difference at 40 degrees in degrees Celsius"
+          data-min="-0.5" data-max="0.5" data-unit="°C" data-wrong="more than half a degree off: store an offset in the firmware"> °C
+          <span class="expect">expected: between −0.5 and +0.5 °C</span><span class="verdict"></span></div></div></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="actions">
+      <button type="button" class="primary" id="copy">Copy results</button>
+      <button type="button" id="reset">Start again</button>
+      <span class="said" role="status"></span>
+    </div>
+    <textarea class="copyout" hidden readonly aria-label="The results as text"></textarea>
+  </section>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

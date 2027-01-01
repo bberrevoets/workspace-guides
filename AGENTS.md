@@ -25,6 +25,15 @@ alone does not tell you.
   list of systems, change the ruleset in the same session (`gh api repos/bberrevoets/workspace-guides/rulesets`), or
   nothing can merge. The window test is not part of it: it needs a screen, and it stays a test to run by hand. Watch
   a run with `gh pr checks <number> --watch`; a failed step's text comes with `gh run view <run> --log-failed`.
+- **A release on GitHub publishes to the Marketplace** (OP-08, written 2027-01-01; no release has been made with it
+  yet): [.github/workflows/release.yml](.github/workflows/release.yml) runs when a release is published. It stops
+  unless the tag is `v` + the version in `package.json` and `"private": true` is gone (`node tools/release.js check`),
+  then tests, packages, attaches the package to the release and runs `vsce publish --oidc` on that same file. No
+  stored token: the publisher's Trusted Publishing policy names owner `bberrevoets`, repository `workspace-guides`,
+  workflow `release.yml`, no environment. After renaming the workflow file, the policy must change too. Started by
+  hand (`gh workflow run release.yml`) it only checks the Marketplace sign-in and publishes nothing. **Never make a
+  release, and never take `"private": true` out, without Bert's word: a published version and its name cannot be
+  taken back.**
 - After cloning, run `git config pull.rebase true` once, so `git pull` rebases instead of creating merge commits.
 - Work on a branch per topic, push it, and open a PR to `main` only when Bert asks for it, assigned to him
   (`gh pr create --assignee bberrevoets`). PRs are squash-merged. After a merge: switch to `main` and pull, then delete the
@@ -71,8 +80,9 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
 - **State:** active. Version 0.3.1 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
-  published yet. What a release still needs is in README *Before a Marketplace release* (Trusted Publishing, the
-  release workflow, screenshots).
+  published yet. What the first release still needs is in README *Releasing* (the Trusted Publishing policy, the
+  lock out of `package.json`, the name search once more). The first version there will be 0.4.0 (Bert, 2027-01-01:
+  Microsoft advises an even middle number for a normal release).
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
   token). The publisher is part of the extension's id: never change it after a release.
@@ -110,6 +120,7 @@ npm run compile             # tsc: src/ -> out/
 npm test                    # compile + 57 unit tests in plain Node (node --test), a few seconds
 npm run test:integration    # compile + 9 checks in a separate copy of VS Code
 npm run package             # build/workspace-guides-<version>.vsix (makes the folder build/ first)
+npm run screenshots         # docs/images/*.png: the README's pictures, from examples/workspace (a window opens)
 npx markdownlint-cli2 "**/*.md"
 ```
 
@@ -118,6 +129,11 @@ npx markdownlint-cli2 "**/*.md"
   `test-fixtures/workspace` to a temporary folder, uses the clipboard and puts back what was on it. Tell Bert before
   running it. Its output is full of VS Code's own messages (`[RemoteAgentHostProtocol] ... Could not list installed
   MCP servers`): noise from a fresh profile; look for the `ok` / `FAIL` lines and `all 9 checks passed`.
+- **`npm run screenshots` opens a VS Code window for about half a minute** too: tell Bert before running it. It is
+  the same test copy of VS Code, started with a profile of its own on a temporary copy of `examples/workspace`.
+  `tools/screenshots-scenario.js` runs inside it and arranges the window (it can run commands, it cannot see the
+  screen); `tools/screenshots.js` stays outside and takes the picture through the window's debugging port (it can see
+  the screen, it cannot run commands). They talk through `<name>.request` and `<name>.done` files.
 - `F5` (launch configuration *Run Extension*) starts a second VS Code window with the extension and a fresh copy of
   the sample guides in `build/playground` (`npm run playground`, run by the launch itself after the compile). What is
   ticked there is gone at the next `F5`. That window is long-running: ask Bert first.
@@ -140,9 +156,14 @@ npx markdownlint-cli2 "**/*.md"
 | `src/test/integration/` | `runTest.ts` starts the test VS Code; `index.ts` runs inside it |
 | `test-fixtures/workspace/` | Three sample guides and a Markdown file; the tests and `F5` each work on a copy |
 | `tools/playground.js` | `npm run playground`: copies the sample guides to `build/playground` for `F5` |
+| `tools/release.js` | The two checks of the release workflow: tag and lock (`check`), Marketplace sign-in (`signin`) |
+| `tools/screenshots.js`, `screenshots-scenario.js` | `npm run screenshots`: the README's pictures, made by program |
+| `examples/workspace/` | A made-up project with three guides, two of them with answers; what the pictures show |
+| `docs/images/` | The README's pictures (PNG, Git LFS); the Marketplace fetches them from GitHub |
 | `docs/guides/open-points.html` | The project's open points, a guide itself; not in the package |
 | `LICENSE` | The MIT licence; the packaging tool puts it into the package as `LICENSE.txt` |
 | `.github/workflows/ci.yml` | What GitHub runs on every pull request: build, unit tests, Markdown check, package |
+| `.github/workflows/release.yml` | What GitHub runs when a release is published: checks, package, publish to the Marketplace |
 | `.vscodeignore` | What stays out of the package; it holds `package.json`, README, CHANGELOG, LICENSE, `out/`, `media/` |
 | `out/`, `build/`, `.vscode-test/`, `node_modules/` | Generated, not in git |
 
@@ -202,7 +223,7 @@ npx markdownlint-cli2 "**/*.md"
   for `minimatch` 10.x, which has two known faults (Dependabot alerts 1 and 2, GHSA-g3hv-75wg-m249 and
   GHSA-c859-jr93-m5j4) that are repaired only from 11.0.8 on; there is no repaired 10.x. Do not run
   `npm audit fix --force` for such a report: it goes back to vsce 3.9.1, and the release plan publishes with
-  `vsce publish --oidc` (README *Before a Marketplace release*). `minimatch` is what applies `.vscodeignore`, so after
+  `vsce publish --oidc` (README *Releasing*). `minimatch` is what applies `.vscodeignore`, so after
   a change to it or to vsce, compare `npx vsce ls` with the package's file list in *Repository Layout*. Take the
   override out when a vsce release asks for `minimatch` 11 itself (OP-23 on the open-points page).
 - **The extension has no runtime dependencies;** keep it that way unless there is a strong reason. Everything in
@@ -210,6 +231,24 @@ npx markdownlint-cli2 "**/*.md"
 - **The icon is a PNG in Git LFS** (`media/icon.png`, 256 × 256): the Marketplace refuses an SVG as icon. Change
   `media/icon.svg`, run `npm run icon`, commit both. The drawing and `tools/` stay out of the package
   (`.vscodeignore`). A clone or a CI checkout without LFS has a pointer file in its place and packages a broken icon.
+- **`"private": true` in `package.json` does not stop the packaging tool:** `@vscode/vsce` 4.1.1 never reads that line
+  (no mention of it in its code); it is npm's, and stops `npm publish` only. What makes it a lock against publishing
+  by accident is `tools/release.js check`, which the release workflow runs before anything is published.
+- **The Marketplace sign-in check uses the packaging tool's own code:** `tools/release.js signin` calls
+  `getOIDCCredential` from `@vscode/vsce/out/oidc`, the function behind `vsce publish --oidc`. That path is not part
+  of the tool's public interface: after a vsce update, run the check once (`gh workflow run release.yml`). It cannot
+  be tried outside GitHub Actions, and not before the publisher's policy exists.
+- **The README's pictures are made by program, not by hand** (Bert, 2027-01-01: "Claude, by program"), so they can
+  be made again for a later version. What the tool needs to get right, each found by looking at a picture:
+  `--force-device-scale-factor=2` at the start, because a guide is drawn by a process of its own and comes out soft
+  when the picture is enlarged afterwards; the title bar is cut off, because it says "[Extension Development
+  Host]"; the side bar is widened by dragging its edge with the mouse (the command
+  `workbench.action.increaseViewWidth` did nothing), then the pointer is moved away or the edge stays lit. Look at
+  both pictures after every run.
+- **The example project is kept out of this workspace's Guides list and out of the package** (`.vscode/settings.json`,
+  `.vscodeignore`): its two answers files are in git on purpose, and a tick would change them. They were written
+  with the extension's own `serializeAnswers`, so opening the guides does not rewrite them. Its guides share
+  `guide.css` and `guide.js` and know nothing about the extension. The picture tool works on a copy.
 - **`npm run package` makes `build/` itself** before it calls the packaging tool (0.3.1). That folder is not in git.
   Given `--out build/` without the folder, `vsce` stopped on Linux (`ENOTDIR`) and on Windows wrote the package as a
   file named `build`. It never showed on Bert's PC, where the folder had existed since the first build; the first run

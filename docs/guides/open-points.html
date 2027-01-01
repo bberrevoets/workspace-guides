@@ -47,6 +47,10 @@ a { color: var(--copper-strong); }
 .lead { color: var(--ink-muted); font-size: 18px; line-height: 28px; }
 section { display: grid; gap: 16px; scroll-margin-top: 16px; }
 code { font: 400 14px/20px var(--font-mono); }
+table.fill { border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+table.fill th, table.fill td { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.fill th { font-weight: 600; white-space: nowrap; }
+table.fill td:last-child { color: var(--ink-muted); }
 .note { border-left: 3px solid var(--copper); padding: 8px 16px; background: var(--surface); border-radius: 0 8px 8px 0; }
 .status { color: var(--ink-muted); font-size: 14px; }
 
@@ -168,7 +172,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <h2 id="map-h">What waits for what</h2>
     <p>One road has an order: the release in the Marketplace, Microsoft's shop window where VS Code finds its
       extensions. It started with two decisions of yours, and both are made: the MIT licence and a public
-      repository. So the release work can start. Everything else stands beside that road. Click a box to jump to
+      repository. The release work is under way. Everything else stands beside that road. Click a box to jump to
       its list.</p>
     <div class="map">
       <svg viewBox="0 0 820 276" role="img" aria-labelledby="map-title map-desc">
@@ -247,7 +251,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
         <span class="sub" id="now-split"></span></div>
       <div class="counter"><span class="label">On the road to the Marketplace</span>
         <span class="value" id="road-n">0</span>
-        <span class="sub">Lists B and C: your decisions are made, the release work can start</span></div>
+        <span class="sub">Lists B and C: next is your policy on the publisher's page (OP-07)</span></div>
     </div>
     <div class="filters" role="group" aria-label="Show the points of">
       <span class="label">Who acts</span>
@@ -279,48 +283,56 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-C" class="group" aria-labelledby="grp-C-h">
     <h2 id="grp-C-h"><span class="gl">C</span>Release work<span class="gc" data-count="C"></span></h2>
-    <p>What has to be in place before the first version goes to the Marketplace. Nothing holds it up any more:
-      your two decisions are made (OP-05 and OP-06), and the short name <code>workspace-guides</code> was looked
-      up on 2027-01-01 and is free (OP-01). All three are under <a href="#closed-h">Closed</a>.</p>
+    <p>What has to be in place before the first version goes to the Marketplace, in the order it has to
+      happen: first your policy on the publisher's page (OP-07), then the first release (OP-10), which is also
+      the proof that the release workflow works (OP-08). The pictures for the Marketplace page are in (OP-09,
+      under <a href="#closed-h">Closed</a>).</p>
     <ol class="items" data-group="C">
-      <li data-id="OP-07" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-07 settled">
+      <li data-id="OP-07" data-who="bert" data-since="2027-01-01" data-ask="Is the policy made?"><input type="checkbox" aria-label="OP-07 settled">
         <div><div class="title"><span class="n">OP-07</span><span class="text">Tell the Marketplace that this repository may publish</span></div>
           <div class="why"><b>What</b>Publishing without a stored password is called Trusted Publishing: on the
             page of your publisher, BerrevoetsSystems, you tell the Marketplace once that a named workflow in
             this GitHub repository may publish for you. Git Info Extension is published that way. Only you can
-            do this: it needs your login on the publisher's page.</div>
-          <div class="why"><b>Done when</b>The policy for this repository is on the publisher's page. Claude
-            writes out what to fill in when it is time.</div>
+            do this: it needs your login on the publisher's page. The workflow it names is written (OP-08),
+            so this is the next step on the road.</div>
+          <div class="why"><b>How</b>Open the publisher's page (the link below) and sign in. Open the publisher
+            <strong>BerrevoetsSystems</strong>, choose <strong>Trusted Publishing</strong>, open <strong>Create</strong> and fill in:
+            <table class="fill">
+              <tr><th>Policy name</th><td><code>Workspace Guides release</code></td><td>Any name: it is only a label</td></tr>
+              <tr><th>Repository owner</th><td><code>bberrevoets</code></td><td>Your GitHub login, letter for letter</td></tr>
+              <tr><th>Repository</th><td><code>workspace-guides</code></td><td>Without the owner in front</td></tr>
+              <tr><th>Workflow</th><td><code>release.yml</code></td><td>The file name only</td></tr>
+              <tr><th>Environment</th><td>leave empty</td><td>The workflow uses none</td></tr>
+            </table>
+            Then choose <strong>Create</strong>, and tell Claude. Claude starts the workflow by hand: that run signs in to
+            the Marketplace, publishes nothing, and shows whether the policy fits.</div>
+          <div class="why"><b>Done when</b>The sign-in check of the workflow is green.</div>
           <div class="why"><b>More</b><a href="https://marketplace.visualstudio.com/manage">The publisher's page</a></div>
-          <div class="meta"><span class="chip who">You, with Claude's steps</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+          <div class="meta"><span class="chip who">You</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
       <li data-id="OP-08" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-08 settled">
-        <div><div class="title"><span class="n">OP-08</span><span class="text">Write the release workflow</span></div>
-          <div class="why"><b>What</b>A script that GitHub runs when a version is released: it builds the
-            package and publishes it with <code>npx @vscode/vsce publish --oidc</code>. It must fetch the
-            files in Git LFS, Git's side store for pictures and other binaries, or the package gets a broken
-            icon. The model is <code>release.yml</code> of Git Info Extension; that one is for Visual Studio,
-            so it is rewritten, not copied.</div>
+        <div><div class="title"><span class="n">OP-08</span><span class="text">The release workflow: written, not used yet</span></div>
+          <div class="why"><b>What</b>A script that GitHub runs when a version is released. Claude wrote it on
+            2027-01-01: it checks that the release fits <code>package.json</code>, runs the unit tests, makes
+            the package with the icon from Git LFS, attaches it to the release and publishes it without a
+            stored password. What could be tried on your PC was tried. The two things that count, the sign-in
+            to the Marketplace and the publishing itself, can only be tried for real: the first after OP-07,
+            the second with the first release (OP-10).</div>
           <div class="why"><b>Done when</b>A release made on GitHub puts that version in the Marketplace.</div>
-          <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
-      <li data-id="OP-09" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-09 settled">
-        <div><div class="title"><span class="n">OP-09</span><span class="text">Screenshots in the README</span></div>
-          <div class="why"><b>What</b>The README is the extension's page in the Marketplace, and it has no
-            pictures yet. The Marketplace fetches them from GitHub. That works since the repository is public
-            (OP-06, 2027-01-01), so the pictures can live in the repository itself: the icon, a picture kept
-            the same way, already comes through. Which guides are in the pictures is yours to choose: the
-            sample guides of this repository, or guides of your own projects. They are then public too.</div>
-          <div class="why"><b>Done when</b>The README shows the Guides list and an open guide.</div>
-          <div class="meta"><span class="chip who">You and Claude</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+          <div class="why"><b>More</b><a href="../../README.md#releasing">README, Releasing</a></div>
+          <div class="meta"><span class="chip who">Claude, after OP-07</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
       <li data-id="OP-10" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-10 settled">
-        <div><div class="title"><span class="n">OP-10</span><span class="text">Take the lock against publishing out of <code>package.json</code></span></div>
-          <div class="why"><b>What</b>The line <code>"private": true</code> marks the project as not for
-            publishing: a lock against doing it by accident. The README lists taking it out as needed before a
-            release. It comes out as the last step, when everything else in this list is in place. Just before
-            it Claude searches the Marketplace once more for the two names of the extension: they were free on
-            2027-01-01 (OP-01), but nothing holds a name until the first version is published. AGENTS.md says
-            how to search.</div>
+        <div><div class="title"><span class="n">OP-10</span><span class="text">The first release: take the lock out and publish version 0.4.0</span></div>
+          <div class="why"><b>What</b>The line <code>"private": true</code> in <code>package.json</code> is the
+            lock against publishing by accident. Claude found on 2027-01-01 that the packaging tool never
+            reads that line, so the release workflow now does: while the line is there it publishes nothing.
+            The last step is one pull request that takes the line out and sets the version to 0.4.0, your
+            choice of 2027-01-01, and then a release on GitHub with the tag <code>v0.4.0</code>. Just before
+            it Claude searches the Marketplace once more for the two names of the extension: they were free
+            on 2027-01-01 (OP-01), but nothing holds a name until the first version is published. A
+            published version and its name cannot be taken back, so Claude asks you once more right before
+            the release.</div>
           <div class="why"><b>Done when</b>The first version is in the Marketplace.</div>
-          <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+          <div class="meta"><span class="chip who">Claude, on your word, after OP-07</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
 
@@ -486,6 +498,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-09</span>Screenshots in the README</div>
+          <div class="why">Done 2027-01-01, on Bert's word ("perform all open points in list c, in the correct order needed"). Bert chose what the pictures show ("a new demo guide") and who makes them ("Claude, by program"). There is now a small example project, a made-up sensor board with three guides, in <code>examples/workspace</code>, and the README shows two pictures of it: the Guides list next to an open guide with ticked steps and checked readings, and a guide with its answers file beside it. <code>npm run screenshots</code> makes them again. The pictures show on the Marketplace page once a version is published.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-04</span>"Open as Guide" was missing for a file named <code>.HTML</code> in capitals</div>
           <div class="why">Done 2027-01-01, on Bert's word ("perform all open points in list A"). The rule in <code>package.json</code> compared the file ending letter for letter; since version 0.3.1 it ignores upper and lower case, so every spelling of <code>.html</code> and <code>.htm</code> counts. A new unit test tries the rule on the spellings. Bert tried it on PCKantoor with a file named <code>Manual.HTML</code>, in the right-click menu and with the button in the editor: "Yes, it shows and the button works."</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-03</span>Let GitHub check every pull request by itself</div>

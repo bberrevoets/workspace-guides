@@ -1,0 +1,91 @@
+# Publishes the extension to the Visual Studio Marketplace when a release is published on GitHub.
+#
+# No stored token: the Marketplace trusts this workflow file in this repository (the Trusted Publishing policy of the
+# publisher BerrevoetsSystems, made once on https://marketplace.visualstudio.com/manage). That policy names this file:
+# after renaming it, change the policy too.
+#
+# Started by hand ("Run workflow" on GitHub), it only checks the Marketplace sign-in and publishes nothing.
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  # By hand: proves that the Marketplace accepts this repository and workflow. Safe to run at any time.
+  signin-check:
+    name: Marketplace sign-in check (publishes nothing)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Sign in to the Marketplace
+        run: node tools/release.js signin
+
+  # A release published on GitHub: test, package, attach the package to the release, publish it.
+  publish:
+    name: Publish to the Marketplace
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to attach the package to the GitHub release
+      id-token: write # to sign in to the Marketplace without a stored token
+
+    steps:
+      # The release's tag is what gets checked out. The icon is a file in Git LFS: without it the package has a broken icon.
+      - name: Checkout, with the files in Git LFS (the icon)
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Stops here when the tag is not "v" + the version in package.json, or when "private": true is still there.
+      - name: The release is what package.json says
+        run: node tools/release.js check "$TAG"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+
+      - name: Build and unit tests
+        run: npm test
+
+      - name: Package
+        run: npm run package
+
+      # First to the release on GitHub, then to the Marketplace: a run that failed at publishing can be started again.
+      - name: Attach the package to the GitHub release
+        run: gh release upload "$TAG" "build/workspace-guides-${TAG#v}.vsix" --clobber
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+
+      # Publishes exactly the file that was tested and attached. A version that is already in the Marketplace is an error.
+      - name: Publish to the Marketplace
+        run: npx vsce publish --oidc --packagePath "build/workspace-guides-${TAG#v}.vsix"
+        env:
+          TAG: ${{ github.event.release.tag_name }}

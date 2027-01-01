@@ -208,7 +208,8 @@
     "package": "node -e \"require('fs').mkdirSync('build', { recursive: true })\" && vsce package --out build/",
     "vscode:prepublish": "npm run compile",
     "icon": "node tools/make-icon.js",
-    "playground": "node tools/playground.js"
+    "playground": "node tools/playground.js",
+    "screenshots": "npm run compile && node tools/screenshots.js"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",

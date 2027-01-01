@@ -1,0 +1,74 @@
+/* The look of the example guides. A guide may load its own files: this style sheet sits next to the pages. */
+:root {
+  --page: #f7f8fa; --card: #ffffff; --ink: #1c2430; --muted: #5d6877; --line: #d8dde5;
+  --accent: #0b7285; --accent-soft: #d9eff3; --good: #1f7a4d; --good-soft: #dcf1e6; --bad: #b3261e; --bad-soft: #f9dedc;
+  --tp-5v: #c2410c; --tp-3v3: #0b7285; --tp-gnd: #475569; --board: #1f6f4a; --copper: #d9a441;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #171b21; --card: #1f252d; --ink: #e7ebf0; --muted: #9aa6b5; --line: #333c48;
+    --accent: #4fc3d6; --accent-soft: #163a42; --good: #6fcf9d; --good-soft: #173527; --bad: #f2998f; --bad-soft: #43201d;
+    --tp-5v: #fb923c; --tp-3v3: #4fc3d6; --tp-gnd: #94a3b8; --board: #1f6f4a; --copper: #e3b75a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 28px 20px 56px; background: var(--page); color: var(--ink); font: 15px/23px "Segoe UI", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; display: grid; gap: 22px; }
+/* A guide with a drawing: beside the steps when the tab is wide, above them when it is narrow */
+.columns { display: grid; gap: 22px; }
+@media (min-width: 820px) {
+  main.wide { max-width: 1000px; }
+  .columns { grid-template-columns: minmax(0, 1fr) 350px; align-items: start; }
+  .columns > aside { order: 2; position: sticky; top: 16px; }
+}
+h1 { font-size: 27px; line-height: 33px; margin: 0; }
+h2 { font-size: 18px; line-height: 24px; margin: 0 0 10px; }
+p { margin: 0; }
+a { color: var(--accent); }
+code { font: 13px/20px Consolas, "Cascadia Mono", monospace; }
+.kicker { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lead { color: var(--muted); margin-top: 6px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+
+/* How far: a bar and a sentence */
+.progress { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width 0.2s; }
+.progress output { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The drawing */
+figure { margin: 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--dot); }
+
+/* Steps */
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: step; }
+ol.steps > li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; counter-increment: step; }
+ol.steps > li.done { border-color: var(--good); }
+ol.steps input[type="checkbox"] { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--good); }
+ol.steps label { font-weight: 600; }
+ol.steps label::before { content: counter(step) ". "; color: var(--muted); font-weight: 400; }
+ol.steps .what { color: var(--muted); margin-top: 2px; }
+
+/* A field for a reading, with its check */
+.reading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.reading input { width: 92px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--ink);
+  font: 14px/20px Consolas, "Cascadia Mono", monospace; text-align: right; }
+.reading input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.reading .expect { color: var(--muted); }
+.reading .verdict { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.reading .verdict.good { background: var(--good-soft); color: var(--good); }
+.reading .verdict.bad { background: var(--bad-soft); color: var(--bad); }
+.reading .verdict:empty { display: none; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions .said { color: var(--muted); font-size: 13px; }
+textarea.copyout { width: 100%; min-height: 120px; margin-top: 10px; font: 13px/19px Consolas, monospace; }
+[hidden] { display: none !important; }
