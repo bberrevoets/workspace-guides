@@ -431,8 +431,13 @@ async function openMarkdownPreview(uri: vscode.Uri, fragment: string, column: vs
         }
         await vscode.commands.executeCommand('vscode.openWith', target, MARKDOWN_PREVIEW_EDITOR, column);
     } catch {
-        // A VS Code without that editor: the command still shows the preview, in a group of its own choosing.
-        await vscode.commands.executeCommand('markdown.showPreview', target);
+        // No preview editor: VS Code's Markdown extension is switched off. Then `markdown.showPreview` is gone too,
+        // and it would pick a group of its own anyway. The file as text, in the guide's group, always works.
+        await vscode.commands.executeCommand('vscode.open', uri, { viewColumn: column });
+        void vscode.window.showInformationMessage(
+            `Workspace Guides: the Markdown preview is not available, so ${path.basename(uri.fsPath)} is shown as text. ` +
+                "It needs VS Code's built-in extension Markdown Language Features.",
+        );
     }
 }
 

@@ -108,7 +108,9 @@ npx markdownlint-cli2 "**/*.md"
   first group when there is none, so a guide in a split view got its documents in the other panel (Bert, 0.1.0). The
   heading travels as the fragment of the address; the text document then has that fragment in its `uri` too. An
   earlier preview tab of the same file with a fragment is closed first, or it would only come to the front without
-  jumping. The integration test checks the group and the fragment; that the preview really scrolls to the heading
+  jumping. When the preview editor is missing (VS Code's Markdown extension switched off) the file opens as text,
+  in the guide's group, with a message; that path is not covered by a test. The integration test checks the group
+  and the fragment; that the preview really scrolls to the heading
   can only be seen by a person (Bert saw it with 0.1.1).
 - **The page gets a `<base href>`** to its folder, so relative pictures and styles load. With a base, `href="#id"`
   no longer means "this page": that is why the bridge scrolls to the target itself.
