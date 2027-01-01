@@ -47,3 +47,8 @@ jobs:
 
       - name: Package
         run: npm run package
+
+      # A fresh checkout has no build folder. Before the package command made one itself, packaging failed on Linux
+      # and wrote a file named "build" on Windows, where this job then passed without a package.
+      - name: The package is where the README says
+        run: node -e "const v = require('./package.json').version; require('fs').accessSync('build/workspace-guides-' + v + '.vsix')"
