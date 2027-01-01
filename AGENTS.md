@@ -46,8 +46,8 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
-- **State:** active. Version 0.1.0 is the first working version (2027-01-01); not installed anywhere and not published
-  yet. What a release still needs is in README *Before a Marketplace release* (publisher id, licence, icon).
+- **State:** active. Version 0.1.1 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
+  published yet. What a release still needs is in README *Before a Marketplace release* (publisher id, licence, icon).
 - **Decisions (Bert, 2027-01-01):** answers in a text file, not SQLite; the file is meant to go into git; own
   repository; private until the release.
 
@@ -59,7 +59,7 @@ Node.js 22 or newer and npm. VS Code itself runs extensions on its own Node (24 
 npm install                 # once
 npm run compile             # tsc: src/ -> out/
 npm test                    # compile + 37 unit tests in plain Node (node --test), a few seconds
-npm run test:integration    # compile + 7 checks in a separate copy of VS Code
+npm run test:integration    # compile + 8 checks in a separate copy of VS Code
 npm run package             # build/workspace-guides-<version>.vsix
 npx markdownlint-cli2 "**/*.md"
 ```
@@ -68,7 +68,7 @@ npx markdownlint-cli2 "**/*.md"
   is downloaded once into `.vscode-test/` (about 150 MB) and has its own settings and extensions. The test copies
   `test-fixtures/workspace` to a temporary folder, uses the clipboard and puts back what was on it. Tell Bert before
   running it. Its output is full of VS Code's own messages (`[RemoteAgentHostProtocol] ... Could not list installed
-  MCP servers`): noise from a fresh profile; look for the `ok` / `FAIL` lines and `all 7 checks passed`.
+  MCP servers`): noise from a fresh profile; look for the `ok` / `FAIL` lines and `all 8 checks passed`.
 - `F5` (launch configuration *Run Extension*) starts a second VS Code window with the extension and the sample guides.
   That is long-running: ask Bert first.
 
@@ -103,6 +103,13 @@ npx markdownlint-cli2 "**/*.md"
   replaces `window.localStorage` before the guide's own scripts read it. Its click listener runs in the capture
   phase on `window`: VS Code's own webview handler (bubble phase, on the document) would otherwise send a link to a
   local file to the web browser.
+- **A Markdown link opens with `vscode.openWith` and the editor `vscode.markdown.preview.editor`, never with the
+  command `markdown.showPreview`:** that command puts the preview in the group of the last *text editor*, or in the
+  first group when there is none, so a guide in a split view got its documents in the other panel (Bert, 0.1.0). The
+  heading travels as the fragment of the address; the text document then has that fragment in its `uri` too. An
+  earlier preview tab of the same file with a fragment is closed first, or it would only come to the front without
+  jumping. The integration test checks the group and the fragment; that the preview really scrolls to the heading
+  can only be seen by a person.
 - **The page gets a `<base href>`** to its folder, so relative pictures and styles load. With a base, `href="#id"`
   no longer means "this page": that is why the bridge scrolls to the target itself.
 - **Storage maps are built with `Object.fromEntries` / `Object.create(null)`,** never `map[key] = value` on a plain

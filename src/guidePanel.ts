@@ -10,6 +10,9 @@ import { classifyLink } from './core/links';
 
 export const GUIDE_VIEW_TYPE = 'workspaceGuides.guide';
 
+/** VS Code's own Markdown preview as an editor: unlike the command `markdown.showPreview` it can be told where to open. */
+const MARKDOWN_PREVIEW_EDITOR = 'vscode.markdown.preview.editor';
+
 const WRITE_DELAY_MS = 400;
 const RELOAD_DELAY_MS = 250;
 
@@ -35,8 +38,11 @@ export class GuidePanels implements vscode.Disposable {
 
     constructor(private readonly context: vscode.ExtensionContext) {}
 
-    /** Shows the guide, in its existing tab when it has one. */
-    open(guidePath: string, fragment = ''): GuidePanel {
+    /**
+     * Shows the guide, in its existing tab when it has one.
+     * @param column The editor group for a new tab; the group that has the focus when left out.
+     */
+    open(guidePath: string, fragment = '', column: vscode.ViewColumn = vscode.ViewColumn.Active): GuidePanel {
         const existing = this.panels.get(panelKey(guidePath));
         if (existing) {
             existing.reveal(fragment);
@@ -45,7 +51,7 @@ export class GuidePanels implements vscode.Disposable {
         const panel = vscode.window.createWebviewPanel(
             GUIDE_VIEW_TYPE,
             path.basename(guidePath),
-            { viewColumn: vscode.ViewColumn.Active },
+            { viewColumn: column },
             { ...webviewOptions(guidePath), enableFindWidget: true, retainContextWhenHidden: true },
         );
         return this.adopt(panel, guidePath, fragment);
@@ -95,7 +101,7 @@ export class GuidePanels implements vscode.Disposable {
         const key = panelKey(guidePath);
         const guide = new GuidePanel(panel, guidePath, fragment, {
             bridge: () => this.bridge(),
-            openGuide: (target, targetFragment) => this.open(target, targetFragment),
+            openGuide: (target, targetFragment, column) => this.open(target, targetFragment, column),
             changed: () => this.changed.fire(),
             closed: () => {
                 this.panels.delete(key);
@@ -116,7 +122,7 @@ export class GuidePanels implements vscode.Disposable {
 
 interface PanelHost {
     bridge(): string;
-    openGuide(guidePath: string, fragment: string): void;
+    openGuide(guidePath: string, fragment: string, column: vscode.ViewColumn): void;
     changed(): void;
     closed(): void;
 }
@@ -384,15 +390,49 @@ export class GuidePanel implements vscode.Disposable {
             void vscode.window.showWarningMessage(`Workspace Guides: the link points to a file that is not there: ${target.fsPath}`);
             return;
         }
+        // What a link opens goes into the editor group the guide itself is in, as a tab next to it.
+        const column = this.panel.viewColumn ?? vscode.ViewColumn.Active;
         const uri = vscode.Uri.file(target.fsPath);
         if (target.kind === 'markdown') {
-            // The Markdown preview jumps to the heading named in the fragment.
-            await vscode.commands.executeCommand('markdown.showPreview', target.fragment ? uri.with({ fragment: target.fragment }) : uri);
+            await openMarkdownPreview(uri, target.fragment, column);
         } else if (target.kind === 'guide') {
-            this.host.openGuide(target.fsPath, target.fragment);
+            this.host.openGuide(target.fsPath, target.fragment, column);
         } else {
-            await vscode.commands.executeCommand('vscode.open', uri);
+            await vscode.commands.executeCommand('vscode.open', uri, { viewColumn: column });
         }
+    }
+}
+
+/**
+ * Shows a Markdown file as preview in the given editor group, at the heading named in `fragment`.
+ *
+ * Not with the command `markdown.showPreview`: that one opens in the group of the last text editor, or in the first
+ * group when there is none, whatever group the guide is in. The preview editor takes the heading from the fragment
+ * of the address it is opened with.
+ */
+async function openMarkdownPreview(uri: vscode.Uri, fragment: string, column: vscode.ViewColumn): Promise<void> {
+    const target = fragment ? uri.with({ fragment }) : uri;
+    // A tab we opened before for this file at some heading would only come to the front, where the reader left it.
+    // Close it, so the preview opens again and jumps to the heading of this link.
+    const key = panelKey(uri.fsPath);
+    const earlier = vscode.window.tabGroups.all
+        .flatMap((group) => group.tabs)
+        .filter(
+            (tab) =>
+                tab.input instanceof vscode.TabInputCustom &&
+                tab.input.viewType === MARKDOWN_PREVIEW_EDITOR &&
+                tab.input.uri.scheme === 'file' &&
+                tab.input.uri.fragment !== '' &&
+                panelKey(tab.input.uri.fsPath) === key,
+        );
+    try {
+        if (earlier.length > 0) {
+            await vscode.window.tabGroups.close(earlier, true);
+        }
+        await vscode.commands.executeCommand('vscode.openWith', target, MARKDOWN_PREVIEW_EDITOR, column);
+    } catch {
+        // A VS Code without that editor: the command still shows the preview, in a group of its own choosing.
+        await vscode.commands.executeCommand('markdown.showPreview', target);
     }
 }
 

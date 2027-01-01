@@ -11,6 +11,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+Author: *Claude*
+
+- **0.1.1: a document opened from a link now appears in the guide's own panel** (2027-01-01, Bert, with screenshots:
+  with the guide in the right half of a split view, a click on a README link opened the preview "in the other panel
+  as a tab"). The Markdown preview was opened with VS Code's command `markdown.showPreview`, which picks the editor
+  group of the last text editor, or the first group when there is none, and does not look at the guide. It is now
+  opened with VS Code's Markdown preview editor (`vscode.openWith`), which takes the group as an argument: the group
+  the guide is in. Another guide and any other linked file open in that group too. A preview of the same file that
+  an earlier link opened is closed first, so every click jumps to its own heading. The test copy of VS Code checks
+  it with the guide in a second group (8 checks now, all pass); the jump to the heading itself was seen by Bert in
+  0.1.0 and has to be looked at again in this version.
+
 ### Added
 
 Author: *Claude*
