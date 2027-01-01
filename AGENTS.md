@@ -87,8 +87,8 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **State:** active. Version 0.4.0 is in the Visual Studio Marketplace since 2027-01-02, its first release there
   (<https://marketplace.visualstudio.com/items?itemName=BerrevoetsSystems.workspace-guides>). Bert chose the number: Microsoft advises
   an even middle number for a normal release. The versions before it, 0.1.0 to 0.3.1, were only installed from a
-  `.vsix` file. On Bert's PCKantoor the extension is installed from the Marketplace. How a release is made is in
-  README *Releasing*.
+  `.vsix` file. On Bert's PCKantoor and PCWerkkamer the extension is installed from the Marketplace; it has not run
+  on Linux yet (OP-11). How a release is made is in README *Releasing*.
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
   token). The publisher and the short name are the extension's address for good, now that it is released: never

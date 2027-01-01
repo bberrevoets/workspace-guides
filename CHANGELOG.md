@@ -22,6 +22,8 @@ Author: *Claude*
   BerrevoetsSystems.workspace-guides v0.4.0." Within five minutes the Marketplace listed it as validated and
   public. Its page shows the README with both pictures and the icon. On Bert's PCKantoor the extension is now
   installed from the Marketplace (0.4.0, in place of 0.3.1 from a file). The README links to the Marketplace page.
+  Bert installed it on his second PC, PCWerkkamer, the same night ("I installed the extension on the PCWerkkamer",
+  OP-12); read back from that PC: version 0.4.0, from the Marketplace.
 
 ## [0.4.0] - 2027-01-02
 
