@@ -1,0 +1,55 @@
+.vscodeignore
+  s_671e550b72d0a2::t_635333b9aff999 14,20-22
+AGENTS.md
+  s_671e550b72d0a2::t_e1b466116744ed 51-56,94,138-140
+  s_671e550b72d0a2::t_b187f74f12cb06 49,67,92,123-126
+CHANGELOG.md
+  s_671e550b72d0a2::t_b5e45e68d9c1a4 14-30
+  s_671e550b72d0a2::t_fabeb0965ded71 35-41
+README.md
+  s_671e550b72d0a2::t_84ac898ea14818 3-4,133,151,158-161,164-166
+  s_671e550b72d0a2::t_5005d68b19fad8 12,40-42,118,149
+media/icon.png
+  s_671e550b72d0a2::t_775f0f1646b0d8 1-3
+media/icon.svg
+  s_671e550b72d0a2::t_b3d2b15d2b92b4 1-17
+package-lock.json
+  s_671e550b72d0a2::t_20f5853bf1a2c5 11,448-687
+  s_671e550b72d0a2::t_b4d71fad9b22f5 3,9
+package.json
+  s_671e550b72d0a2::t_d41e92f576151c 6-7,29-32,208-209,212
+  s_671e550b72d0a2::t_27ac4ebe99f53d 5,191,197
+src/guidePanel.ts
+  s_671e550b72d0a2::t_2bca14868e6034 241-247
+src/test/integration/index.ts
+  s_671e550b72d0a2::t_5b3af9ca3c3d07 46
+  s_671e550b72d0a2::t_f0015fee1df8a1 131,133-138
+tools/make-icon.js
+  s_671e550b72d0a2::t_eb03a69abfd249 1-11
+src/core/glob.ts
+  s_671e550b72d0a2::t_699539b7540226 1-104
+src/extension.ts
+  s_671e550b72d0a2::t_e52e4856a25429 17-18,173
+src/guideTree.ts
+  s_671e550b72d0a2::t_e89a08456fec9b 8,36-40,46-50,52-54,57-60,64
+src/test/unit/glob.test.ts
+  s_671e550b72d0a2::t_86114cdb84a290 1-74
+test-fixtures/workspace/Manual/Docs/Guides/Cased.HTML
+  s_671e550b72d0a2::t_f04bac9dcc518a 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b86927e876bc89737c58b4a462a1bcd2e3b82a1e",
+  "prompts": {},
+  "sessions": {
+    "s_671e550b72d0a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "596813e3-4d51-4dfe-935b-9a25304e87b6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
