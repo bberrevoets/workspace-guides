@@ -25,15 +25,16 @@ alone does not tell you.
   list of systems, change the ruleset in the same session (`gh api repos/bberrevoets/workspace-guides/rulesets`), or
   nothing can merge. The window test is not part of it: it needs a screen, and it stays a test to run by hand. Watch
   a run with `gh pr checks <number> --watch`; a failed step's text comes with `gh run view <run> --log-failed`.
-- **A release on GitHub publishes to the Marketplace** (OP-08, written 2027-01-01; no release has been made with it
-  yet): [.github/workflows/release.yml](.github/workflows/release.yml) runs when a release is published. It stops
-  unless the tag is `v` + the version in `package.json` and `"private": true` is gone (`node tools/release.js check`),
-  then tests, packages, attaches the package to the release and runs `vsce publish --oidc` on that same file. No
-  stored token: the publisher's Trusted Publishing policy names owner `bberrevoets`, repository `workspace-guides`,
+- **A release on GitHub publishes to the Marketplace** (OP-08, written 2027-01-01):
+  [.github/workflows/release.yml](.github/workflows/release.yml) runs when a release is published. It stops unless
+  the tag is `v` + the version in `package.json` and `"private": true` is gone (`node tools/release.js check`), then
+  tests, packages, attaches the package to the release and runs `vsce publish --oidc` on that same file. No stored
+  token: the publisher's Trusted Publishing policy names owner `bberrevoets`, repository `workspace-guides`,
   workflow `release.yml`, no environment. After renaming the workflow file, the policy must change too. Started by
-  hand (`gh workflow run release.yml`) it only checks the Marketplace sign-in and publishes nothing. **Never make a
-  release, and never take `"private": true` out, without Bert's word: a published version and its name cannot be
-  taken back.**
+  hand (`gh workflow run release.yml`) it only checks the Marketplace sign-in and publishes nothing: green on
+  2027-01-02, right after Bert made the policy (OP-07). **Never make a release without Bert's word: a published
+  version and its name cannot be taken back.** The steps are in README *Releasing*: version and CHANGELOG in a pull
+  request, then a release on `main` with the tag `v` + the version.
 - After cloning, run `git config pull.rebase true` once, so `git pull` rebases instead of creating merge commits.
 - Work on a branch per topic, push it, and open a PR to `main` only when Bert asks for it, assigned to him
   (`gh pr create --assignee bberrevoets`). PRs are squash-merged. After a merge: switch to `main` and pull, then delete the
@@ -79,10 +80,9 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
-- **State:** active. Version 0.3.1 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
-  published yet. What the first release still needs is in README *Releasing* (the Trusted Publishing policy, the
-  lock out of `package.json`, the name search once more). The first version there will be 0.4.0 (Bert, 2027-01-01:
-  Microsoft advises an even middle number for a normal release).
+- **State:** active. Version 0.4.0 (2027-01-02), the first release for the Marketplace (Bert chose the number on
+  2027-01-01: Microsoft advises an even middle number for a normal release). The versions before it, 0.1.0 to 0.3.1,
+  were only installed from a `.vsix` file, on Bert's PCKantoor. How a release is made is in README *Releasing*.
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
   token). The publisher is part of the extension's id: never change it after a release.
@@ -233,7 +233,8 @@ npx markdownlint-cli2 "**/*.md"
   (`.vscodeignore`). A clone or a CI checkout without LFS has a pointer file in its place and packages a broken icon.
 - **`"private": true` in `package.json` does not stop the packaging tool:** `@vscode/vsce` 4.1.1 never reads that line
   (no mention of it in its code); it is npm's, and stops `npm publish` only. What makes it a lock against publishing
-  by accident is `tools/release.js check`, which the release workflow runs before anything is published.
+  by accident is `tools/release.js check`, which the release workflow runs before anything is published. The line
+  was in until 0.3.1 and came out with 0.4.0, the first release; the check stays, for a project that puts it back.
 - **The Marketplace sign-in check uses the packaging tool's own code:** `tools/release.js signin` calls
   `getOIDCCredential` from `@vscode/vsce/out/oidc`, the function behind `vsce publish --oidc`. That path is not part
   of the tool's public interface: after a vsce update, run the check once (`gh workflow run release.yml`). It cannot
