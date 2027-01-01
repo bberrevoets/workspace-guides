@@ -120,3 +120,21 @@ Author: *Claude*
   from outside, existing answers, clipboard, the Markdown preview, the guide list). All pass.
 - AI agent setup: [AGENTS.md](AGENTS.md) as the single instruction file, a [CLAUDE.md](CLAUDE.md) stub that imports it,
   markdownlint (180 characters), Git LFS rules and this changelog.
+
+### Security
+
+Author: *Claude*
+
+- **Development only: the packaging tool gets a repaired `minimatch`** (2027-01-01, Bert: "2 alerts are on the
+  repository, please address and resolve them"). Dependabot, GitHub's robot that watches the packages a project uses,
+  reported two known faults of medium severity in `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249: a crafted pattern can make
+  the matching use a great deal of time and memory; GHSA-c859-jr93-m5j4: its function `escape()` can return a
+  pattern that matches more or less than the text it stands for). `minimatch` is a library that tells whether a file
+  name fits a pattern; it is not in the extension, it comes with `@vscode/vsce`, the tool behind `npm run package`,
+  which uses it to apply `.vscodeignore`. The risk here was small: the patterns are this project's own, and the tool
+  does not call `escape()`. Both faults are repaired from 11.0.8 on, and the newest release of the tool (4.1.1) asks for 10.x, so
+  `package.json` now forces 11 with an `overrides` block (11.0.33 in the lock file). `npm audit` reports nothing
+  any more. Checked: the 55 unit tests pass, and a package built before and one built after the change hold the same
+  14 files with the same contents, apart from the new block in `package.json` itself. No new version: the
+  extension's code is unchanged. The override comes out again when the tool asks for `minimatch` 11 itself (open
+  point OP-23).
