@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide That Clicks</title>
+</head>
+<body>
+<h1>A guide that follows its own links</h1>
+<p><a id="md" href="../notes.md#second-part">the notes</a></p>
+<script>
+  // For the tests: click the Markdown link, and copy a text, without a person.
+  window.addEventListener('load', function () {
+    navigator.clipboard.writeText('from the guide').then(function () {
+      localStorage.setItem('linked-copied', 'yes');
+      document.getElementById('md').click();
+    });
+  });
+</script>
+</body>
+</html>

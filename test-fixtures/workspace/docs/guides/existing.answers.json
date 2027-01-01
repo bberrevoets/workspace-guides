@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "guide": "existing.html",
+  "storage": {
+    "existing-state": {
+      "ticks": {
+        "a": true
+      }
+    }
+  }
+}

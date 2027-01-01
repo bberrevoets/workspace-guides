@@ -1,0 +1,176 @@
+# Workspace Guides
+
+A Visual Studio Code extension that opens the HTML guides of a project in a VS Code tab, and keeps what you tick and
+fill in as a text file next to the guide, so it can go into git.
+
+A guide here is an ordinary, standalone HTML page: a check list, a test procedure with fields for readings, a build
+manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
+Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
+
+**State:** version 0.1.0, the first working version (2027-01-01). Not in the Marketplace yet.
+
+## What it does
+
+- **Shows a guide in a tab.** The page runs as it is: its own styles, scripts, pictures and fonts.
+- **Keeps the answers in the project.** Everything the page stores with `localStorage` goes to a text file next to the
+  guide: `check.html` gets `check.answers.json`. It is readable, it shows in a diff, and whether it goes into git is up
+  to you.
+- **Follows links the right way.** A link to a Markdown file opens VS Code's Markdown preview, at the heading the link
+  names. A link to another guide opens that guide. A web address opens in your web browser. A jump inside the page
+  just scrolls.
+- **Lists the guides** of the workspace in the **Guides** view of the Explorer side bar, by their title.
+- **Reloads by itself** when the guide file changes, and when the answers file changes outside VS Code (a `git pull`,
+  another program).
+- **Copying works:** a "Copy results" button that uses the clipboard goes through VS Code's clipboard.
+
+## Using it
+
+| You want to | Do this |
+| --- | --- |
+| Open a guide | Click it in the **Guides** view, or right-click any `.html` file and choose **Open as Guide** |
+| Pick a guide by name | `Ctrl+Shift+P`, **Workspace Guides: Open Guide...** |
+| Reload the guide | `Ctrl+R` in its tab (`Cmd+R` on a Mac), or the reload button in the tab's title bar |
+| Search in the guide | `Ctrl+F` in its tab |
+| See the HTML of the guide | The **Open Guide Source** button in the tab's title bar |
+| See the stored answers | `Ctrl+Shift+P`, **Workspace Guides: Open Answers File** |
+
+The **Guides** view lists every HTML file under a `docs/guides` folder. The setting `workspaceGuides.include` changes
+that, `workspaceGuides.exclude` names the folders that are skipped.
+
+A guide tab comes back after a restart of VS Code, scrolled to where you were.
+
+## The answers file
+
+```json
+{
+  "format": 1,
+  "guide": "check.html",
+  "storage": {
+    "my-check-list": {
+      "ticks": {
+        "step-1": true
+      }
+    }
+  }
+}
+```
+
+- `storage` holds what the page put in `localStorage`, per key. A value that is JSON is written as JSON, so a tick is
+  one line in a diff; any other value is written as the text it is.
+- The file is written a moment after each change and removed when the page has nothing stored.
+- **In git or not:** commit the `*.answers.json` files to share the answers, or add `*.answers.json` to `.gitignore`
+  to keep them on one machine.
+- You can edit the file by hand, and so can a script or an AI assistant. An open guide picks the change up.
+
+## Moving answers out of a web browser
+
+A guide you used in a web browser before has its answers in that browser. To take them over, once per guide:
+
+1. In that browser, with the guide open: open the developer tools (`F12`), go to **Console** and run
+   `copy(JSON.stringify(localStorage))`.
+2. In VS Code, with the guide open in its tab: `Ctrl+Shift+P`, **Workspace Guides: Import Answers from a Browser
+   (Clipboard)**.
+
+Only the entries whose key is named in the guide's own source are taken; what other pages stored is left out.
+
+## Writing a guide
+
+Any HTML page works. To have its state kept, store it with `localStorage`, the way a page would in a browser:
+
+```html
+<label><input type="checkbox" id="step-1"> Solder the connector</label>
+<script>
+  const KEY = 'my-check-list';
+  const state = JSON.parse(localStorage.getItem(KEY) || '{"ticks":{}}');
+  const box = document.getElementById('step-1');
+  box.checked = !!state.ticks['step-1'];
+  box.addEventListener('change', () => {
+    state.ticks['step-1'] = box.checked;
+    localStorage.setItem(KEY, JSON.stringify(state));
+  });
+</script>
+```
+
+Such a page also still works in a web browser; there it stores in the browser, as before.
+
+## Limits
+
+- **Trusted workspaces only.** A guide's scripts run when it is shown, so the extension is off in a workspace you have
+  not trusted.
+- **Only `localStorage` is kept.** `sessionStorage`, cookies and IndexedDB are not.
+- **No dialog boxes.** `alert()`, `confirm()` and `prompt()` do nothing in a VS Code tab. Use something on the page
+  itself.
+- **A jump inside the page does not set `:target`,** so CSS that styles the target of a link does not apply.
+- **Local folders only:** no remote or browser-only (virtual) workspaces yet.
+- A guide may load its own files, files from the workspace, and anything over `https`.
+
+## Installing
+
+Until it is in the Marketplace the extension is one file, `workspace-guides-<version>.vsix`:
+
+```sh
+npm install
+npm run package
+code --install-extension build/workspace-guides-0.1.0.vsix
+```
+
+Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.
+
+## Developing
+
+Needs Node.js 22 or newer.
+
+```sh
+npm install              # once
+npm run compile          # TypeScript to out/
+npm test                 # unit tests, plain Node, a few seconds
+npm run test:integration # the extension in a separate copy of VS Code (a window opens for some seconds)
+npm run package          # build/workspace-guides-<version>.vsix
+```
+
+`F5` in VS Code starts a second VS Code window with the extension loaded and the sample guides of
+`test-fixtures/workspace` open.
+
+The integration test downloads its own copy of VS Code into `.vscode-test/` the first time (about 150 MB). It uses
+the clipboard for a moment and puts back what was on it.
+
+### How it is built
+
+| Part | What it does |
+| --- | --- |
+| `src/extension.ts` | Commands, the Guides view, bringing tabs back after a restart |
+| `src/guidePanel.ts` | One guide in one tab: shows the page, writes the answers file, follows links, watches files |
+| `src/guideTree.ts` | Finds the guides and lists them |
+| `src/core/` | The parts without VS Code in them: the answers file, the page preparation, what a link points to |
+| `media/bridge.js` | Runs inside the guide's page: the stand-in for `localStorage`, the clipboard, the link clicks |
+
+## Before a Marketplace release
+
+Not done yet, and all of it is needed first:
+
+- A publisher account at the Visual Studio Marketplace; its id goes into `publisher` in `package.json` (the value
+  there now, `berrevoets-systems`, is a working name).
+- A licence (`LICENSE` file and the `license` field). Until then `npm run package` skips the licence check.
+- An icon (128 × 128 PNG) and screenshots in this README.
+- `"private": true` out of `package.json`, and a decision on making the repository public.
+
+## Conventions
+
+- **Branching:** GitHub Flow. `main` is protected and accepts changes only through pull requests.
+- **Markdown:** linted with `markdownlint-cli2`, 180 character limit.
+
+  ```sh
+  npx markdownlint-cli2 "**/*.md"
+  ```
+
+- **Binaries:** tracked with Git LFS; the covered types and any deliberate exceptions are listed in
+  [AGENTS.md](AGENTS.md). Run `git lfs install` once per machine before cloning; in a clone made without it, run
+  `git lfs install` and then `git lfs pull` to download the files.
+- **Agent instructions:** in [AGENTS.md](AGENTS.md), read by Claude Code, Codex and any other coding agent.
+  `CLAUDE.md` only imports it, so edit `AGENTS.md`.
+
+## Author
+
+Bert Berrevoets — Berrevoets Systems — <bert@berrevoets.net>
+
+Repository: <https://github.com/bberrevoets/workspace-guides>

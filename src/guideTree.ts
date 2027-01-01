@@ -1,0 +1,124 @@
+/**
+ * The "Guides" list in the Explorer side bar: every guide of the workspace, by its title.
+ */
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import * as vscode from 'vscode';
+import { answersPathFor } from './core/answers';
+import { extractTitle } from './core/html';
+
+export interface GuideEntry {
+    uri: vscode.Uri;
+    title: string;
+    /** The guide's path inside its workspace folder, with forward slashes. */
+    relativePath: string;
+    hasAnswers: boolean;
+}
+
+/** The title is near the top of the file: read the first part only, guides can be large. */
+function readTitle(fsPath: string): string | undefined {
+    let handle: number | undefined;
+    try {
+        handle = fs.openSync(fsPath, 'r');
+        const buffer = Buffer.alloc(16 * 1024);
+        const read = fs.readSync(handle, buffer, 0, buffer.length, 0);
+        return extractTitle(buffer.toString('utf8', 0, read));
+    } catch {
+        return undefined;
+    } finally {
+        if (handle !== undefined) {
+            fs.closeSync(handle);
+        }
+    }
+}
+
+/** Every guide in the workspace, sorted by title. */
+export async function findGuides(): Promise<GuideEntry[]> {
+    const entries: GuideEntry[] = [];
+    for (const folder of vscode.workspace.workspaceFolders ?? []) {
+        const settings = vscode.workspace.getConfiguration('workspaceGuides', folder.uri);
+        const include = settings.get<string>('include') || '**/docs/guides/**/*.{html,htm}';
+        const exclude = settings.get<string>('exclude') || undefined;
+        const found = await vscode.workspace.findFiles(
+            new vscode.RelativePattern(folder, include),
+            exclude ? new vscode.RelativePattern(folder, exclude) : undefined,
+            2000,
+        );
+        for (const uri of found) {
+            entries.push({
+                uri,
+                title: readTitle(uri.fsPath) ?? path.basename(uri.fsPath),
+                relativePath: path.relative(folder.uri.fsPath, uri.fsPath).split(path.sep).join('/'),
+                hasAnswers: fs.existsSync(answersPathFor(uri.fsPath)),
+            });
+        }
+    }
+    return entries.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' }));
+}
+
+export class GuideTree implements vscode.TreeDataProvider<GuideEntry>, vscode.Disposable {
+    private readonly changed = new vscode.EventEmitter<void>();
+    private readonly subscriptions: vscode.Disposable[] = [];
+    private refreshTimer: NodeJS.Timeout | undefined;
+
+    readonly onDidChangeTreeData = this.changed.event;
+
+    constructor() {
+        // Any HTML file that comes, goes or changes (its title) can change the list.
+        const watcher = vscode.workspace.createFileSystemWatcher('**/*.{html,htm}');
+        this.subscriptions.push(
+            watcher,
+            watcher.onDidCreate(() => this.refreshSoon()),
+            watcher.onDidDelete(() => this.refreshSoon()),
+            watcher.onDidChange(() => this.refreshSoon()),
+            vscode.workspace.onDidChangeWorkspaceFolders(() => this.refresh()),
+            vscode.workspace.onDidChangeConfiguration((event) => {
+                if (event.affectsConfiguration('workspaceGuides')) {
+                    this.refresh();
+                }
+            }),
+        );
+    }
+
+    refresh(): void {
+        this.changed.fire();
+    }
+
+    refreshSoon(): void {
+        if (this.refreshTimer) {
+            clearTimeout(this.refreshTimer);
+        }
+        this.refreshTimer = setTimeout(() => {
+            this.refreshTimer = undefined;
+            this.refresh();
+        }, 500);
+    }
+
+    getTreeItem(entry: GuideEntry): vscode.TreeItem {
+        const item = new vscode.TreeItem(entry.title, vscode.TreeItemCollapsibleState.None);
+        const folder = path.posix.dirname(entry.relativePath);
+        item.description = entry.hasAnswers ? `${folder} · answers saved` : folder;
+        item.tooltip = entry.hasAnswers
+            ? `${entry.relativePath}\nAnswers: ${path.basename(answersPathFor(entry.uri.fsPath))}`
+            : entry.relativePath;
+        item.iconPath = new vscode.ThemeIcon(entry.hasAnswers ? 'checklist' : 'book');
+        item.contextValue = 'guide';
+        item.resourceUri = entry.uri;
+        item.command = { command: 'workspaceGuides.openFile', title: 'Open as Guide', arguments: [entry.uri] };
+        return item;
+    }
+
+    getChildren(entry?: GuideEntry): Promise<GuideEntry[]> {
+        return entry ? Promise.resolve([]) : findGuides();
+    }
+
+    dispose(): void {
+        if (this.refreshTimer) {
+            clearTimeout(this.refreshTimer);
+        }
+        for (const subscription of this.subscriptions) {
+            subscription.dispose();
+        }
+        this.changed.dispose();
+    }
+}

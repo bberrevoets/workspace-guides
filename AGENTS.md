@@ -1,0 +1,118 @@
+# AGENTS.md
+
+Instructions for AI coding agents (Claude Code, Codex and others) working in this repository. `CLAUDE.md` only imports
+this file, so edit this one. [README.md](README.md) describes the project for people; this file lists what the code
+alone does not tell you.
+
+<!-- repo-init:start -->
+## Repository Info
+
+- **Company:** Berrevoets Systems
+- **Author:** Bert Berrevoets
+- **Contact:** <bert@berrevoets.net>
+- **Remote:** <https://github.com/bberrevoets/workspace-guides> (private)
+
+## Workflow Rules
+
+- **GitHub Flow:** `main` is the default and only long-lived branch. It is protected by the ruleset "Protect main":
+  no direct pushes, no deletion, changes only through a pull request, and all PR conversations must be resolved
+  before merging. Merged head branches are deleted automatically.
+- After cloning, run `git config pull.rebase true` once, so `git pull` rebases instead of creating merge commits.
+- Work on a branch per topic, push it, and open a PR to `main` only when Bert asks for it, assigned to him
+  (`gh pr create --assignee bberrevoets`). PRs are squash-merged. After a merge: switch to `main` and pull, then delete the
+  local branch with `git branch -D <branch>` (`-d` refuses after a squash merge) once
+  `gh pr view <branch> --json state,headRefOid` shows `MERGED` and the same commit as `git rev-parse <branch>`.
+- **"Update the documentation"** means `AGENTS.md`, the project's own `README.md` files (not vendored third-party ones)
+  and `CHANGELOG.md`; then commit and push.
+- [CHANGELOG.md](CHANGELOG.md) follows Keep a Changelog: the Attributors list at the top, and one `Author: *Name*`
+  line under each section heading (`### Added`, `### Changed`, ...).
+- Markdown must pass `markdownlint-cli2 "**/*.md"` with [.markdownlint.json](.markdownlint.json) (180-character
+  lines) before every commit.
+- Binaries go through Git LFS: every `filter=lfs` pattern in `.gitattributes` — the standard set (PDF, ZIP, PNG,
+  JPEG, STEP/STP, STL, 3MF, F3D/F3Z) plus any pattern this repository adds. Add a pattern there before committing
+  another binary type (GIF, BMP, ...). The patterns are lowercase and match `X.PNG` only where `core.ignorecase` is
+  true (Windows, macOS); on a case-sensitive system check a new binary with `git check-attr filter -- <file>` before
+  committing it.
+- Commit messages use the conventional style (`feat:`, `fix:`, `docs:`, `chore:`).
+<!-- repo-init:end -->
+
+## Project Overview
+
+**Workspace Guides** is a Visual Studio Code extension (TypeScript). It shows a project's standalone HTML guides in a
+VS Code tab and writes what the page stores in `localStorage` to a text file next to the guide
+(`check.html` → `check.answers.json`), so answers can be reviewed and committed. Links in a guide go where they
+belong: a Markdown file to VS Code's Markdown preview, another HTML file to a guide tab, a web address to the browser.
+
+- **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
+  developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
+  names or brand; his conventions arrive through settings and defaults only.
+- **State:** active. Version 0.1.0 is the first working version (2027-01-01); not installed anywhere and not published
+  yet. What a release still needs is in README *Before a Marketplace release* (publisher id, licence, icon).
+- **Decisions (Bert, 2027-01-01):** answers in a text file, not SQLite; the file is meant to go into git; own
+  repository; private until the release.
+
+## Commands
+
+Node.js 22 or newer and npm. VS Code itself runs extensions on its own Node (24 in VS Code 1.151).
+
+```bash
+npm install                 # once
+npm run compile             # tsc: src/ -> out/
+npm test                    # compile + 37 unit tests in plain Node (node --test), a few seconds
+npm run test:integration    # compile + 7 checks in a separate copy of VS Code
+npm run package             # build/workspace-guides-<version>.vsix
+npx markdownlint-cli2 "**/*.md"
+```
+
+- **The integration test opens a VS Code window on the screen for some seconds** and closes it. That copy of VS Code
+  is downloaded once into `.vscode-test/` (about 150 MB) and has its own settings and extensions. The test copies
+  `test-fixtures/workspace` to a temporary folder, uses the clipboard and puts back what was on it. Tell Bert before
+  running it. Its output is full of VS Code's own messages (`[RemoteAgentHostProtocol] ... Could not list installed
+  MCP servers`): noise from a fresh profile; look for the `ok` / `FAIL` lines and `all 7 checks passed`.
+- `F5` (launch configuration *Run Extension*) starts a second VS Code window with the extension and the sample guides.
+  That is long-running: ask Bert first.
+
+## Repository Layout
+
+| Path | What it is |
+| --- | --- |
+| `package.json` | The extension's manifest: commands, the Guides view, menus, the `Ctrl+R` key, settings |
+| `src/extension.ts` | `activate`: commands, the tree, the serializer that brings tabs back after a restart |
+| `src/guidePanel.ts` | `GuidePanels` (one tab per guide file) and `GuidePanel` (render, messages, write, watch, links) |
+| `src/guideTree.ts` | `findGuides()` and the Guides view |
+| `src/core/answers.ts` | The answers file: path, text format, load, save |
+| `src/core/html.ts` | `prepareGuideHtml()`: the additions to the page's head; title; security policy |
+| `src/core/links.ts` | `classifyLink()`: what a link in a guide points to |
+| `media/bridge.js` | The script that runs inside the guide's page (plain JavaScript, not compiled) |
+| `src/test/unit/` | Unit tests, `node:test`; `bridge.test.ts` runs `bridge.js` in a stand-in page (`node:vm`) |
+| `src/test/integration/` | `runTest.ts` starts the test VS Code; `index.ts` runs inside it |
+| `test-fixtures/workspace/` | Three sample guides and a Markdown file, for the tests and for `F5` |
+| `.vscodeignore` | What stays out of the package; the package holds `package.json`, README, CHANGELOG, `out/`, `media/` |
+| `out/`, `build/`, `.vscode-test/`, `node_modules/` | Generated, not in git |
+
+## Conventions
+
+- **`src/core/` never imports `vscode`.** That is what lets the unit tests run in plain Node. Logic goes there; the
+  files next to it only connect it to VS Code.
+- **The answers file is a contract** (`format: 1`): other people's repositories will hold these files. A change to
+  its shape needs a higher `format`, reading the old one, and a CHANGELOG entry. A stored string is written as real
+  JSON only when it is an object or array and `JSON.stringify(JSON.parse(s)) === s`; everything else stays a string,
+  so the page always gets back exactly what it stored. Keys are sorted; a guide with nothing stored has no file.
+- **`media/bridge.js`:** the marker `__WG_DATA__` must appear exactly once and the text `</script` never (a unit test
+  checks both): the file is pasted into a `<script>` element. It must stay the first script of the page, because it
+  replaces `window.localStorage` before the guide's own scripts read it. Its click listener runs in the capture
+  phase on `window`: VS Code's own webview handler (bubble phase, on the document) would otherwise send a link to a
+  local file to the web browser.
+- **The page gets a `<base href>`** to its folder, so relative pictures and styles load. With a base, `href="#id"`
+  no longer means "this page": that is why the bridge scrolls to the target itself.
+- **Storage maps are built with `Object.fromEntries` / `Object.create(null)`,** never `map[key] = value` on a plain
+  object: a key named `__proto__` must stay data.
+- **Writes are delayed 400 ms and flushed** on reload, on closing the tab and in `deactivate`. While a write waits, a
+  change of the answers file on disk is ignored on purpose: the tab holds the newer state.
+- **`webview.html` set to the same text does not reload the page.** A forced reload adds a counter comment.
+- **`@types/vscode` must not be newer than `engines.vscode`** (the packaging tool refuses), and `@types/node` stays
+  at 22, the Node of the oldest VS Code the extension supports.
+- **`npm audit` reports `minimatch` (moderate) through `@vscode/vsce`:** the packaging tool, not part of the extension.
+  The extension has no runtime dependencies; keep it that way unless there is a strong reason.
+- **`npm run package` passes `--skip-license`** until the repository has a `LICENSE`; take the flag out then.
+- Messages for the user start with `Workspace Guides:` and are plain sentences.

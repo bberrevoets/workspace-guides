@@ -1,0 +1,147 @@
+/**
+ * Runs inside the test copy of VS Code: opens the sample guides in a real webview and checks what ends up on disk.
+ * No test framework: a list of named checks, run in order (later ones build on earlier ones).
+ */
+import * as assert from 'node:assert/strict';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import * as vscode from 'vscode';
+import type { WorkspaceGuidesApi } from '../../extension';
+
+const TIMEOUT_MS = 20_000;
+
+function sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** Waits until `probe` gives a value; fails with `what` when it takes too long. */
+async function waitFor<T>(what: string, probe: () => T | undefined | Promise<T | undefined>): Promise<T> {
+    const end = Date.now() + TIMEOUT_MS;
+    let lastError: unknown;
+    while (Date.now() < end) {
+        try {
+            const value = await probe();
+            if (value !== undefined) {
+                return value;
+            }
+        } catch (error) {
+            lastError = error;
+        }
+        await sleep(100);
+    }
+    throw new Error(`Timed out waiting for: ${what}${lastError ? ` (last error: ${lastError})` : ''}`);
+}
+
+export async function run(): Promise<void> {
+    const workspace = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+    assert.ok(workspace, 'the test workspace is open');
+    const guides = path.join(workspace, 'docs', 'guides');
+    const guide = (name: string) => vscode.Uri.file(path.join(guides, name));
+    const answers = (name: string): Record<string, unknown> | undefined => {
+        const file = path.join(guides, name);
+        return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')).storage as Record<string, unknown>) : undefined;
+    };
+    const sampleState = () => answers('sample.answers.json')?.['sample-guide-state'] as { opened: number; ticks: object } | undefined;
+
+    const extension = vscode.extensions.getExtension<WorkspaceGuidesApi>('berrevoets-systems.workspace-guides');
+    assert.ok(extension, 'the extension is installed in the test copy of VS Code');
+    const api = await extension.activate();
+    const clipboardBefore = await vscode.env.clipboard.readText();
+
+    const checks: Array<[string, () => Promise<void>]> = [
+        [
+            'a guide that stores with localStorage gets an answers file next to it',
+            async () => {
+                await vscode.commands.executeCommand('workspaceGuides.openFile', guide('sample.html'));
+                const state = await waitFor('sample.answers.json with opened = 1', () => (sampleState()?.opened === 1 ? sampleState() : undefined));
+                assert.deepEqual(state, { opened: 1, ticks: {} });
+                assert.equal(answers('sample.answers.json')?.['sample-plain'], 'text value');
+                assert.deepEqual(api.openGuides().map((p) => path.basename(p)), ['sample.html']);
+                const text = fs.readFileSync(path.join(guides, 'sample.answers.json'), 'utf8');
+                assert.ok(text.includes('"guide": "sample.html"') && text.endsWith('\n'), 'the file is readable text');
+            },
+        ],
+        [
+            'after a reload the page gets back what it stored',
+            async () => {
+                await vscode.commands.executeCommand('workspaceGuides.reload');
+                await waitFor('opened = 2', () => (sampleState()?.opened === 2 ? true : undefined));
+            },
+        ],
+        [
+            'a change to the answers file from outside reaches the open guide',
+            async () => {
+                await sleep(800); // let the write of the previous check settle
+                const file = path.join(guides, 'sample.answers.json');
+                const changed = JSON.parse(fs.readFileSync(file, 'utf8'));
+                changed.storage['sample-guide-state'].opened = 10;
+                changed.storage['sample-guide-state'].ticks = { one: true };
+                fs.writeFileSync(file, JSON.stringify(changed, null, 2) + '\n');
+                const state = await waitFor('opened = 11', () => (sampleState()?.opened === 11 ? sampleState() : undefined));
+                assert.deepEqual(state?.ticks, { one: true });
+            },
+        ],
+        [
+            'opening the same guide again uses its tab',
+            async () => {
+                await vscode.commands.executeCommand('workspaceGuides.openFile', guide('sample.html'));
+                await sleep(500);
+                assert.equal(api.openGuides().length, 1);
+                assert.equal(sampleState()?.opened, 11, 'the page was not loaded again');
+            },
+        ],
+        [
+            'answers that are already on disk reach the page',
+            async () => {
+                await vscode.commands.executeCommand('workspaceGuides.openFile', guide('existing.html'));
+                const seen = await waitFor('existing-seen', () => answers('existing.answers.json')?.['existing-seen']);
+                assert.deepEqual(seen, { ticks: { a: true } });
+                assert.deepEqual(answers('existing.answers.json')?.['existing-state'], { ticks: { a: true } });
+            },
+        ],
+        [
+            'copying in a guide reaches the clipboard, and a Markdown link opens the Markdown preview',
+            async () => {
+                await vscode.commands.executeCommand('workspaceGuides.openFile', guide('linked.html'));
+                await waitFor('linked-copied', () => answers('linked.answers.json')?.['linked-copied']);
+                assert.equal(await vscode.env.clipboard.readText(), 'from the guide');
+                await waitFor('a Markdown preview tab', () =>
+                    vscode.window.tabGroups.all
+                        .flatMap((group) => group.tabs)
+                        .some((tab) => tab.input instanceof vscode.TabInputWebview && /markdown\.preview/.test(tab.input.viewType))
+                        ? true
+                        : undefined,
+                );
+            },
+        ],
+        [
+            'the Guides list finds every sample guide',
+            async () => {
+                const found = await vscode.workspace.findFiles('**/docs/guides/**/*.{html,htm}');
+                assert.deepEqual(found.map((uri) => path.basename(uri.fsPath)).sort(), ['existing.html', 'linked.html', 'sample.html']);
+                await vscode.commands.executeCommand('workspaceGuides.refresh');
+            },
+        ],
+    ];
+
+    const failed: string[] = [];
+    try {
+        for (const [name, check] of checks) {
+            try {
+                await check();
+                console.log(`  ok    ${name}`);
+            } catch (error) {
+                failed.push(name);
+                console.error(`  FAIL  ${name}\n${error instanceof Error ? error.stack : error}`);
+            }
+        }
+    } finally {
+        api.flush();
+        await vscode.env.clipboard.writeText(clipboardBefore);
+        await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+    }
+    if (failed.length > 0) {
+        throw new Error(`${failed.length} of ${checks.length} checks failed: ${failed.join('; ')}`);
+    }
+    console.log(`  all ${checks.length} checks passed`);
+}

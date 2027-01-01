@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide With Answers</title>
+</head>
+<body>
+<h1>A guide that already has answers</h1>
+<p>It found: <code id="found"></code></p>
+<script>
+  // Copies what was stored before under a second key, so a test can see that the page received it.
+  var found = localStorage.getItem('existing-state');
+  document.getElementById('found').textContent = String(found);
+  if (found !== null) { localStorage.setItem('existing-seen', found); }
+</script>
+</body>
+</html>

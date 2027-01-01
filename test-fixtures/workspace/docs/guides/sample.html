@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample Guide</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  li { margin: 0.4rem 0; }
+</style>
+</head>
+<body>
+<h1>Sample guide</h1>
+<p>Opened <strong id="opened">?</strong> times. Tick a box, close the tab, open it again: the tick is still there,
+and it is in <code>sample.answers.json</code> next to this file.</p>
+<ol>
+  <li><label><input type="checkbox" data-id="one"> The first step</label></li>
+  <li><label><input type="checkbox" data-id="two"> The second step</label></li>
+</ol>
+<p>Links: <a href="../notes.md#second-part">a Markdown file, at a heading</a>,
+<a href="existing.html">another guide</a>, <a href="#end">the end of this page</a>,
+<a href="https://code.visualstudio.com/">a web page</a>.</p>
+<p><button id="copy">Copy the ticks</button> <span id="copied"></span></p>
+<p id="end" style="margin-top: 60rem">The end.</p>
+<script>
+  var KEY = 'sample-guide-state';
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.opened = (state.opened || 0) + 1;
+  state.ticks = state.ticks || {};
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+  save();
+  localStorage.setItem('sample-plain', 'text value');
+  document.getElementById('opened').textContent = state.opened;
+  document.querySelectorAll('input[data-id]').forEach(function (box) {
+    box.checked = !!state.ticks[box.dataset.id];
+    box.addEventListener('change', function () {
+      if (box.checked) { state.ticks[box.dataset.id] = true; } else { delete state.ticks[box.dataset.id]; }
+      save();
+    });
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(Object.keys(state.ticks).join(', ') || 'no ticks').then(function () {
+      document.getElementById('copied').textContent = 'Copied.';
+    });
+  });
+</script>
+</body>
+</html>

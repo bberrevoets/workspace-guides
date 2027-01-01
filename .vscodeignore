@@ -1,0 +1,18 @@
+# What does NOT go into the extension package. The package holds: package.json, README, CHANGELOG, out/ and media/.
+.vscode/**
+.vscode-test/**
+.github/**
+.claude/**
+src/**
+out/test/**
+**/*.map
+**/*.ts
+test-fixtures/**
+build/**
+node_modules/**
+tsconfig.json
+.gitignore
+.gitattributes
+.markdownlint*
+AGENTS.md
+CLAUDE.md

@@ -1,0 +1,5 @@
+{
+  // Lint only the project's own Markdown: skip what .gitignore excludes (node_modules/, build output, Unity's Library/).
+  // The rules stay in .markdownlint.json.
+  "gitignore": true
+}

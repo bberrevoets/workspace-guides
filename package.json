@@ -1,0 +1,212 @@
+{
+  "name": "workspace-guides",
+  "displayName": "Workspace Guides",
+  "description": "Open the interactive HTML guides that live in your project in a VS Code tab. Ticks and answers are stored as text next to the guide, so they can go into git.",
+  "version": "0.1.0",
+  "publisher": "berrevoets-systems",
+  "private": true,
+  "author": {
+    "name": "Bert Berrevoets"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bberrevoets/workspace-guides.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "guide",
+    "checklist",
+    "html",
+    "documentation",
+    "markdown"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onWebviewPanel:workspaceGuides.guide"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "A guide is an HTML page from the workspace and its scripts run when it is shown. Workspace Guides only works in a workspace you trust."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "workspaceGuides.open",
+        "title": "Open Guide...",
+        "category": "Workspace Guides",
+        "icon": "$(book)"
+      },
+      {
+        "command": "workspaceGuides.openFile",
+        "title": "Open as Guide",
+        "category": "Workspace Guides",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "workspaceGuides.reload",
+        "title": "Reload Guide",
+        "category": "Workspace Guides",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "workspaceGuides.refresh",
+        "title": "Refresh Guide List",
+        "category": "Workspace Guides",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "workspaceGuides.openSource",
+        "title": "Open Guide Source",
+        "category": "Workspace Guides",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "workspaceGuides.openAnswers",
+        "title": "Open Answers File",
+        "category": "Workspace Guides",
+        "icon": "$(json)"
+      },
+      {
+        "command": "workspaceGuides.importBrowserStorage",
+        "title": "Import Answers from a Browser (Clipboard)",
+        "category": "Workspace Guides"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "workspaceGuides.guides",
+          "name": "Guides",
+          "icon": "$(book)",
+          "contextualTitle": "Workspace Guides"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "workspaceGuides.guides",
+        "contents": "No guides found in this workspace.\nA guide is an HTML file. By default every HTML file under a docs/guides folder is listed.\n[Open an HTML File as Guide](command:workspaceGuides.open)\n[Change Where Guides Are Found](command:workbench.action.openSettings?%22workspaceGuides%22)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "workspaceGuides.refresh",
+          "when": "view == workspaceGuides.guides",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "workspaceGuides.openSource",
+          "when": "view == workspaceGuides.guides && viewItem == guide",
+          "group": "inline"
+        },
+        {
+          "command": "workspaceGuides.openSource",
+          "when": "view == workspaceGuides.guides && viewItem == guide",
+          "group": "1_open@1"
+        },
+        {
+          "command": "workspaceGuides.openAnswers",
+          "when": "view == workspaceGuides.guides && viewItem == guide",
+          "group": "1_open@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "workspaceGuides.openFile",
+          "when": "resourceExtname == .html || resourceExtname == .htm",
+          "group": "navigation@9"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "workspaceGuides.openFile",
+          "when": "resourceExtname == .html || resourceExtname == .htm",
+          "group": "navigation"
+        },
+        {
+          "command": "workspaceGuides.reload",
+          "when": "activeWebviewPanelId == workspaceGuides.guide",
+          "group": "navigation@1"
+        },
+        {
+          "command": "workspaceGuides.openSource",
+          "when": "activeWebviewPanelId == workspaceGuides.guide",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "workspaceGuides.reload",
+          "when": "activeWebviewPanelId == workspaceGuides.guide"
+        },
+        {
+          "command": "workspaceGuides.openSource",
+          "when": "activeWebviewPanelId == workspaceGuides.guide"
+        },
+        {
+          "command": "workspaceGuides.openAnswers",
+          "when": "activeWebviewPanelId == workspaceGuides.guide"
+        },
+        {
+          "command": "workspaceGuides.importBrowserStorage",
+          "when": "activeWebviewPanelId == workspaceGuides.guide"
+        },
+        {
+          "command": "workspaceGuides.refresh",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "workspaceGuides.reload",
+        "key": "ctrl+r",
+        "mac": "cmd+r",
+        "when": "activeWebviewPanelId == workspaceGuides.guide"
+      }
+    ],
+    "configuration": {
+      "title": "Workspace Guides",
+      "properties": {
+        "workspaceGuides.include": {
+          "type": "string",
+          "default": "**/docs/guides/**/*.{html,htm}",
+          "scope": "resource",
+          "markdownDescription": "Which HTML files are listed as guides in the **Guides** view: a glob pattern, relative to each workspace folder. Any other HTML file can still be opened with **Open as Guide**."
+        },
+        "workspaceGuides.exclude": {
+          "type": "string",
+          "default": "**/{node_modules,.git,bin,obj,out,dist,build}/**",
+          "scope": "resource",
+          "markdownDescription": "Folders that are skipped when looking for guides: a glob pattern."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test \"out/test/unit/**/*.test.js\"",
+    "test:integration": "npm run compile && node out/test/integration/runTest.js",
+    "package": "vsce package --out build/ --skip-license",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.100.0",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "7.1.2"
+  }
+}
