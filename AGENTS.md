@@ -18,6 +18,13 @@ alone does not tell you.
 - **GitHub Flow:** `main` is the default and only long-lived branch. It is protected by the ruleset "Protect main":
   no direct pushes, no deletion, changes only through a pull request, and all PR conversations must be resolved
   before merging. Merged head branches are deleted automatically.
+- **GitHub checks every pull request** (since 2027-01-01, OP-03): the workflow [.github/workflows/ci.yml](.github/workflows/ci.yml)
+  runs install, `npm test`, the Markdown check and `npm run package` on Linux and on Windows, for every pull request
+  to `main` and for `main` after a merge. The ruleset asks for both checks by name, `test (ubuntu-latest)` and
+  `test (windows-latest)`: a pull request cannot merge until both are green. After renaming the job or changing its
+  list of systems, change the ruleset in the same session (`gh api repos/bberrevoets/workspace-guides/rulesets`), or
+  nothing can merge. The window test is not part of it: it needs a screen, and it stays a test to run by hand. Watch
+  a run with `gh pr checks <number> --watch`; a failed step's text comes with `gh run view <run> --log-failed`.
 - After cloning, run `git config pull.rebase true` once, so `git pull` rebases instead of creating merge commits.
 - Work on a branch per topic, push it, and open a PR to `main` only when Bert asks for it, assigned to him
   (`gh pr create --assignee bberrevoets`). PRs are squash-merged. After a merge: switch to `main` and pull, then delete the
@@ -102,7 +109,7 @@ npm install                 # once
 npm run compile             # tsc: src/ -> out/
 npm test                    # compile + 57 unit tests in plain Node (node --test), a few seconds
 npm run test:integration    # compile + 9 checks in a separate copy of VS Code
-npm run package             # build/workspace-guides-<version>.vsix
+npm run package             # build/workspace-guides-<version>.vsix (makes the folder build/ first)
 npx markdownlint-cli2 "**/*.md"
 ```
 
@@ -135,6 +142,7 @@ npx markdownlint-cli2 "**/*.md"
 | `tools/playground.js` | `npm run playground`: copies the sample guides to `build/playground` for `F5` |
 | `docs/guides/open-points.html` | The project's open points, a guide itself; not in the package |
 | `LICENSE` | The MIT licence; the packaging tool puts it into the package as `LICENSE.txt` |
+| `.github/workflows/ci.yml` | What GitHub runs on every pull request: build, unit tests, Markdown check, package |
 | `.vscodeignore` | What stays out of the package; it holds `package.json`, README, CHANGELOG, LICENSE, `out/`, `media/` |
 | `out/`, `build/`, `.vscode-test/`, `node_modules/` | Generated, not in git |
 
@@ -202,6 +210,12 @@ npx markdownlint-cli2 "**/*.md"
 - **The icon is a PNG in Git LFS** (`media/icon.png`, 256 × 256): the Marketplace refuses an SVG as icon. Change
   `media/icon.svg`, run `npm run icon`, commit both. The drawing and `tools/` stay out of the package
   (`.vscodeignore`). A clone or a CI checkout without LFS has a pointer file in its place and packages a broken icon.
+- **`npm run package` makes `build/` itself** before it calls the packaging tool (0.3.1). That folder is not in git.
+  Given `--out build/` without the folder, `vsce` stopped on Linux (`ENOTDIR`) and on Windows wrote the package as a
+  file named `build`. It never showed on Bert's PC, where the folder had existed since the first build; the first run
+  of the CI workflow found it. The workflow also checks that the package is at `build/workspace-guides-<version>.vsix`.
+- **The unit tests pass on Linux** (GitHub's machine, first seen 2027-01-01). The extension itself has not run there:
+  that is OP-11.
 - **`npm run package` checks for the licence** (since 2027-01-01; before that it passed `--skip-license`). The
   package holds 15 files, `LICENSE.txt` among them. The copyright line in `LICENSE` is worded as in Git Info
   Extension: "Bert Berrevoets, Berrevoets Systems".

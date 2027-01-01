@@ -78,6 +78,13 @@ Author: *Claude*
 
 Author: *Claude*
 
+- **0.3.1, development only: `npm run package` works in a fresh copy of the repository** (2027-01-01). The command
+  told the packaging tool to write into `build/`, a folder that is not in git. Without the folder the tool stopped
+  with an error on Linux, and on Windows it wrote the package as a file named `build`, with no ending. On Bert's PC
+  the folder had existed since the first build, so it never showed there; the README's *Installing* steps failed for
+  anybody who started from a fresh clone. Found by the first run of the new checks on GitHub (below). The command
+  now makes the folder first; tried in a fresh copy on Windows and by GitHub on both systems.
+
 - **0.3.1: "Open as Guide" shows for a file named `.HTML` too** (2027-01-01, Bert: "perform all open points in list
   A"; this is OP-04). The entry in the right-click menu of the Explorer, and the button in the title bar of an editor,
   showed only for a name that ends in `.html` or `.htm` in small letters: the condition in `package.json` compared
@@ -113,6 +120,15 @@ Author: *Claude*
 ### Added
 
 Author: *Claude*
+
+- **GitHub checks every pull request by itself** (2027-01-01, Bert: "perform all open points in list A"; this is
+  OP-03). Until now the tests ran only when Claude ran them. The new workflow `.github/workflows/ci.yml`, a script
+  that GitHub runs, does the same on a Linux and on a Windows machine for every pull request to `main`, and for
+  `main` after a merge: install, build, the unit tests, the Markdown check, the package, and a look whether the
+  package is where the README says. The ruleset "Protect main" now asks for both checks (`test (ubuntu-latest)`,
+  `test (windows-latest)`): a pull request cannot merge until both are green. It is the first time the unit tests
+  ran on Linux: all 57 pass there. The first run also found a fault, in the package command (above, under Fixed).
+  Not part of it: the window test, which needs a screen (offered as OP-25 on the open-points page).
 
 - **The MIT licence** (2027-01-01, Bert's answer to open point OP-05: "MIT"). A licence says what others may do with
   the code; without one nobody may use or copy it. New: the file `LICENSE`, worded as in Bert's Git Info Extension

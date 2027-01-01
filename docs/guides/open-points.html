@@ -135,7 +135,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
       data-who    bert | claude | both | event   (event: nobody can act, it has to arrive or happen)
       data-since  the day the point opened, YYYY-MM-DD
       data-ask    optional: a question to Bert; the page then shows a field for his answer
-  - A new point gets the next free number, and a number is never used again. NEXT FREE: OP-25.
+  - A new point gets the next free number, and a number is never used again. NEXT FREE: OP-26.
     Write it as a short story in plain words: what it is, why it matters, when it is done. Say what a thing is the
     first time it comes up. A point from the hand-over or from notes, and not checked in the code, says so.
   - A point that moves on (a decision is made, so the work can start) moves to the list of what it waits for now
@@ -265,18 +265,9 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-A" class="group" aria-labelledby="grp-A-h">
     <h2 id="grp-A-h"><span class="gl">A</span>Can be done now<span class="gc" data-count="A"></span></h2>
-    <p>Nothing has to be decided or to happen first. All three are work for Claude: say which one to start.</p>
+    <p>Nothing has to be decided or to happen first. What is here now is yours: a try-out of something Claude
+      built.</p>
     <ol class="items" data-group="A">
-      <li data-id="OP-03" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-03 settled">
-        <div><div class="title"><span class="n">OP-03</span><span class="text">Let GitHub check every pull request by itself</span></div>
-          <div class="why"><b>What</b>Nothing checks a pull request by itself yet: the tests run when Claude runs
-            them. A workflow, a script that GitHub runs, can build the extension and run the unit tests and the
-            Markdown check on every pull request. The window test stays out at first: it needs a screen, and
-            GitHub's Linux machines have none without extra set-up. Git Info Extension, your Visual Studio
-            extension, has such a workflow (<code>ci.yml</code>) to start from.</div>
-          <div class="why"><b>Done when</b>A pull request shows the checks with a green mark, and the ruleset
-            "Protect main" asks for them.</div>
-          <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
       <li data-id="OP-04" data-who="bert" data-since="2027-01-01" data-ask="Does the entry show?"><input type="checkbox" aria-label="OP-04 settled">
         <div><div class="title"><span class="n">OP-04</span><span class="text">Try "Open as Guide" on a file named <code>.HTML</code> in capitals</span></div>
           <div class="why"><b>What</b>Right-clicking an HTML file showed "Open as Guide" only when its name ended
@@ -466,6 +457,16 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
           <div class="why"><b>Done when</b>You said yes or no.</div>
           <div class="why"><b>More</b><a href="../../README.md#writing-a-guide">README, Writing a guide</a></div>
           <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+      <li data-id="OP-25" data-who="bert" data-since="2027-01-01" data-ask="Do you want it?"><input type="checkbox" aria-label="OP-25 settled">
+        <div><div class="title"><span class="n">OP-25</span><span class="text">Let GitHub run the window test too</span></div>
+          <div class="why"><b>What</b>GitHub checks every pull request since 2027-01-01 (OP-03), but not with the
+            window test: the one that opens the sample guides in a real VS Code and looks at what lands on disk.
+            It needs a screen. GitHub's Windows machine has one; on its Linux machine a stand-in screen can be
+            started first. It would make every check some minutes longer, and it is the only test that runs the
+            extension itself, on Linux too. Offered by Claude, not asked for.</div>
+          <div class="why"><b>Done when</b>You said yes or no. With a yes: the window test runs in the checks
+            of a pull request, on both systems, and is green.</div>
+          <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
 
@@ -498,6 +499,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-03</span>Let GitHub check every pull request by itself</div>
+          <div class="why">Done 2027-01-01, on Bert's word ("perform all open points in list A"). A workflow, a script that GitHub runs, now builds the extension, runs the unit tests and the Markdown check and makes the package, on a Linux and on a Windows machine, for every pull request. Pull request 11 shows both checks green, and the ruleset "Protect main" asks for them: nothing merges until both pass. Its first run found a fault: <code>npm run package</code> failed in a fresh copy of the repository, because the folder <code>build</code> is not in git. That is repaired. The window test is not part of the checks: offered as OP-25.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-02</span>Check the date on which publishing with a stored token ends</div>
           <div class="why">Answered 2027-01-01, on Bert's word ("perform all open points in list A"): the date is right. Microsoft's publishing page, in its version of 2026-12-15, says that on 27 January 2027 the "global" personal access tokens are retired, and a token for publishing has to be such a one. The blog post it links to says they stop working after that date, and that the date was moved once, from 1 December 2026. The plan to publish without a token (OP-07) stays. In the README, <i>Before a Marketplace release</i>.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-24</span>Let GitHub watch for passwords in what is pushed</div>

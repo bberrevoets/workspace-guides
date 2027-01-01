@@ -198,6 +198,8 @@ repository is public, both since 2027-01-01.
 ## Conventions
 
 - **Branching:** GitHub Flow. `main` is protected and accepts changes only through pull requests.
+- **Checks:** GitHub builds and tests every pull request on Linux and on Windows ([ci.yml](.github/workflows/ci.yml)):
+  the unit tests, the Markdown check and the package. Both must be green before a pull request can merge.
 - **Markdown:** linted with `markdownlint-cli2`, 180 character limit.
 
   ```sh
