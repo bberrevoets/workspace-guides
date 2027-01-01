@@ -44,6 +44,15 @@ Author: *Claude*
   on. Bert chose "Renew the copy anyway", so the script now empties the folder and fills it again, and the folder
   itself stays. He tried that with the window open too: the terminal said "a fresh copy", and "yes, the tick is
   gone".
+- **Documents only: the short name `workspace-guides` is free in the Marketplace** (2027-01-01, Bert: "perform OP-01
+  on the open-points"). The hand-over said that the display name "Workspace Guides" was free and that the short name,
+  the one in the extension's address, was never looked up. Microsoft's documentation wants both unique in the whole
+  Marketplace. Claude searched the Marketplace: no extension of any publisher has that short name or that display
+  name, and the address `BerrevoetsSystems.workspace-guides` is not in use. The search itself was tried first on four
+  existing extensions, which it found by their short names. What cannot be seen from outside is a hidden extension or
+  a name that a removed one left reserved, and nothing holds a name until the first release, so the search is
+  repeated just before it. `AGENTS.md` has the result and how to search, the README lists the repeat under *Before a
+  Marketplace release*, and OP-01 is under "Closed" on the open-points page.
 
 ### Fixed
 

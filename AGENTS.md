@@ -57,6 +57,23 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
   token). The publisher is part of the extension's id: never change it after a release.
+- **Both names were free in the Marketplace on 2027-01-01** (open point OP-01, looked up by Claude). Microsoft's
+  documentation says that the short name (`name`, here `workspace-guides`) and the display name (`displayName`,
+  "Workspace Guides") must each be unique in the whole Marketplace, and that the name of a removed extension stays
+  reserved for good. Found: no extension of any publisher has that short name or that display name, and the address
+  `BerrevoetsSystems.workspace-guides` is not in use.
+  - **Two limits.** A hidden extension, or a name that a removed one left reserved, cannot be seen from outside. And
+    nothing holds a name before the first release: repeat the search just before it (OP-10 on the open-points page).
+    If publishing answers `The extension '...' already exists in the Marketplace`, a new name is Bert's decision.
+  - **How to search:** `POST https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery`, header
+    `Accept: application/json;api-version=7.2-preview.1`, body `{"filters":[{"criteria":[{"filterType":8,
+    "value":"Microsoft.VisualStudio.Code"},{"filterType":10,"value":"workspace-guides"}],"pageNumber":1,
+    "pageSize":50}],"flags":0}`. Type 10 is the search text, type 8 limits it to VS Code, type 7 takes a whole id
+    (`publisher.name`). The text search returns the extension whose short name is the search text (tried on four
+    existing ones), so no result means nobody has it. Many requests in a row are refused for a while (`403`).
+  - Do not conclude from old extensions that a short name only has to be unique per publisher: 63 publishers have an
+    extension named `helloworld`, but the newest is from 2021, and of 293 extensions published on 2026-12-31 and
+    2027-01-01 none has the short name of an older one.
 - **Brand:** Berrevoets Systems (Bert, 2027-01-01: "at least the extension must be branded by Berrevoets Systems").
   Colours and shapes come from the skill `berrevoets-systems-brand`. Icon: his choice B of three candidates, the
   steps of a guide as solder points on a copper trace.

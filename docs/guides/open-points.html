@@ -261,18 +261,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-A" class="group" aria-labelledby="grp-A-h">
     <h2 id="grp-A-h"><span class="gl">A</span>Can be done now<span class="gc" data-count="A"></span></h2>
-    <p>Nothing has to be decided or to happen first. All four are work for Claude: say which one to start.</p>
+    <p>Nothing has to be decided or to happen first. All three are work for Claude: say which one to start.</p>
     <ol class="items" data-group="A">
-      <li data-id="OP-01" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-01 settled">
-        <div><div class="title"><span class="n">OP-01</span><span class="text">Look up whether the short name <code>workspace-guides</code> is free in the Marketplace</span></div>
-          <div class="why"><b>What</b>An extension has two names: the one people see, "Workspace Guides", and the
-            short technical one in its address, <code>workspace-guides</code>. The hand-over of 2027-01-01 says
-            that Microsoft wants both to be unique, that the first was free that day, and that the second was
-            never looked up.</div>
-          <div class="why"><b>Done when</b>Claude looked it up and the answer is in AGENTS.md. If the short name
-            is taken, a new one is a decision for you, and it has to be made before the first release: the name
-            is part of the extension's address for good.</div>
-          <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
       <li data-id="OP-02" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-02 settled">
         <div><div class="title"><span class="n">OP-02</span><span class="text">Check the date on which publishing with a stored token ends</span></div>
           <div class="why"><b>What</b>A personal access token is a stored password that lets a program publish
@@ -333,8 +323,9 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-C" class="group" aria-labelledby="grp-C-h">
     <h2 id="grp-C-h"><span class="gl">C</span>Release work<span class="gc" data-count="C"></span></h2>
-    <p>What has to be in place before the first version goes to the Marketplace. It starts after list B, and
-      after OP-01: the short name must be known to be free.</p>
+    <p>What has to be in place before the first version goes to the Marketplace. It starts after list B. The
+      short name <code>workspace-guides</code> was looked up on 2027-01-01 and is free (OP-01, under
+      <a href="#closed-h">Closed</a>).</p>
     <ol class="items" data-group="C">
       <li data-id="OP-07" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-07 settled">
         <div><div class="title"><span class="n">OP-07</span><span class="text">Tell the Marketplace that this repository may publish</span></div>
@@ -367,7 +358,10 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
         <div><div class="title"><span class="n">OP-10</span><span class="text">Take the lock against publishing out of <code>package.json</code></span></div>
           <div class="why"><b>What</b>The line <code>"private": true</code> marks the project as not for
             publishing: a lock against doing it by accident. The README lists taking it out as needed before a
-            release. It comes out as the last step, when everything else in this list is in place.</div>
+            release. It comes out as the last step, when everything else in this list is in place. Just before
+            it Claude searches the Marketplace once more for the two names of the extension: they were free on
+            2027-01-01 (OP-01), but nothing holds a name until the first version is published. AGENTS.md says
+            how to search.</div>
           <div class="why"><b>Done when</b>The first version is in the Marketplace.</div>
           <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
@@ -522,6 +516,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-01</span>Is the short name <code>workspace-guides</code> free in the Marketplace?</div>
+          <div class="why">Answered 2027-01-01, on Bert's word ("perform OP-01 on the open-points"): yes, it is free. Claude searched the Marketplace: no extension of any publisher has the short name <code>workspace-guides</code> or the display name "Workspace Guides", and the address <code>BerrevoetsSystems.workspace-guides</code> is not in use. Not visible from outside: a hidden extension, or a name that a removed one left reserved. The search is repeated just before the first release (OP-10). What was searched and how is in AGENTS.md, <i>Project Overview</i>.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title">F5 wrote answers files into the sample guides</div>
           <div class="why">Done 2027-01-01, on Bert's word ("let F5 open a throw-away copy too"): <code>F5</code> opens a fresh copy in <code>build/playground</code>. Bert tried it, also with the window still open ("yes, the tick is gone"). Pull request 6. Closed before this page had numbers.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title">The Guides list of this repository showed the sample guides</div>
