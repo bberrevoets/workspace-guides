@@ -109,7 +109,7 @@ npx markdownlint-cli2 "**/*.md"
   heading travels as the fragment of the address; the text document then has that fragment in its `uri` too. An
   earlier preview tab of the same file with a fragment is closed first, or it would only come to the front without
   jumping. The integration test checks the group and the fragment; that the preview really scrolls to the heading
-  can only be seen by a person.
+  can only be seen by a person (Bert saw it with 0.1.1).
 - **The page gets a `<base href>`** to its folder, so relative pictures and styles load. With a base, `href="#id"`
   no longer means "this page": that is why the bridge scrolls to the target itself.
 - **Storage maps are built with `Object.fromEntries` / `Object.create(null)`,** never `map[key] = value` on a plain

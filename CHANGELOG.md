@@ -22,8 +22,8 @@ Author: *Claude*
   opened with VS Code's Markdown preview editor (`vscode.openWith`), which takes the group as an argument: the group
   the guide is in. Another guide and any other linked file open in that group too. A preview of the same file that
   an earlier link opened is closed first, so every click jumps to its own heading. The test copy of VS Code checks
-  it with the guide in a second group (8 checks now, all pass); the jump to the heading itself was seen by Bert in
-  0.1.0 and has to be looked at again in this version.
+  it with the guide in a second group (8 checks now, all pass). **Seen by Bert on PCKantoor (2027-01-01):** with the
+  guide in the right panel, the README link opens next to it and jumps to its heading ("yes, all works").
 
 ### Added
 
