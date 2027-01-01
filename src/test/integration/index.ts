@@ -42,6 +42,11 @@ export async function run(): Promise<void> {
         return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')).storage as Record<string, unknown>) : undefined;
     };
     const sampleState = () => answers('sample.answers.json')?.['sample-guide-state'] as { opened: number; ticks: object } | undefined;
+    /** The count of tick boxes in an answers file. */
+    const progress = (name: string): { done: number; total: number } | undefined => {
+        const file = path.join(guides, name);
+        return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).progress : undefined;
+    };
 
     const extension = vscode.extensions.getExtension<WorkspaceGuidesApi>('BerrevoetsSystems.workspace-guides');
     assert.ok(extension, 'the extension is installed in the test copy of VS Code');
@@ -62,6 +67,13 @@ export async function run(): Promise<void> {
             },
         ],
         [
+            'the tick boxes of the page are counted into the answers file',
+            async () => {
+                const count = await waitFor('a count in sample.answers.json', () => progress('sample.answers.json'));
+                assert.deepEqual(count, { done: 0, total: 2 });
+            },
+        ],
+        [
             'after a reload the page gets back what it stored',
             async () => {
                 await vscode.commands.executeCommand('workspaceGuides.reload');
@@ -71,7 +83,7 @@ export async function run(): Promise<void> {
         [
             'a change to the answers file from outside reaches the open guide',
             async () => {
-                await sleep(800); // let the write of the previous check settle
+                await sleep(1500); // let the writes of the previous check settle
                 const file = path.join(guides, 'sample.answers.json');
                 const changed = JSON.parse(fs.readFileSync(file, 'utf8'));
                 changed.storage['sample-guide-state'].opened = 10;
@@ -79,6 +91,9 @@ export async function run(): Promise<void> {
                 fs.writeFileSync(file, JSON.stringify(changed, null, 2) + '\n');
                 const state = await waitFor('opened = 11', () => (sampleState()?.opened === 11 ? sampleState() : undefined));
                 assert.deepEqual(state?.ticks, { one: true });
+                // The page ticked its first box from those answers: the count follows.
+                await waitFor('a count of 1 of 2', () => (progress('sample.answers.json')?.done === 1 ? true : undefined));
+                assert.deepEqual(progress('sample.answers.json'), { done: 1, total: 2 });
             },
         ],
         [
@@ -97,6 +112,8 @@ export async function run(): Promise<void> {
                 const seen = await waitFor('existing-seen', () => answers('existing.answers.json')?.['existing-seen']);
                 assert.deepEqual(seen, { ticks: { a: true } });
                 assert.deepEqual(answers('existing.answers.json')?.['existing-state'], { ticks: { a: true } });
+                await sleep(1200);
+                assert.equal(progress('existing.answers.json'), undefined, 'a page without tick boxes gets no count');
             },
         ],
         [

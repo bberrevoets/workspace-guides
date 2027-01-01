@@ -9,7 +9,7 @@ A guide here is an ordinary, standalone HTML page: a check list, a test procedur
 manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
 Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
 
-**State:** version 0.2.1 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
+**State:** version 0.3.0 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
 
 ## What it does
 
@@ -21,7 +21,8 @@ Markdown file shows plain text. Workspace Guides shows the same page inside VS C
   names. A link to another guide opens that guide. Both open as a tab next to the guide, in the same editor group,
   also when the guide sits in a split view. A web address opens in your web browser. A jump inside the page just
   scrolls.
-- **Lists the guides** of the workspace in the **Guides** view of the Explorer side bar, by their title.
+- **Lists the guides** of the workspace in the **Guides** view of the Explorer side bar, by their title, with how far
+  each one is: "6 of 33 ticked", and a check mark when all its boxes are ticked.
 - **Reloads by itself** when the guide file changes, and when the answers file changes outside VS Code (a `git pull`,
   another program).
 - **Copying works:** a "Copy results" button that uses the clipboard goes through VS Code's clipboard.
@@ -49,6 +50,10 @@ A guide tab comes back after a restart of VS Code, scrolled to where you were.
 {
   "format": 1,
   "guide": "check.html",
+  "progress": {
+    "done": 1,
+    "total": 12
+  },
   "storage": {
     "my-check-list": {
       "ticks": {
@@ -61,6 +66,10 @@ A guide tab comes back after a restart of VS Code, scrolled to where you were.
 
 - `storage` holds what the page put in `localStorage`, per key. A value that is JSON is written as JSON, so a tick is
   one line in a diff; any other value is written as the text it is.
+- `progress` is the count behind the guide in the **Guides** view: how many of the page's tick boxes are ticked, and
+  how many there are. The page counts them itself while it is open, so the number is as of the last time the guide
+  was open in VS Code. A guide without tick boxes has no `progress`. It is a summary only: nothing reads answers
+  from it.
 - The file is written a moment after each change and removed when the page has nothing stored.
 - **In git or not:** commit the `*.answers.json` files to share the answers, or add `*.answers.json` to `.gitignore`
   to keep them on one machine.
@@ -97,6 +106,10 @@ Any HTML page works. To have its state kept, store it with `localStorage`, the w
 
 Such a page also still works in a web browser; there it stores in the browser, as before.
 
+**What is counted.** Every tick box of the page (`<input type="checkbox">`) is a step for the count in the Guides
+view, ticked or not, also when it is hidden or folded away. A box that is not a step, such as a "dark colours"
+switch, stays out of the count with the attribute `data-guide-skip`; a `disabled` box is left out too.
+
 ## Limits
 
 - **Trusted workspaces only.** A guide's scripts run when it is shown, so the extension is off in a workspace you have
@@ -115,7 +128,7 @@ Until it is in the Marketplace the extension is one file, `workspace-guides-<ver
 ```sh
 npm install
 npm run package
-code --install-extension build/workspace-guides-0.2.1.vsix
+code --install-extension build/workspace-guides-0.3.0.vsix
 ```
 
 Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.
@@ -147,7 +160,7 @@ the clipboard for a moment and puts back what was on it.
 | `src/guidePanel.ts` | One guide in one tab: shows the page, writes the answers file, follows links, watches files |
 | `src/guideTree.ts` | Finds the guides and lists them |
 | `src/core/` | The parts without VS Code in them: the answers file, the page preparation, links, glob patterns |
-| `media/bridge.js` | Runs inside the guide's page: the stand-in for `localStorage`, the clipboard, the link clicks |
+| `media/bridge.js` | Runs inside the guide's page: the stand-in for `localStorage`, the clipboard, the link clicks, the count |
 | `media/icon.svg`, `icon.png` | The icon: the steps of a guide as solder points on a copper trace, two of them done |
 
 ## Before a Marketplace release

@@ -46,7 +46,7 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
-- **State:** active. Version 0.2.1 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
+- **State:** active. Version 0.3.0 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
   published yet. What a release still needs is in README *Before a Marketplace release* (publisher id, licence, icon).
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
@@ -64,8 +64,8 @@ Node.js 22 or newer and npm. VS Code itself runs extensions on its own Node (24 
 ```bash
 npm install                 # once
 npm run compile             # tsc: src/ -> out/
-npm test                    # compile + 46 unit tests in plain Node (node --test), a few seconds
-npm run test:integration    # compile + 8 checks in a separate copy of VS Code
+npm test                    # compile + 55 unit tests in plain Node (node --test), a few seconds
+npm run test:integration    # compile + 9 checks in a separate copy of VS Code
 npm run package             # build/workspace-guides-<version>.vsix
 npx markdownlint-cli2 "**/*.md"
 ```
@@ -74,7 +74,7 @@ npx markdownlint-cli2 "**/*.md"
   is downloaded once into `.vscode-test/` (about 150 MB) and has its own settings and extensions. The test copies
   `test-fixtures/workspace` to a temporary folder, uses the clipboard and puts back what was on it. Tell Bert before
   running it. Its output is full of VS Code's own messages (`[RemoteAgentHostProtocol] ... Could not list installed
-  MCP servers`): noise from a fresh profile; look for the `ok` / `FAIL` lines and `all 8 checks passed`.
+  MCP servers`): noise from a fresh profile; look for the `ok` / `FAIL` lines and `all 9 checks passed`.
 - `F5` (launch configuration *Run Extension*) starts a second VS Code window with the extension and the sample guides.
   That is long-running: ask Bert first.
 
@@ -102,8 +102,10 @@ npx markdownlint-cli2 "**/*.md"
 
 - **`src/core/` never imports `vscode`.** That is what lets the unit tests run in plain Node. Logic goes there; the
   files next to it only connect it to VS Code.
-- **The answers file is a contract** (`format: 1`): other people's repositories will hold these files. A change to
-  its shape needs a higher `format`, reading the old one, and a CHANGELOG entry. A stored string is written as real
+- **The answers file is a contract** (`format: 1`): other people's repositories will hold these files. A change
+  that an older version would misread needs a higher `format`, reading the old one, and a CHANGELOG entry. A new
+  optional field that an older version can ignore (as `progress`, 0.3.0) keeps the number; an older version that
+  rewrites the file drops such a field, so it may only hold what can be worked out again. A stored string is written as real
   JSON only when it is an object or array and `JSON.stringify(JSON.parse(s)) === s`; everything else stays a string,
   so the page always gets back exactly what it stored. Keys are sorted; a guide with nothing stored has no file.
 - **`media/bridge.js`:** the marker `__WG_DATA__` must appear exactly once and the text `</script` never (a unit test
@@ -125,6 +127,12 @@ npx markdownlint-cli2 "**/*.md"
   matches `workspaceGuides.include` / `exclude` itself with `core/glob.ts`, ignoring case. Do not hand the include
   pattern to `findFiles` again. That first search has no result limit (a limit would count the HTML files that are
   not guides) and spells the ending with character sets, `[hH][tT][mM][lL]`, so `.hTmL` is found too.
+- **The count in the Guides list comes from the page, not from the HTML source:** `bridge.js` counts
+  `input[type=checkbox]` in the live page (not `disabled`, not `data-guide-skip`) and posts `progress`; the panel
+  writes it as `progress` in the answers file, and the list reads it there. So a guide's count is as of the last
+  time it was open, and a guide that was never opened in this version has none ("answers saved"). A script that
+  ticks a box fires no event: the bridge counts again at load, after every storage write and on added elements. A
+  count alone never creates an answers file. Opening a guide whose file has no count yet rewrites the file once.
 - **The page gets a `<base href>`** to its folder, so relative pictures and styles load. With a base, `href="#id"`
   no longer means "this page": that is why the bridge scrolls to the target itself.
 - **Storage maps are built with `Object.fromEntries` / `Object.create(null)`,** never `map[key] = value` on a plain

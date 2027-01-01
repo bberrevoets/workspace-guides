@@ -4,7 +4,18 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { answersPathFor, loadAnswers, parseAnswers, sameStorage, sanitizeStorage, saveAnswers, StorageMap } from './core/answers';
+import {
+    answersPathFor,
+    loadAnswers,
+    parseAnswers,
+    Progress,
+    sameProgress,
+    sameStorage,
+    sanitizeProgress,
+    sanitizeStorage,
+    saveAnswers,
+    StorageMap,
+} from './core/answers';
 import { extractTitle, keysUsedByGuide, prepareGuideHtml } from './core/html';
 import { classifyLink } from './core/links';
 
@@ -129,6 +140,8 @@ interface PanelHost {
 
 export class GuidePanel implements vscode.Disposable {
     private storage: StorageMap = {};
+    /** The guide's tick boxes as the page last counted them; `undefined`: the page has none, or has not said yet. */
+    private progress: Progress | undefined;
     /** The answers file's text as this tab last read or wrote it; `undefined`: no file. */
     private textOnDisk: string | undefined;
     private writeTimer: NodeJS.Timeout | undefined;
@@ -256,6 +269,7 @@ export class GuidePanel implements vscode.Disposable {
             );
         }
         this.storage = loaded.storage;
+        this.progress = loaded.progress;
         this.textOnDisk = loaded.text;
 
         this.panel.title = extractTitle(html) ?? path.basename(this.guidePath);
@@ -309,9 +323,20 @@ export class GuidePanel implements vscode.Disposable {
         this.scheduleReload();
     }
 
+    /** Writes the answers file after a short delay, so a burst of changes gives one write. */
+    private writeSoon(): void {
+        if (this.writeTimer) {
+            clearTimeout(this.writeTimer);
+        }
+        this.writeTimer = setTimeout(() => {
+            this.writeTimer = undefined;
+            this.write();
+        }, WRITE_DELAY_MS);
+    }
+
     private write(): void {
         try {
-            this.textOnDisk = saveAnswers(this.guidePath, this.storage);
+            this.textOnDisk = saveAnswers(this.guidePath, this.storage, this.progress);
             this.host.changed();
         } catch (error) {
             void vscode.window.showErrorMessage(
@@ -332,13 +357,20 @@ export class GuidePanel implements vscode.Disposable {
                     return;
                 }
                 this.storage = next;
-                if (this.writeTimer) {
-                    clearTimeout(this.writeTimer);
+                this.writeSoon();
+                return;
+            }
+            case 'progress': {
+                // The page counted its tick boxes. The count goes into the answers file, for the Guides list.
+                const next = sanitizeProgress(message);
+                if (sameProgress(next, this.progress)) {
+                    return;
                 }
-                this.writeTimer = setTimeout(() => {
-                    this.writeTimer = undefined;
-                    this.write();
-                }, WRITE_DELAY_MS);
+                this.progress = next;
+                // A count alone makes no file: a guide that stores nothing has no answers file.
+                if (Object.keys(this.storage).length > 0) {
+                    this.writeSoon();
+                }
                 return;
             }
             case 'open':

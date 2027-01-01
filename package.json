@@ -2,7 +2,7 @@
   "name": "workspace-guides",
   "displayName": "Workspace Guides",
   "description": "Open the interactive HTML guides that live in your project in a VS Code tab. Ticks and answers are stored as text next to the guide, so they can go into git.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "publisher": "BerrevoetsSystems",
   "icon": "media/icon.png",
   "private": true,
