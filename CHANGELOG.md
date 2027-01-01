@@ -81,7 +81,8 @@ Author: *Claude*
   on each point, a tick box and a field for Bert's answer. It is built like the open-points page of FilamentScale
   and is a guide itself: it shows in the Guides list of this repository, and the extension keeps Bert's ticks and
   answers in `open-points.answers.json` next to it. The points come from the hand-over of 2027-01-01, checked
-  against the repository where that was possible. `docs/` stays out of the package.
+  against the repository where that was possible. `docs/` stays out of the package. Bert opened it in VS Code:
+  "yes, the page is right".
 - **0.3.0: the Guides list shows how far each guide is** (2027-01-01, Bert: "add counts per guide in the Guides
   list"). Behind a guide it now says "6 of 33 ticked", or "all 12 ticked" with a check mark as its icon; the guide
   picker (*Open Guide...*) shows the same.
