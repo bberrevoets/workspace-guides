@@ -11,7 +11,7 @@ Markdown file shows plain text. Workspace Guides shows the same page inside VS C
 
 ![The Guides list in the Explorer, and a guide open in a tab with its ticked steps and checked readings](docs/images/guide-in-vscode.png)
 
-**Version 0.4.0** (2027-01-02), the first release for the Visual Studio Marketplace.
+**Version 0.4.0**, in the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=BerrevoetsSystems.workspace-guides) since 2027-01-02.
 
 ## What it does
 
@@ -146,7 +146,8 @@ Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**
 
 ## Developing
 
-Needs Node.js 22 or newer.
+Needs Node.js 22 or newer. The window test and the pictures need 24.5 or newer: the launcher of the test copy of VS
+Code asks for it.
 
 ```sh
 npm install              # once
@@ -222,6 +223,7 @@ are retired on 27 January 2027; the Azure DevOps blog adds that they stop workin
   was green right after: the Marketplace accepts this repository and workflow.
 - **The lock:** `"private": true` stayed in `package.json` until version 0.4.0. The packaging tool does not look at
   that line, so the release workflow does: while it is there, nothing is published.
+- **The release:** made on 2027-01-02 as the GitHub release `v0.4.0`; the Marketplace listed it a few minutes later.
 - **The number:** 0.4.0 (Bert, 2027-01-01). Microsoft advises an even middle number for a normal release and an odd
   one for a pre-release; the versions before it, 0.1.0 to 0.3.1, were only installed from a file.
 

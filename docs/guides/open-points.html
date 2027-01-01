@@ -170,10 +170,9 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section aria-labelledby="map-h">
     <h2 id="map-h">What waits for what</h2>
-    <p>One road has an order: the release in the Marketplace, Microsoft's shop window where VS Code finds its
-      extensions. It started with two decisions of yours, and both are made: the MIT licence and a public
-      repository. Everything for the first release is in place. Everything else stands beside that road. Click a box to jump to
-      its list.</p>
+    <p>One road had an order: the release in the Marketplace, Microsoft's shop window where VS Code finds its
+      extensions. That road is walked: <a href="https://marketplace.visualstudio.com/items?itemName=BerrevoetsSystems.workspace-guides">Workspace Guides 0.4.0</a> is there since
+      2027-01-02. What is left stands beside that road. Click a box to jump to its list.</p>
     <div class="map">
       <svg viewBox="0 0 820 276" role="img" aria-labelledby="map-title map-desc">
         <title id="map-title">What the open points wait for</title>
@@ -204,7 +203,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
         <line x1="392" y1="74" x2="427" y2="74" class="arrow" marker-end="url(#arr)"/>
         <g class="goal" transform="translate(430,28)">
           <rect width="380" height="92" rx="8"/>
-          <text x="14" y="24" class="g">GOAL</text>
+          <text x="14" y="24" class="g">GOAL REACHED · 2027-01-02</text>
           <text x="14" y="46" class="t">Workspace Guides in the Marketplace,</text>
           <text x="14" y="62" class="t">for other developers to install</text>
         </g>
@@ -251,7 +250,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
         <span class="sub" id="now-split"></span></div>
       <div class="counter"><span class="label">On the road to the Marketplace</span>
         <span class="value" id="road-n">0</span>
-        <span class="sub">Lists B and C: all that is left is the first release, on your word (OP-10)</span></div>
+        <span class="sub">Lists B and C: version 0.4.0 is in the Marketplace</span></div>
     </div>
     <div class="filters" role="group" aria-label="Show the points of">
       <span class="label">Who acts</span>
@@ -283,38 +282,15 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-C" class="group" aria-labelledby="grp-C-h">
     <h2 id="grp-C-h"><span class="gl">C</span>Release work<span class="gc" data-count="C"></span></h2>
-    <p>The last stretch of the road. Your policy on the publisher's page is made and checked (OP-07), the
-      pictures are in (OP-09): both are under <a href="#closed-h">Closed</a>. What is left is the first release
-      (OP-10), which is also the proof that the release workflow publishes (OP-08).</p>
+    <p>What has to be in place before a version goes to the Marketplace.</p>
     <ol class="items" data-group="C">
-      <li data-id="OP-08" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-08 settled">
-        <div><div class="title"><span class="n">OP-08</span><span class="text">The release workflow: its sign-in works, it has not published yet</span></div>
-          <div class="why"><b>What</b>A script that GitHub runs when a version is released. Claude wrote it on
-            2027-01-01: it checks that the release fits <code>package.json</code>, runs the unit tests, makes
-            the package with the icon from Git LFS, attaches it to the release and publishes it without a
-            stored password. Its sign-in to the Marketplace was tried for real on 2027-01-02 and works (OP-07).
-            The publishing itself can only be tried with a real release: that is the first one, OP-10.</div>
-          <div class="why"><b>Done when</b>A release made on GitHub puts that version in the Marketplace.</div>
-          <div class="why"><b>More</b><a href="../../README.md#releasing">README, Releasing</a></div>
-          <div class="meta"><span class="chip who">Claude, with the first release</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
-      <li data-id="OP-10" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-10 settled">
-        <div><div class="title"><span class="n">OP-10</span><span class="text">The first release: publish version 0.4.0</span></div>
-          <div class="why"><b>What</b>Everything is in place. Version 0.4.0, your choice, has the lock against
-            publishing taken out (the line <code>"private": true</code> in <code>package.json</code>, which
-            the release workflow looked at). Both names of the extension were searched once more on
-            2027-01-02 and are still free. What is left is the release itself: a release on GitHub with the
-            tag <code>v0.4.0</code>, which the workflow then publishes. A published version and its name
-            cannot be taken back, so Claude makes that release only on your word.</div>
-          <div class="why"><b>Done when</b>Version 0.4.0 is in the Marketplace, and installed from there on
-            your PC.</div>
-          <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
 
   <section id="grp-D" class="group" aria-labelledby="grp-D-h">
     <h2 id="grp-D-h"><span class="gl">D</span>On another machine<span class="gc" data-count="D"></span></h2>
-    <p>The extension is installed on PCKantoor only. These need you at another machine; Claude can do the
-      installing in a session there.</p>
+    <p>The extension is installed on your two Windows PCs, PCKantoor and PCWerkkamer, from the Marketplace.
+      What is left needs you at a Linux machine; Claude can do the installing in a session there.</p>
     <ol class="items" data-group="D">
       <li data-id="OP-11" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-11 settled">
         <div><div class="title"><span class="n">OP-11</span><span class="text">Run the extension on Linux for the first time</span></div>
@@ -327,15 +303,6 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
             not the extension itself.</div>
           <div class="why"><b>Done when</b>Installed on linux-laptop or Linux-Desktop and tried on a real guide:
             the Guides list, a tick that lands in the answers file, a link to a Markdown file.</div>
-          <div class="meta"><span class="chip who">You and Claude</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
-      <li data-id="OP-12" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-12 settled">
-        <div><div class="title"><span class="n">OP-12</span><span class="text">Install it on PCWerkkamer</span></div>
-          <div class="why"><b>What</b>Until the Marketplace has it, the extension is one file that is installed
-            by hand, on every machine by itself, and VS Code does not update it. The hand-over says it is on
-            PCKantoor only, so your second Windows PC has none yet.</div>
-          <div class="why"><b>Done when</b>It is installed there, and that machine's file in the Claude
-            configuration has the row.</div>
-          <div class="why"><b>More</b><a href="../../README.md#installing">README, Installing</a></div>
           <div class="meta"><span class="chip who">You and Claude</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
@@ -473,6 +440,12 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-12</span>Install it on PCWerkkamer</div>
+          <div class="why">Done 2027-01-02 by Bert ("I installed the extension on the PCWerkkamer"), from the Marketplace, a quarter of an hour after the first release. Claude read it back from that PC over the home network: version 0.4.0, with the Marketplace as its source. That machine's file in the Claude configuration has the row. It is also the first install from the Marketplace by a person on a machine where the extension had never been.</div></div></li>
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-10</span>The first release: version 0.4.0 in the Marketplace</div>
+          <div class="why">Done 2027-01-02, on Bert's word ("yes, merge and make the release v0.4.0"). The lock against publishing came out with version 0.4.0, the names were searched once more and were free, and Claude made the release <code>v0.4.0</code> on GitHub. The Marketplace answered "Published BerrevoetsSystems.workspace-guides v0.4.0" and listed it a few minutes later as validated and public. Its page shows the README with both pictures and the icon. On PCKantoor the extension is now installed from the Marketplace. <a href="https://marketplace.visualstudio.com/items?itemName=BerrevoetsSystems.workspace-guides">The page in the Marketplace</a>.</div></div></li>
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-08</span>The release workflow</div>
+          <div class="why">Done 2027-01-02. The workflow that Claude wrote on 2027-01-01 published the first release on its first real run: it checked that the tag fits <code>package.json</code>, ran the unit tests, made the package with the icon from Git LFS, attached it to the release on GitHub and published it to the Marketplace, without a stored password. How to make the next release is in the README, <i>Releasing</i>.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-07</span>Tell the Marketplace that this repository may publish</div>
           <div class="why">Done 2027-01-02. Bert made the Trusted Publishing policy on the page of his publisher, BerrevoetsSystems ("Created the policy OP-07"), with the values Claude gave: repository owner <code>bberrevoets</code>, repository <code>workspace-guides</code>, workflow <code>release.yml</code>, no environment. Claude then started the release workflow by hand, which only signs in and publishes nothing. It was green: "The Marketplace sign-in works for publisher BerrevoetsSystems". So the Marketplace accepts this repository without a stored password.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-09</span>Screenshots in the README</div>

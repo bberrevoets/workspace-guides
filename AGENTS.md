@@ -25,7 +25,8 @@ alone does not tell you.
   list of systems, change the ruleset in the same session (`gh api repos/bberrevoets/workspace-guides/rulesets`), or
   nothing can merge. The window test is not part of it: it needs a screen, and it stays a test to run by hand. Watch
   a run with `gh pr checks <number> --watch`; a failed step's text comes with `gh run view <run> --log-failed`.
-- **A release on GitHub publishes to the Marketplace** (OP-08, written 2027-01-01):
+- **A release on GitHub publishes to the Marketplace** (OP-08, written 2027-01-01, proven with the release of
+  0.4.0 on 2027-01-02):
   [.github/workflows/release.yml](.github/workflows/release.yml) runs when a release is published. It stops unless
   the tag is `v` + the version in `package.json` and `"private": true` is gone (`node tools/release.js check`), then
   tests, packages, attaches the package to the release and runs `vsce publish --oidc` on that same file. No stored
@@ -34,7 +35,10 @@ alone does not tell you.
   hand (`gh workflow run release.yml`) it only checks the Marketplace sign-in and publishes nothing: green on
   2027-01-02, right after Bert made the policy (OP-07). **Never make a release without Bert's word: a published
   version and its name cannot be taken back.** The steps are in README *Releasing*: version and CHANGELOG in a pull
-  request, then a release on `main` with the tag `v` + the version.
+  request, then a release on `main` with the tag `v` + the version (`gh release create v1.2.3 --target main`). The
+  workflow prints "Published ..."; the Marketplace lists a new version only after its own check, which took under
+  five minutes for 0.4.0. Read it back with the search in *Project Overview* (type 7, the whole id), then install
+  with `code --install-extension BerrevoetsSystems.workspace-guides --force`.
 - After cloning, run `git config pull.rebase true` once, so `git pull` rebases instead of creating merge commits.
 - Work on a branch per topic, push it, and open a PR to `main` only when Bert asks for it, assigned to him
   (`gh pr create --assignee bberrevoets`). PRs are squash-merged. After a merge: switch to `main` and pull, then delete the
@@ -80,12 +84,15 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
-- **State:** active. Version 0.4.0 (2027-01-02), the first release for the Marketplace (Bert chose the number on
-  2027-01-01: Microsoft advises an even middle number for a normal release). The versions before it, 0.1.0 to 0.3.1,
-  were only installed from a `.vsix` file, on Bert's PCKantoor. How a release is made is in README *Releasing*.
+- **State:** active. Version 0.4.0 is in the Visual Studio Marketplace since 2027-01-02, its first release there
+  (<https://marketplace.visualstudio.com/items?itemName=BerrevoetsSystems.workspace-guides>). Bert chose the number: Microsoft advises
+  an even middle number for a normal release. The versions before it, 0.1.0 to 0.3.1, were only installed from a
+  `.vsix` file. On Bert's PCKantoor and PCWerkkamer the extension is installed from the Marketplace; it has not run
+  on Linux yet (OP-11). How a release is made is in README *Releasing*.
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
-  token). The publisher is part of the extension's id: never change it after a release.
+  token). The publisher and the short name are the extension's address for good, now that it is released: never
+  change either.
 - **Both names were free in the Marketplace on 2027-01-01** (open point OP-01, looked up by Claude). Microsoft's
   documentation says that the short name (`name`, here `workspace-guides`) and the display name (`displayName`,
   "Workspace Guides") must each be unique in the whole Marketplace, and that the name of a removed extension stays
@@ -112,7 +119,10 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 
 ## Commands
 
-Node.js 22 or newer and npm. VS Code itself runs extensions on its own Node (24 in VS Code 1.151).
+Node.js 22 or newer and npm. VS Code itself runs extensions on its own Node (24 in VS Code 1.151). The window test
+and `npm run screenshots` start VS Code through `@vscode/test-electron` 4.0.0, which asks for Node 24.5 or newer:
+on GitHub's Node 22 `npm ci` warns about it (`EBADENGINE`), and neither of the two runs there. Whether they work on
+Node 22 was not tried; Bert's PC has Node 26.
 
 ```bash
 npm install                 # once
