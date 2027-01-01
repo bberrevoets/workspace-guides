@@ -31,8 +31,8 @@ Author: *Claude*
   Bert: "yes, clean up, do the settings file"). The installed extension listed the three sample guides of
   `test-fixtures/` as guides of this workspace. They store something as soon as they load, so opening one wrote an
   answers file into the fixtures, which the integration test then copied and started from. `.vscode/settings.json`
-  now sets `workspaceGuides.exclude` to the default folders plus `test-fixtures`. `F5` still opens the real fixtures
-  folder and can write there.
+  now sets `workspaceGuides.exclude` to the default folders plus `test-fixtures`. Bert looked at the Guides view
+  afterwards: "yes, the sample guides are gone". `F5` still opens the real fixtures folder and can write there.
 
 ### Fixed
 
