@@ -165,6 +165,12 @@ the clipboard for a moment and puts back what was on it.
 | `media/bridge.js` | Runs inside the guide's page: the stand-in for `localStorage`, the clipboard, the link clicks, the count |
 | `media/icon.svg`, `icon.png` | The icon: the steps of a guide as solder points on a copper trace, two of them done |
 
+## Open points
+
+Everything that is not finished, not tried or not decided is on one page:
+[docs/guides/open-points.html](docs/guides/open-points.html). It is a guide itself: open it from the **Guides** view
+of this repository, tick what is settled and fill in an answer where a point asks for one.
+
 ## Before a Marketplace release
 
 Not done yet, and all of it is needed first:

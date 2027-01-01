@@ -34,6 +34,12 @@ alone does not tell you.
   true (Windows, macOS); on a case-sensitive system check a new binary with `git check-attr filter -- <file>` before
   committing it.
 - Commit messages use the conventional style (`feat:`, `fix:`, `docs:`, `chore:`).
+- **Open points** are on one page, [docs/guides/open-points.html](docs/guides/open-points.html) (Bert, 2027-01-01:
+  "create the open-points guide here"). Keep it current in the same session: add a point when something is left
+  open, move it when what it waited for has happened, and put it under "Closed" when it is done or dropped. The
+  rules are in the comment at the top of the page, with the next free number. Bert's ticks and answers are in
+  `open-points.answers.json` next to it, once he has ticked something: read that file at the start of a session,
+  act on what is new, and commit it once per session on the session's branch.
 <!-- repo-init:end -->
 
 ## Project Overview
@@ -97,6 +103,7 @@ npx markdownlint-cli2 "**/*.md"
 | `src/test/integration/` | `runTest.ts` starts the test VS Code; `index.ts` runs inside it |
 | `test-fixtures/workspace/` | Three sample guides and a Markdown file; the tests and `F5` each work on a copy |
 | `tools/playground.js` | `npm run playground`: copies the sample guides to `build/playground` for `F5` |
+| `docs/guides/open-points.html` | The project's open points, a guide itself; not in the package |
 | `.vscodeignore` | What stays out of the package; the package holds `package.json`, README, CHANGELOG, `out/`, `media/` |
 | `out/`, `build/`, `.vscode-test/`, `node_modules/` | Generated, not in git |
 
