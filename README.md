@@ -11,7 +11,7 @@ Markdown file shows plain text. Workspace Guides shows the same page inside VS C
 
 ![The Guides list in the Explorer, and a guide open in a tab with its ticked steps and checked readings](docs/images/guide-in-vscode.png)
 
-**State:** version 0.3.1 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
+**Version 0.4.0** (2027-01-02), the first release for the Visual Studio Marketplace.
 
 ## What it does
 
@@ -127,12 +127,19 @@ switch, stays out of the count with the attribute `data-guide-skip`; a `disabled
 
 ## Installing
 
-Until it is in the Marketplace the extension is one file, `workspace-guides-<version>.vsix`:
+From the Visual Studio Marketplace: in VS Code open the **Extensions** view, search for **Workspace Guides** (by
+Berrevoets Systems) and choose **Install**. Or from a terminal:
+
+```sh
+code --install-extension BerrevoetsSystems.workspace-guides
+```
+
+From this repository, as one file, `workspace-guides-<version>.vsix`:
 
 ```sh
 npm install
 npm run package
-code --install-extension build/workspace-guides-0.3.1.vsix
+code --install-extension build/workspace-guides-0.4.0.vsix
 ```
 
 Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.
@@ -203,23 +210,20 @@ A stored token (a personal access token) is no way around this. Publishing needs
 are retired on 27 January 2027; the Azure DevOps blog adds that they stop working after that date. Read on
 2027-01-01, in the page's version of 2026-12-15. The date has moved once, from 1 December 2026.
 
-### Before the first release
+### How the first release was prepared
 
-Not done yet:
-
-- The Trusted Publishing policy on the publisher's page. Only Bert can make it: it needs his login.
-- `"private": true` out of `package.json`, as the last step. The packaging tool does not look at that line, so the
-  release workflow does: while it is there, nothing is published.
-- Just before publishing, one more search of the Marketplace for the two names (see below): nothing holds a name until
-  the first version is published.
-- The first version in the Marketplace will be 0.4.0 (Bert, 2027-01-01). Microsoft advises an even middle number for
-  a normal release and an odd one for a pre-release.
-
-Done: the publisher is `BerrevoetsSystems`, the same Marketplace publisher as Bert's Visual Studio extension Git Info
-Extension (one publisher holds extensions for Visual Studio and for VS Code), and the icon is in (`media/icon.png`).
-The Marketplace wants an extension's short name (`workspace-guides`) and its display name ("Workspace Guides") each to
-be unique; both were free on 2027-01-01, when no extension of any publisher had either. The licence is MIT and the
-repository is public, both since 2027-01-01. The release workflow and the pictures in this README are in.
+- **Publisher:** `BerrevoetsSystems`, the same Marketplace publisher as Bert's Visual Studio extension Git Info
+  Extension (one publisher holds extensions for Visual Studio and for VS Code).
+- **Names:** the Marketplace wants an extension's short name (`workspace-guides`) and its display name ("Workspace
+  Guides") each to be unique. Both were free on 2027-01-01 and again on 2027-01-02: no extension of any publisher had
+  either.
+- **Licence and repository:** MIT, and public, both since 2027-01-01.
+- **The policy:** Bert made the Trusted Publishing policy on 2027-01-02. The sign-in check of the release workflow
+  was green right after: the Marketplace accepts this repository and workflow.
+- **The lock:** `"private": true` stayed in `package.json` until version 0.4.0. The packaging tool does not look at
+  that line, so the release workflow does: while it is there, nothing is published.
+- **The number:** 0.4.0 (Bert, 2027-01-01). Microsoft advises an even middle number for a normal release and an odd
+  one for a pre-release; the versions before it, 0.1.0 to 0.3.1, were only installed from a file.
 
 ## Conventions
 

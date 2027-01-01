@@ -11,9 +11,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-02
+
+The first release for the Visual Studio Marketplace. The versions before it, 0.1.0 to 0.3.1, were made on 2027-01-01
+and only installed from a file; what they brought is listed here with their numbers.
+
 ### Changed
 
 Author: *Claude*
+
+- **0.4.0: the first release** (2027-01-02, Bert: "perform all open points in list c, in the correct order needed";
+  the number is his choice, "0.4.0"). What the extension does is the same as in 0.3.1. New in this version:
+  - **The lock is out.** `"private": true` is gone from `package.json`; until now the release workflow refused to
+    publish because of it.
+  - **The Marketplace accepts this repository** (OP-07). Bert made the Trusted Publishing policy on the publisher's
+    page ("Created the policy OP-07"). Claude then started the release workflow by hand, which only signs in: "The
+    Marketplace sign-in works for publisher "BerrevoetsSystems". Nothing was built or published."
+  - **Both names are still free.** Searched again on 2027-01-02: no extension of any publisher has the short name
+    `workspace-guides` or the display name "Workspace Guides".
+  - The README says how to install from the Marketplace.
 
 - **0.2.0: the extension carries the Berrevoets Systems brand** (2027-01-01, Bert: "at least the extension must be
   branded by Berrevoets Systems. but i need a new icon for the extension in that style that represents the extension
