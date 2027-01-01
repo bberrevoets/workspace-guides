@@ -47,6 +47,10 @@ alone does not tell you.
   Bert's network, folders of his machines, and the insides of his private projects. Before it went public Claude
   searched the whole history for those and found none; Bert's e-mail address and the names of his machines and of
   two private projects (FilamentScale, WeatherMonitor) were in it and stay.
+- **GitHub watches for stored passwords** (Bert, 2027-01-01, open point OP-24: "yes"): secret scanning and push
+  protection are on in the repository's settings. A push that holds something that looks like a key or token is
+  refused. Never go around that: take the secret out of the commit and tell Bert. Read the state with
+  `gh api repos/bberrevoets/workspace-guides --jq .security_and_analysis`.
 <!-- repo-init:end -->
 
 ## Project Overview

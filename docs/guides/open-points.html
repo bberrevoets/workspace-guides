@@ -438,8 +438,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-F" class="group" aria-labelledby="grp-F-h">
     <h2 id="grp-F-h"><span class="gl">F</span>Offered, not asked for<span class="gc" data-count="F"></span></h2>
-    <p>Ideas that you never asked for, most of them from the hand-over. Nothing happens with them unless you say
-      yes; tick one with "drop it" and it leaves the list.</p>
+    <p>Ideas that you never asked for: from the hand-over, or offered by Claude since. Nothing happens with them
+      unless you say yes; tick one with "drop it" and it leaves the list.</p>
     <ol class="items" data-group="F">
       <li data-id="OP-19" data-who="bert" data-since="2027-01-01" data-ask="Do you want it?"><input type="checkbox" aria-label="OP-19 settled">
         <div><div class="title"><span class="n">OP-19</span><span class="text">A thin lighter edge around the icon</span></div>
@@ -469,16 +469,6 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
             the fields should count.</div>
           <div class="why"><b>Done when</b>You said yes or no.</div>
           <div class="why"><b>More</b><a href="../../README.md#writing-a-guide">README, Writing a guide</a></div>
-          <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
-      <li data-id="OP-24" data-who="bert" data-since="2027-01-01" data-ask="Switch it on?"><input type="checkbox" aria-label="OP-24 settled">
-        <div><div class="title"><span class="n">OP-24</span><span class="text">Let GitHub watch for passwords in what is pushed</span></div>
-          <div class="why"><b>What</b>GitHub can search everything that is pushed for things that look like a
-            stored password or key (it calls this secret scanning), and refuse a push that holds one (push
-            protection). Both cost nothing for a public repository, and both are off here: Claude saw that on
-            2027-01-01, right after the repository became public. The history holds no such thing today, so
-            this is a guard for later. Offered by Claude, not asked for.</div>
-          <div class="why"><b>Done when</b>You said yes or no. With a yes: Claude switches both on in the
-            repository's settings and reads back that they are on.</div>
           <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
@@ -512,6 +502,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-24</span>Let GitHub watch for passwords in what is pushed</div>
+          <div class="why">Offered by Claude on 2027-01-01, right after the repository became public; answered by Bert the same evening on this page ("yes") and in the chat ("perform op-24"). Done: GitHub now searches what is pushed for things that look like a stored password or key (secret scanning) and refuses a push that holds one (push protection). Claude switched both on in the repository's settings and read back that they are on; GitHub reported nothing in the history. Recorded in AGENTS.md.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-06</span>Make the repository public: yes or no, and when</div>
           <div class="why">Answered 2027-01-01 by Bert on this page: "Public from now". Claude first searched the whole history for what should not be public: no passwords, keys, folders of Bert's PC or addresses of his network. His e-mail address, the names of his machines and of two private projects, and the pull request texts are in it and are now readable. Then Claude made the repository public on GitHub and checked it: the page, the README and the icon open without a login, and the protection of <code>main</code> is still on. Recorded in AGENTS.md.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-05</span>Choose a licence</div>

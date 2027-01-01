@@ -60,8 +60,12 @@ Author: *Claude*
   and is now readable: his e-mail address (public in Git Info Extension already), the names of his machines and of
   two private projects, the pull request texts, and the notes of the tool git-ai on each commit (which lines an AI
   wrote, no chat text). After the change the repository page, the README and the icon open without a login, and the
-  ruleset "Protect main" is still active. `AGENTS.md` now says that everything here is readable by everyone. Offered
-  and not switched on: GitHub's watch for stored passwords in pushes (OP-24 on the open-points page).
+  ruleset "Protect main" is still active. `AGENTS.md` now says that everything here is readable by everyone.
+- **GitHub watches for stored passwords in what is pushed** (2027-01-01, offered by Claude as open point OP-24 when
+  the repository became public; Bert: "yes", "perform op-24"). Two settings of the repository, free for a public
+  one: secret scanning searches what is pushed for things that look like a key or token, and push protection refuses
+  a push that holds one. Claude switched both on and read back that they are on; GitHub reported nothing in the
+  history.
 
 ### Fixed
 
