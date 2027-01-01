@@ -1,0 +1,53 @@
+AGENTS.md
+  s_616be0a4ec8071::t_b7a8f80e8b9a73 63-64
+  s_616be0a4ec8071::t_f76a9f1c662c2b 133-134
+  s_616be0a4ec8071::t_78cc6f44fa92ab 193-198
+  s_616be0a4ec8071::t_f6837f66e8cd31 13-14
+  s_616be0a4ec8071::t_0d0cffc920926b 44-49
+  s_616be0a4ec8071::t_cab9d1f820b43e 89-90
+docs/guides/open-points.html
+  s_616be0a4ec8071::t_45c23e9a746165 337-340
+  s_616be0a4ec8071::t_ad35564684a1a0 515-518
+  s_616be0a4ec8071::t_496d1c1b3bb29a 250
+  s_616be0a4ec8071::t_ca813c4d290660 311-313
+  s_616be0a4ec8071::t_41cbfac93f7a21 152-154
+  s_616be0a4ec8071::t_5321abb7393a21 170-172
+  s_616be0a4ec8071::t_a9038b0ff90f2a 138
+  s_616be0a4ec8071::t_1b569a504bdcb4 304
+  s_616be0a4ec8071::t_949c6fcdf6d380 441-442
+  s_616be0a4ec8071::t_b289f04bb26e1b 473-482
+package.json
+  s_616be0a4ec8071::t_b4f3756ab3ca38 12
+  s_616be0a4ec8071::t_1d203329cec37c 208
+README.md
+  s_616be0a4ec8071::t_d1e135c8ed8749 181-183
+  s_616be0a4ec8071::t_095a4f12b14584 190-191
+  s_616be0a4ec8071::t_9049ec481760d7 208-211
+.vscodeignore
+  s_616be0a4ec8071::t_ef82f9e298785c 1
+CHANGELOG.md
+  s_616be0a4ec8071::t_a71c1fe16ded2b 96-101
+  s_616be0a4ec8071::t_09112930cc50ee 56-64
+LICENSE
+  s_616be0a4ec8071::t_6b416fb5d5159c 1-21
+package-lock.json
+  s_616be0a4ec8071::t_ee38b31ebcff28 10
+docs/guides/open-points.answers.json
+  s_616be0a4ec8071::t_6524bc329b7b50 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c7339d5b32094065793264789aa71fa4d716298",
+  "prompts": {},
+  "sessions": {
+    "s_616be0a4ec8071": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a1dc67f-dbaf-42c0-9767-0cb692cf4651",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
