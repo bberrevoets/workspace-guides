@@ -4,7 +4,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { answersPathFor } from './core/answers';
+import { answersPathFor, describeProgress, guideState, loadAnswers, Progress } from './core/answers';
 import { globToRegExp } from './core/glob';
 import { extractTitle } from './core/html';
 
@@ -14,6 +14,8 @@ export interface GuideEntry {
     /** The guide's path inside its workspace folder, with forward slashes. */
     relativePath: string;
     hasAnswers: boolean;
+    /** The guide's tick boxes, as its page counted them when it was last open; from the answers file. */
+    progress?: Progress;
 }
 
 /** The title is near the top of the file: read the first part only, guides can be large. */
@@ -58,11 +60,14 @@ export async function findGuides(): Promise<GuideEntry[]> {
             if (!include.test(relativePath) || exclude?.test(relativePath)) {
                 continue;
             }
+            const hasAnswers = fs.existsSync(answersPathFor(uri.fsPath));
+            const progress = hasAnswers ? loadAnswers(uri.fsPath).progress : undefined;
             entries.push({
                 uri,
                 title: readTitle(uri.fsPath) ?? path.basename(uri.fsPath),
                 relativePath,
-                hasAnswers: fs.existsSync(answersPathFor(uri.fsPath)),
+                hasAnswers,
+                ...(progress ? { progress } : {}),
             });
         }
     }
@@ -110,11 +115,14 @@ export class GuideTree implements vscode.TreeDataProvider<GuideEntry>, vscode.Di
     getTreeItem(entry: GuideEntry): vscode.TreeItem {
         const item = new vscode.TreeItem(entry.title, vscode.TreeItemCollapsibleState.None);
         const folder = path.posix.dirname(entry.relativePath);
-        item.description = entry.hasAnswers ? `${folder} · answers saved` : folder;
+        const state = guideState(entry.hasAnswers, entry.progress);
+        item.description = state ? `${folder} · ${state}` : folder;
         item.tooltip = entry.hasAnswers
-            ? `${entry.relativePath}\nAnswers: ${path.basename(answersPathFor(entry.uri.fsPath))}`
+            ? `${entry.relativePath}\nAnswers: ${path.basename(answersPathFor(entry.uri.fsPath))}` +
+              (entry.progress ? `\n${describeProgress(entry.progress)}, counted when the guide was last open` : '')
             : entry.relativePath;
-        item.iconPath = new vscode.ThemeIcon(entry.hasAnswers ? 'checklist' : 'book');
+        const complete = entry.progress !== undefined && entry.progress.done === entry.progress.total;
+        item.iconPath = new vscode.ThemeIcon(complete ? 'pass' : entry.hasAnswers ? 'checklist' : 'book');
         item.contextValue = 'guide';
         item.resourceUri = entry.uri;
         item.command = { command: 'workspaceGuides.openFile', title: 'Open as Guide', arguments: [entry.uri] };

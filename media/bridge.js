@@ -5,7 +5,8 @@
  * other files. Inside a VS Code tab those three have to go to the extension, and this script sends them there:
  *   - localStorage becomes a look-alike that holds what the answers file holds and reports every change;
  *   - navigator.clipboard goes through VS Code's clipboard;
- *   - a click on a link to a file or a web address is handed over; a jump inside the page is done here.
+ *   - a click on a link to a file or a web address is handed over; a jump inside the page is done here;
+ *   - the tick boxes of the page are counted (ticked and all) for the Guides list.
  *
  * The extension puts the start data in place of the marker below. Keep this file free of closing script tags.
  */
@@ -33,6 +34,7 @@
             copy[key] = store[key];
         });
         post({ t: 'storage', data: copy });
+        countSoon(); // a page that saves has usually just changed a tick box, also when its script did that
     }
 
     var methods = {
@@ -114,6 +116,53 @@
         });
     } catch (error) {
         post({ t: 'problem', text: 'The storage of this guide could not be connected: ' + error });
+    }
+
+    // ---- progress: how many tick boxes are ticked -----------------------------------------------------------------
+
+    var lastCount = '';
+    var countTimer = 0;
+
+    /** Counts the page's tick boxes and reports the count when it changed. A box marked data-guide-skip is left out. */
+    function count() {
+        countTimer = 0;
+        if (!document.querySelectorAll) {
+            return;
+        }
+        var boxes = document.querySelectorAll('input[type="checkbox"]');
+        var total = 0;
+        var done = 0;
+        for (var i = 0; i < boxes.length; i++) {
+            var box = boxes[i];
+            if (box.disabled || box.hasAttribute('data-guide-skip')) {
+                continue;
+            }
+            total += 1;
+            if (box.checked) {
+                done += 1;
+            }
+        }
+        var now = done + '/' + total;
+        if (now !== lastCount) {
+            lastCount = now;
+            post({ t: 'progress', done: done, total: total });
+        }
+    }
+
+    function countSoon() {
+        if (!countTimer) {
+            countTimer = setTimeout(count, 150);
+        }
+    }
+
+    // A tick by hand, the page filling its boxes from what it stored, and boxes a script adds later.
+    window.addEventListener('change', countSoon, true);
+    window.addEventListener('load', function () {
+        countSoon();
+        setTimeout(countSoon, 600);
+    });
+    if (typeof MutationObserver === 'function' && document.documentElement) {
+        new MutationObserver(countSoon).observe(document.documentElement, { childList: true, subtree: true });
     }
 
     // ---- questions to the extension that get an answer ----------------------------------------------------------
@@ -288,6 +337,7 @@
 
     function ready() {
         post({ t: 'ready' });
+        countSoon();
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', ready);

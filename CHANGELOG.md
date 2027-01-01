@@ -58,6 +58,19 @@ Author: *Claude*
 
 Author: *Claude*
 
+- **0.3.0: the Guides list shows how far each guide is** (2027-01-01, Bert: "add counts per guide in the Guides
+  list"). Behind a guide it now says "6 of 33 ticked", or "all 12 ticked" with a check mark as its icon; the guide
+  picker (*Open Guide...*) shows the same.
+  - **Who counts:** the page itself. While a guide is open, the script the extension puts into it counts the page's
+    tick boxes, ticked and all, and reports the count after loading, after a tick by hand, after the page saved,
+    and when a script adds boxes. A `disabled` box and a box with the attribute `data-guide-skip` are not steps.
+  - **Where it is kept:** as `progress` (`done`, `total`) in the guide's answers file, above the answers, so the
+    list needs no guide to be open and the count travels with git. It is optional: the file keeps `format` 1, and
+    a guide without tick boxes has none. A count alone never creates an answers file.
+  - **What you notice:** a guide whose answers file was made by an earlier version shows "answers saved" until it
+    is opened once; opening it writes the count into the file, which git then shows as a change.
+  - 55 unit tests and 9 checks in the test copy of VS Code pass.
+
 - **Version 0.1.0, the first working version** (2027-01-01, Bert: "i want the extension, text file with the answers in
   git", in its own repository, to release it through the Marketplace later). It came out of the FilamentScale project:
   VS Code's built-in browser shows a link to a Markdown file as plain text and cannot hand it to VS Code's Markdown

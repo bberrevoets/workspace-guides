@@ -50,7 +50,20 @@ function element(localName: string, attributes: Record<string, string> = {}, par
     };
 }
 
-function page(storage: Record<string, string> = {}, ids: Record<string, FakeElement> = {}) {
+interface FakeBox {
+    checked: boolean;
+    disabled?: boolean;
+    skip?: boolean;
+    hasAttribute(name: string): boolean;
+}
+
+function box(checked: boolean, extra: { disabled?: boolean; skip?: boolean } = {}): FakeBox {
+    return { checked, ...extra, hasAttribute: (name) => name === 'data-guide-skip' && extra.skip === true };
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function page(storage: Record<string, string> = {}, ids: Record<string, FakeElement> = {}, boxes?: FakeBox[]) {
     const posted: Array<Record<string, unknown>> = [];
     const listeners: Record<string, Array<(event: unknown) => void>> = {};
     let state: unknown;
@@ -65,12 +78,15 @@ function page(storage: Record<string, string> = {}, ids: Record<string, FakeElem
         },
     };
     const navigator: Record<string, unknown> = {};
-    const document = {
+    const document: Record<string, unknown> = {
         readyState: 'complete',
         addEventListener() {},
         getElementById: (id: string) => ids[id] ?? null,
         getElementsByName: () => [],
     };
+    if (boxes) {
+        document.querySelectorAll = () => boxes;
+    }
     const context = vm.createContext({
         window,
         navigator,
@@ -248,4 +264,44 @@ test('the extension can make the page jump to a heading', () => {
     const p = page({}, { setup: target });
     p.fire('message', { data: { t: 'scrollTo', id: 'setup' } });
     assert.ok(target.scrolled);
+});
+
+test('the tick boxes of the page are counted and reported', async () => {
+    const boxes = [box(true), box(false), box(false)];
+    const p = page({}, {}, boxes);
+    await sleep(250);
+    assert.deepEqual(p.posted.at(-1), { t: 'progress', done: 1, total: 3 });
+
+    boxes[1].checked = true;
+    p.fire('change', {});
+    await sleep(250);
+    assert.deepEqual(p.posted.at(-1), { t: 'progress', done: 2, total: 3 });
+
+    const before = p.posted.length;
+    p.fire('change', {});
+    await sleep(250);
+    assert.equal(p.posted.length, before, 'the same count is not reported twice');
+});
+
+test('a box that is switched off or marked data-guide-skip is not a step', async () => {
+    const p = page({}, {}, [box(true), box(true, { disabled: true }), box(true, { skip: true }), box(false)]);
+    await sleep(250);
+    assert.deepEqual(p.posted.at(-1), { t: 'progress', done: 1, total: 2 });
+});
+
+test('a page that saves is counted again: its script may have ticked a box', async () => {
+    const boxes = [box(false), box(false)];
+    const p = page({}, {}, boxes);
+    await sleep(250);
+    assert.deepEqual(p.posted.at(-1), { t: 'progress', done: 0, total: 2 });
+    boxes[0].checked = true; // by the page's own script: no change event
+    p.localStorage.setItem('state', '{"one":true}');
+    await sleep(250);
+    assert.deepEqual(p.posted.at(-1), { t: 'progress', done: 1, total: 2 });
+});
+
+test('a page without tick boxes reports an empty count once', async () => {
+    const p = page({}, {}, []);
+    await sleep(250);
+    assert.deepEqual(p.posted.at(-1), { t: 'progress', done: 0, total: 0 });
 });

@@ -4,7 +4,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { answersPathFor, sanitizeStorage } from './core/answers';
+import { answersPathFor, guideState, sanitizeStorage } from './core/answers';
 import { GUIDE_VIEW_TYPE, GuidePanels } from './guidePanel';
 import { findGuides, GuideEntry, GuideTree } from './guideTree';
 
@@ -74,7 +74,7 @@ export function activate(context: vscode.ExtensionContext): WorkspaceGuidesApi {
             const browse: Choice = { label: '$(folder-opened) Choose an HTML file...', alwaysShow: true };
             const items: Choice[] = guides.map((guide) => ({
                 label: guide.title,
-                description: guide.relativePath,
+                description: [guide.relativePath, guideState(guide.hasAnswers, guide.progress)].filter(Boolean).join(' · '),
                 guide,
             }));
             const picked = await vscode.window.showQuickPick<Choice>([...items, browse], {

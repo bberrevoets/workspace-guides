@@ -16,6 +16,45 @@ export type StorageMap = Record<string, string>;
 
 export const ANSWERS_FORMAT = 1;
 
+/** How far a guide is: its tick boxes, counted by the page itself the last time it was open. */
+export interface Progress {
+    /** Tick boxes that are ticked. */
+    done: number;
+    /** All tick boxes of the guide. */
+    total: number;
+}
+
+/** A usable count out of anything: whole numbers, at least one box, not more ticked than there are. */
+export function sanitizeProgress(value: unknown): Progress | undefined {
+    if (value === null || typeof value !== 'object') {
+        return undefined;
+    }
+    const { done, total } = value as { done?: unknown; total?: unknown };
+    if (!Number.isInteger(done) || !Number.isInteger(total)) {
+        return undefined;
+    }
+    const d = done as number;
+    const t = total as number;
+    return t > 0 && d >= 0 && d <= t ? { done: d, total: t } : undefined;
+}
+
+export function sameProgress(a: Progress | undefined, b: Progress | undefined): boolean {
+    return a?.done === b?.done && a?.total === b?.total;
+}
+
+/** What the Guides list says behind a guide: its count, "answers saved" when there is no count yet, or nothing. */
+export function guideState(hasAnswers: boolean, progress?: Progress): string | undefined {
+    if (progress) {
+        return describeProgress(progress);
+    }
+    return hasAnswers ? 'answers saved' : undefined;
+}
+
+/** The count in words, for the Guides list: "6 of 33 ticked", "all 33 ticked". */
+export function describeProgress(progress: Progress): string {
+    return progress.done === progress.total ? `all ${progress.total} ticked` : `${progress.done} of ${progress.total} ticked`;
+}
+
 /** `docs/guides/check.html` keeps its answers in `docs/guides/check.answers.json`. */
 export function answersPathFor(guidePath: string): string {
     const base = path.basename(guidePath, path.extname(guidePath));
@@ -51,21 +90,30 @@ function fromFileValue(value: unknown): string | undefined {
     return JSON.stringify(value);
 }
 
-/** The text of an answers file. Keys are sorted, so the same answers always give the same file. */
-export function serializeAnswers(guideFileName: string, storage: StorageMap): string {
+/**
+ * The text of an answers file. Keys are sorted, so the same answers always give the same file.
+ * `progress` is optional and only a summary for the Guides list: an older version of the extension ignores it.
+ */
+export function serializeAnswers(guideFileName: string, storage: StorageMap, progress?: Progress): string {
     const entries = Object.keys(storage)
         .sort()
         .map((key): [string, unknown] => [key, toFileValue(storage[key])]);
     const file = {
         format: ANSWERS_FORMAT,
         guide: guideFileName,
+        ...(progress ? { progress: { done: progress.done, total: progress.total } } : {}),
         storage: Object.fromEntries(entries),
     };
     return JSON.stringify(file, null, 2) + '\n';
 }
 
-/** Reads the text of an answers file. Throws with a readable message when the file is not usable. */
+/** The storage in the text of an answers file. Throws with a readable message when the file is not usable. */
 export function parseAnswers(text: string): StorageMap {
+    return parseAnswersFile(text).storage;
+}
+
+/** Reads the text of an answers file. Throws with a readable message when the file is not usable. */
+export function parseAnswersFile(text: string): { storage: StorageMap; progress?: Progress } {
     let file: unknown;
     try {
         file = JSON.parse(text);
@@ -79,9 +127,11 @@ export function parseAnswers(text: string): StorageMap {
     if (typeof record.format === 'number' && record.format > ANSWERS_FORMAT) {
         throw new Error(`it has format ${record.format}, written by a newer version of Workspace Guides`);
     }
+    const progress = sanitizeProgress(record.progress);
+    const withProgress = (storage: StorageMap) => (progress ? { storage, progress } : { storage });
     const stored = record.storage;
     if (stored === undefined) {
-        return {};
+        return withProgress({});
     }
     if (stored === null || typeof stored !== 'object' || Array.isArray(stored)) {
         throw new Error('its "storage" is not a JSON object');
@@ -93,11 +143,13 @@ export function parseAnswers(text: string): StorageMap {
             entries.push([key, asString]);
         }
     }
-    return Object.fromEntries(entries);
+    return withProgress(Object.fromEntries(entries));
 }
 
 export interface LoadedAnswers {
     storage: StorageMap;
+    /** The count the file holds, when it holds one. */
+    progress?: Progress;
     /** The file's text as read; `undefined` when there is no file. */
     text: string | undefined;
     /** Set when the file is there but could not be used; `storage` is then empty. */
@@ -116,7 +168,7 @@ export function loadAnswers(guidePath: string): LoadedAnswers {
         return { storage: {}, text: undefined, error: (error as Error).message };
     }
     try {
-        return { storage: parseAnswers(text), text };
+        return { ...parseAnswersFile(text), text };
     } catch (error) {
         return { storage: {}, text, error: (error as Error).message };
     }
@@ -126,13 +178,13 @@ export function loadAnswers(guidePath: string): LoadedAnswers {
  * Writes the answers next to the guide. A guide with nothing stored gets no file: an existing one is removed.
  * Returns the text now on disk, or `undefined` when there is no file.
  */
-export function saveAnswers(guidePath: string, storage: StorageMap): string | undefined {
+export function saveAnswers(guidePath: string, storage: StorageMap, progress?: Progress): string | undefined {
     const file = answersPathFor(guidePath);
     if (Object.keys(storage).length === 0) {
         fs.rmSync(file, { force: true });
         return undefined;
     }
-    const text = serializeAnswers(path.basename(guidePath), storage);
+    const text = serializeAnswers(path.basename(guidePath), storage, progress);
     fs.writeFileSync(file, text, 'utf8');
     return text;
 }
