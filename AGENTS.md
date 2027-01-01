@@ -148,4 +148,11 @@ npx markdownlint-cli2 "**/*.md"
   `media/icon.svg`, run `npm run icon`, commit both. The drawing and `tools/` stay out of the package
   (`.vscodeignore`). A clone or a CI checkout without LFS has a pointer file in its place and packages a broken icon.
 - **`npm run package` passes `--skip-license`** until the repository has a `LICENSE`; take the flag out then.
+- **The sample guides store something the moment they load,** so opening one writes an answers file into
+  `test-fixtures/`. The integration test copies that folder as it is, stray files included, and then starts from a
+  wrong state (it waits for "opened 1 time"). Two ways in: the installed extension's Guides list in this workspace,
+  closed by `workspaceGuides.exclude` in [.vscode/settings.json](.vscode/settings.json), which repeats the default
+  folders and adds `test-fixtures`; and `F5`, which opens the real `test-fixtures/workspace`, still open. "Open as
+  Guide" on a sample file writes too. Before a commit `git status` must show nothing under `test-fixtures/` that you
+  did not mean to change: restore `existing.answers.json` and delete any other `*.answers.json` there.
 - Messages for the user start with `Workspace Guides:` and are plain sentences.

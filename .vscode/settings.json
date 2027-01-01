@@ -1,0 +1,6 @@
+{
+    // The sample guides under test-fixtures/ store something as soon as they load. Listed in the Guides view of this
+    // workspace, one click writes an answers file into the fixtures, and the integration test then starts from a
+    // wrong state. So they stay out of the list here: the extension's default folders, plus test-fixtures.
+    "workspaceGuides.exclude": "**/{node_modules,.git,bin,obj,out,dist,build,test-fixtures}/**"
+}
