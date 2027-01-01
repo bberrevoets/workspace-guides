@@ -71,6 +71,16 @@ Author: *Claude*
 
 Author: *Claude*
 
+- **0.3.1: "Open as Guide" shows for a file named `.HTML` too** (2027-01-01, Bert: "perform all open points in list
+  A"; this is OP-04). The entry in the right-click menu of the Explorer, and the button in the title bar of an editor,
+  showed only for a name that ends in `.html` or `.htm` in small letters: the condition in `package.json` compared
+  the ending letter for letter. A file named `Manual.HTML` got no entry, although the Guides list finds such a file
+  since 0.2.1. The condition is now a pattern that ignores case (`resourceExtname =~ /^\.html?$/i`), so every
+  spelling of the two endings counts and nothing else (`.xhtml`, `.html5`). A new unit test takes the pattern out of
+  `package.json` and tries it on both kinds; a second one checks that the icon is a real PNG and not the pointer file
+  of a checkout without Git LFS. 57 unit tests and the 9 checks in the test copy of VS Code pass. Installed on
+  PCKantoor as 0.3.1; whether the entry shows is for Bert to try, on `build/try-op-04/Manual.HTML`.
+
 - **0.2.1: the Guides list finds guides in a folder spelled `Docs/guides`** (2027-01-01, Bert: "weatherstation does
   not see the guides"; WeatherMonitor keeps its seven guides in `Docs/guides`, with a capital D). VS Code's file
   search takes the case of a pattern literally, also on Windows, so the default pattern `**/docs/guides/**` found

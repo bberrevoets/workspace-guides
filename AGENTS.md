@@ -63,7 +63,7 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
-- **State:** active. Version 0.3.0 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
+- **State:** active. Version 0.3.1 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
   published yet. What a release still needs is in README *Before a Marketplace release* (Trusted Publishing, the
   release workflow, screenshots).
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
@@ -100,7 +100,7 @@ Node.js 22 or newer and npm. VS Code itself runs extensions on its own Node (24 
 ```bash
 npm install                 # once
 npm run compile             # tsc: src/ -> out/
-npm test                    # compile + 55 unit tests in plain Node (node --test), a few seconds
+npm test                    # compile + 57 unit tests in plain Node (node --test), a few seconds
 npm run test:integration    # compile + 9 checks in a separate copy of VS Code
 npm run package             # build/workspace-guides-<version>.vsix
 npx markdownlint-cli2 "**/*.md"
@@ -129,7 +129,7 @@ npx markdownlint-cli2 "**/*.md"
 | `src/core/glob.ts` | `globToRegExp()`: the include and exclude patterns, matched without looking at case |
 | `media/bridge.js` | The script that runs inside the guide's page (plain JavaScript, not compiled) |
 | `media/icon.svg` | The icon's drawing, the source; `npm run icon` (`tools/make-icon.js`) makes `media/icon.png` from it |
-| `src/test/unit/` | Unit tests, `node:test`; `bridge.test.ts` runs `bridge.js` in a stand-in page (`node:vm`) |
+| `src/test/unit/` | Unit tests, `node:test`; `bridge.test.ts` runs `bridge.js` in a stand-in page (`node:vm`); `manifest.test.ts` checks `package.json` |
 | `src/test/integration/` | `runTest.ts` starts the test VS Code; `index.ts` runs inside it |
 | `test-fixtures/workspace/` | Three sample guides and a Markdown file; the tests and `F5` each work on a copy |
 | `tools/playground.js` | `npm run playground`: copies the sample guides to `build/playground` for `F5` |
@@ -167,6 +167,14 @@ npx markdownlint-cli2 "**/*.md"
   matches `workspaceGuides.include` / `exclude` itself with `core/glob.ts`, ignoring case. Do not hand the include
   pattern to `findFiles` again. That first search has no result limit (a limit would count the HTML files that are
   not guides) and spells the ending with character sets, `[hH][tT][mM][lL]`, so `.hTmL` is found too.
+- **A menu condition on the file ending uses the pattern operator, not `==`:** `resourceExtname =~ /^\.html?$/i`
+  in `package.json` (0.3.1). `==` compares letter for letter, so `Manual.HTML` got no "Open as Guide". In the JSON
+  file the backslash is written twice; VS Code supports the flags `i`, `s`, `m` and `u`. No test can open a menu:
+  `manifest.test.ts` takes the pattern out of the manifest and tries it on the spellings, and the menu itself is for
+  Bert to look at.
+- **The Guides list's file watcher keeps its lower-case pattern** (`**/*.{html,htm}` in `guideTree.ts`). On Windows
+  it reports a new `Fresh-B.HTML` and `Fresh-C.Htm` all the same (tried 2027-01-01 in the test copy of VS Code, next
+  to a pattern with character sets: both saw the same four files). Not tried on Linux: that is part of OP-11.
 - **The count in the Guides list comes from the page, not from the HTML source:** `bridge.js` counts
   `input[type=checkbox]` in the live page (not `disabled`, not `data-guide-skip`) and posts `progress`; the panel
   writes it as `progress` in the answers file, and the list reads it there. So a guide's count is as of the last

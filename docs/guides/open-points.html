@@ -286,16 +286,18 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
           <div class="why"><b>Done when</b>A pull request shows the checks with a green mark, and the ruleset
             "Protect main" asks for them.</div>
           <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
-      <li data-id="OP-04" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-04 settled">
-        <div><div class="title"><span class="n">OP-04</span><span class="text">"Open as Guide" is missing for a file named <code>.HTML</code> in capitals</span></div>
-          <div class="why"><b>What</b>Right-clicking an HTML file shows "Open as Guide" only when its name ends
-            in <code>.html</code> or <code>.htm</code> in small letters: the rule in <code>package.json</code>
-            compares the ending letter for letter. A file named <code>Manual.HTML</code> gets no such entry,
-            although the Guides list does find it. From the hand-over; Claude read the rule, nobody tried the
-            menu on such a file.</div>
-          <div class="why"><b>Done when</b>The entry shows for every spelling of the ending, in a new version
-            that you tried on a file in capitals.</div>
-          <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+      <li data-id="OP-04" data-who="bert" data-since="2027-01-01" data-ask="Does the entry show?"><input type="checkbox" aria-label="OP-04 settled">
+        <div><div class="title"><span class="n">OP-04</span><span class="text">Try "Open as Guide" on a file named <code>.HTML</code> in capitals</span></div>
+          <div class="why"><b>What</b>Right-clicking an HTML file showed "Open as Guide" only when its name ended
+            in <code>.html</code> or <code>.htm</code> in small letters. Claude changed that on 2027-01-01:
+            version 0.3.1 counts every spelling of the two endings, and it is installed on PCKantoor. The tests
+            pass, but no test can open a menu: that it really shows is yours to see.</div>
+          <div class="why"><b>How</b>Reload the window first (<code>Ctrl+Shift+P</code>, "Reload Window"). In the
+            Explorer of this project, open the folder <code>build/try-op-04</code>, right-click
+            <code>Manual.HTML</code> and look for "Open as Guide". Then open that file as text and look for the
+            same button at the top right of the editor.</div>
+          <div class="why"><b>Done when</b>You saw the entry on that file, and said so.</div>
+          <div class="meta"><span class="chip who">You</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
 
@@ -363,7 +365,10 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
           <div class="why"><b>What</b>It has only ever run on Windows. On Linux upper and lower case in a file
             name count: <code>Docs/guides</code> and <code>docs/guides</code> are two folders there. The
             extension matches folder names without looking at case on purpose, but whether the rest holds on
-            Linux, nobody has seen.</div>
+            Linux, nobody has seen. One thing to look at there: the Guides list notices a new file named
+            <code>.HTML</code> by itself on Windows (Claude tried it on 2027-01-01), and on Linux that is not
+            tried. Since 2027-01-01 GitHub runs the unit tests on Linux for every pull request (OP-03), but
+            not the extension itself.</div>
           <div class="why"><b>Done when</b>Installed on linux-laptop or Linux-Desktop and tried on a real guide:
             the Guides list, a tick that lands in the answers file, a link to a Markdown file.</div>
           <div class="meta"><span class="chip who">You and Claude</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>

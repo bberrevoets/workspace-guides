@@ -9,7 +9,7 @@ A guide here is an ordinary, standalone HTML page: a check list, a test procedur
 manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
 Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
 
-**State:** version 0.3.0 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
+**State:** version 0.3.1 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
 
 ## What it does
 
@@ -31,7 +31,7 @@ Markdown file shows plain text. Workspace Guides shows the same page inside VS C
 
 | You want to | Do this |
 | --- | --- |
-| Open a guide | Click it in the **Guides** view, or right-click any `.html` file and choose **Open as Guide** |
+| Open a guide | Click it in the **Guides** view, or right-click any `.html` or `.htm` file (also `.HTML`) and choose **Open as Guide** |
 | Pick a guide by name | `Ctrl+Shift+P`, **Workspace Guides: Open Guide...** |
 | Reload the guide | `Ctrl+R` in its tab (`Cmd+R` on a Mac), or the reload button in the tab's title bar |
 | Search in the guide | `Ctrl+F` in its tab |
@@ -128,7 +128,7 @@ Until it is in the Marketplace the extension is one file, `workspace-guides-<ver
 ```sh
 npm install
 npm run package
-code --install-extension build/workspace-guides-0.3.0.vsix
+code --install-extension build/workspace-guides-0.3.1.vsix
 ```
 
 Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.
