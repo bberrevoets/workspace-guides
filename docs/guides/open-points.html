@@ -267,15 +267,6 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <h2 id="grp-A-h"><span class="gl">A</span>Can be done now<span class="gc" data-count="A"></span></h2>
     <p>Nothing has to be decided or to happen first. All three are work for Claude: say which one to start.</p>
     <ol class="items" data-group="A">
-      <li data-id="OP-02" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-02 settled">
-        <div><div class="title"><span class="n">OP-02</span><span class="text">Check the date on which publishing with a stored token ends</span></div>
-          <div class="why"><b>What</b>A personal access token is a stored password that lets a program publish
-            for you. The hand-over says a helper program read Microsoft's publishing page as saying that such
-            tokens stop working on 2027-01-27. Nobody checked that against the page itself. The plan is to
-            publish without a token (OP-07), so the date only matters if that plan fails.</div>
-          <div class="why"><b>Done when</b>Claude read Microsoft's page, and the date, or that there is none, is
-            in the README.</div>
-          <div class="meta"><span class="chip who">Claude, on your word</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
       <li data-id="OP-03" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-03 settled">
         <div><div class="title"><span class="n">OP-03</span><span class="text">Let GitHub check every pull request by itself</span></div>
           <div class="why"><b>What</b>Nothing checks a pull request by itself yet: the tests run when Claude runs
@@ -507,6 +498,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-02</span>Check the date on which publishing with a stored token ends</div>
+          <div class="why">Answered 2027-01-01, on Bert's word ("perform all open points in list A"): the date is right. Microsoft's publishing page, in its version of 2026-12-15, says that on 27 January 2027 the "global" personal access tokens are retired, and a token for publishing has to be such a one. The blog post it links to says they stop working after that date, and that the date was moved once, from 1 December 2026. The plan to publish without a token (OP-07) stays. In the README, <i>Before a Marketplace release</i>.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-24</span>Let GitHub watch for passwords in what is pushed</div>
           <div class="why">Offered by Claude on 2027-01-01, right after the repository became public; answered by Bert the same evening on this page ("yes") and in the chat ("perform op-24"). Done: GitHub now searches what is pushed for things that look like a stored password or key (secret scanning) and refuses a push that holds one (push protection). Claude switched both on in the repository's settings and read back that they are on; GitHub reported nothing in the history. Recorded in AGENTS.md.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-06</span>Make the repository public: yes or no, and when</div>

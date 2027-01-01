@@ -178,6 +178,11 @@ Not done yet, and all of it is needed first:
 - Publishing without a stored token: a *Trusted Publishing* policy for this repository on the publisher's page
   (<https://marketplace.visualstudio.com/manage>) and a release workflow that runs `npx @vscode/vsce publish --oidc`.
   The checkout in that workflow needs Git LFS, because the icon is an LFS file.
+  A stored token (a personal access token) is no way around this. Publishing needs the kind of token that counts for
+  "all accessible organizations", which Microsoft calls a global token, and its
+  [publishing page](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) says that those
+  are retired on 27 January 2027; the Azure DevOps blog adds that they stop working after that date. Read on
+  2027-01-01, in the page's version of 2026-12-15. The date has moved once, from 1 December 2026.
 - Screenshots in this README. The Marketplace fetches a README's pictures from GitHub, which works now that the
   repository is public: the icon, a file in Git LFS, already comes through that way.
 - `"private": true` out of `package.json`, as the last step.

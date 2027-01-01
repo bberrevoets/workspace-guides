@@ -53,6 +53,13 @@ Author: *Claude*
   a name that a removed one left reserved, and nothing holds a name until the first release, so the search is
   repeated just before it. `AGENTS.md` has the result and how to search, the README lists the repeat under *Before a
   Marketplace release*, and OP-01 is under "Closed" on the open-points page.
+- **Documents only: publishing with a stored token ends on 27 January 2027** (2027-01-01, Bert: "perform all open
+  points in list A"; this is OP-02). The hand-over had the date from a helper program and nobody had checked it.
+  Claude read Microsoft's publishing page itself (its version of 2026-12-15): "On January 27, 2027, global Personal
+  Access Tokens (PATs) in Azure DevOps are retired." A token for publishing has to be such a global one ("All
+  accessible organizations"). The Azure DevOps blog post the page links to says that the tokens stop working after
+  that date, and that the date was moved from 1 December 2026. So the hand-over was right, and the plan stays to
+  publish without a token (Trusted Publishing). The README has it under *Before a Marketplace release*.
 - **The repository is public** (2027-01-01, Bert's answer to open point OP-06: "Public from now"; until then his
   choice was "private until the release"). Other developers can read the code and report a fault, and the
   Marketplace can fetch the README's pictures from GitHub. A public repository shows its whole history, so Claude
