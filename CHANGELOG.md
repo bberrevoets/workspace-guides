@@ -42,7 +42,8 @@ Author: *Claude*
   `test-fixtures/`. With that window still open, `npm run playground` stopped on his screen with
   `EPERM, Permission denied` and left the copy untouched: Windows does not remove a folder that a window is open
   on. Bert chose "Renew the copy anyway", so the script now empties the folder and fills it again, and the folder
-  itself stays.
+  itself stays. He tried that with the window open too: the terminal said "a fresh copy", and "yes, the tick is
+  gone".
 
 ### Fixed
 
