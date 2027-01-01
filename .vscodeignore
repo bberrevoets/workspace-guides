@@ -1,4 +1,4 @@
-# What does NOT go into the extension package. The package holds: package.json, README, CHANGELOG, out/ and media/.
+# What does NOT go into the extension package. The package holds: package.json, README, CHANGELOG, LICENSE, out/ and media/.
 .vscode/**
 .vscode-test/**
 .github/**

@@ -175,19 +175,20 @@ of this repository, tick what is settled and fill in an answer where a point ask
 
 Not done yet, and all of it is needed first:
 
-- A licence (`LICENSE` file and the `license` field). Until then `npm run package` skips the licence check.
 - Publishing without a stored token: a *Trusted Publishing* policy for this repository on the publisher's page
   (<https://marketplace.visualstudio.com/manage>) and a release workflow that runs `npx @vscode/vsce publish --oidc`.
   The checkout in that workflow needs Git LFS, because the icon is an LFS file.
-- Screenshots in this README, as `https` pictures: the Marketplace does not show pictures from a private repository.
-- `"private": true` out of `package.json`, and a decision on making the repository public.
+- Screenshots in this README. The Marketplace fetches a README's pictures from GitHub, which works now that the
+  repository is public: the icon, a file in Git LFS, already comes through that way.
+- `"private": true` out of `package.json`, as the last step.
 - Just before publishing, one more search of the Marketplace for the two names (see below): nothing holds a name until
   the first version is published.
 
 Done: the publisher is `BerrevoetsSystems`, the same Marketplace publisher as Bert's Visual Studio extension Git Info
 Extension (one publisher holds extensions for Visual Studio and for VS Code), and the icon is in (`media/icon.png`).
 The Marketplace wants an extension's short name (`workspace-guides`) and its display name ("Workspace Guides") each to
-be unique; both were free on 2027-01-01, when no extension of any publisher had either.
+be unique; both were free on 2027-01-01, when no extension of any publisher had either. The licence is MIT and the
+repository is public, both since 2027-01-01.
 
 ## Conventions
 
@@ -203,6 +204,10 @@ be unique; both were free on 2027-01-01, when no extension of any publisher had 
   `git lfs install` and then `git lfs pull` to download the files.
 - **Agent instructions:** in [AGENTS.md](AGENTS.md), read by Claude Code, Codex and any other coding agent.
   `CLAUDE.md` only imports it, so edit `AGENTS.md`.
+
+## Licence
+
+[MIT](LICENSE): use it, copy it and change it as you like, as long as the copyright notice stays with it.
 
 ## Author
 

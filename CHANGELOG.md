@@ -53,6 +53,15 @@ Author: *Claude*
   a name that a removed one left reserved, and nothing holds a name until the first release, so the search is
   repeated just before it. `AGENTS.md` has the result and how to search, the README lists the repeat under *Before a
   Marketplace release*, and OP-01 is under "Closed" on the open-points page.
+- **The repository is public** (2027-01-01, Bert's answer to open point OP-06: "Public from now"; until then his
+  choice was "private until the release"). Other developers can read the code and report a fault, and the
+  Marketplace can fetch the README's pictures from GitHub. A public repository shows its whole history, so Claude
+  searched all of it first: no passwords, keys, folders of Bert's PC or addresses inside his network. What is in it
+  and is now readable: his e-mail address (public in Git Info Extension already), the names of his machines and of
+  two private projects, the pull request texts, and the notes of the tool git-ai on each commit (which lines an AI
+  wrote, no chat text). After the change the repository page, the README and the icon open without a login, and the
+  ruleset "Protect main" is still active. `AGENTS.md` now says that everything here is readable by everyone. Offered
+  and not switched on: GitHub's watch for stored passwords in pushes (OP-24 on the open-points page).
 
 ### Fixed
 
@@ -83,6 +92,12 @@ Author: *Claude*
 ### Added
 
 Author: *Claude*
+
+- **The MIT licence** (2027-01-01, Bert's answer to open point OP-05: "MIT"). A licence says what others may do with
+  the code; without one nobody may use or copy it. New: the file `LICENSE`, worded as in Bert's Git Info Extension
+  ("Copyright (c) 2027 Bert Berrevoets, Berrevoets Systems"), and `"license": "MIT"` in `package.json`.
+  `npm run package` no longer skips the licence check and puts the licence into the package, which now holds 15 files.
+  The README has a *Licence* section. No new version: the extension itself did not change.
 
 - **Development only, not in the package: an open-points page** (2027-01-01, Bert: "create the open-points guide
   here"). `docs/guides/open-points.html` lists everything in the project that is not finished, not tried or not

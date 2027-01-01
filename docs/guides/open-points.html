@@ -135,7 +135,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
       data-who    bert | claude | both | event   (event: nobody can act, it has to arrive or happen)
       data-since  the day the point opened, YYYY-MM-DD
       data-ask    optional: a question to Bert; the page then shows a field for his answer
-  - A new point gets the next free number, and a number is never used again. NEXT FREE: OP-24.
+  - A new point gets the next free number, and a number is never used again. NEXT FREE: OP-25.
     Write it as a short story in plain words: what it is, why it matters, when it is done. Say what a thing is the
     first time it comes up. A point from the hand-over or from notes, and not checked in the code, says so.
   - A point that moves on (a decision is made, so the work can start) moves to the list of what it waits for now
@@ -149,6 +149,9 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     ticks and notes out of the file) and commit the file once per session, on the session's branch. That is the
     rule Bert gave for FilamentScale on 2027-01-01 ("commit answers per session"), taken over here.
   - This page is not part of the extension: docs/ stays out of the package (.vscodeignore).
+  - The repository is public since 2027-01-01 (OP-06): this page and the answers file are readable by everyone.
+    Nothing goes on it that is not for the world (AGENTS.md, Workflow Rules).
+  - A list with no open point hides itself; its box in the drawing then shows 0.
 -->
   <header>
     <div class="overline">Project · Workspace Guides</div>
@@ -164,8 +167,9 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
   <section aria-labelledby="map-h">
     <h2 id="map-h">What waits for what</h2>
     <p>One road has an order: the release in the Marketplace, Microsoft's shop window where VS Code finds its
-      extensions. It starts with two decisions of yours. Everything else stands beside that road. Click a box to
-      jump to its list.</p>
+      extensions. It started with two decisions of yours, and both are made: the MIT licence and a public
+      repository. So the release work can start. Everything else stands beside that road. Click a box to jump to
+      its list.</p>
     <div class="map">
       <svg viewBox="0 0 820 276" role="img" aria-labelledby="map-title map-desc">
         <title id="map-title">What the open points wait for</title>
@@ -243,7 +247,7 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
         <span class="sub" id="now-split"></span></div>
       <div class="counter"><span class="label">On the road to the Marketplace</span>
         <span class="value" id="road-n">0</span>
-        <span class="sub">Lists B and C: your decisions come first</span></div>
+        <span class="sub">Lists B and C: your decisions are made, the release work can start</span></div>
     </div>
     <div class="filters" role="group" aria-label="Show the points of">
       <span class="label">Who acts</span>
@@ -297,35 +301,16 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-B" class="group" aria-labelledby="grp-B-h">
     <h2 id="grp-B-h"><span class="gl">B</span>Your decisions<span class="gc" data-count="B"></span></h2>
-    <p>Two choices that only you can make. The release work in list C waits for them.</p>
+    <p>Choices that only you can make. The release work in list C waits for them.</p>
     <ol class="items" data-group="B">
-      <li data-id="OP-05" data-who="bert" data-since="2027-01-01" data-ask="Which licence?"><input type="checkbox" aria-label="OP-05 settled">
-        <div><div class="title"><span class="n">OP-05</span><span class="text">Choose a licence</span></div>
-          <div class="why"><b>What</b>A licence says what others may do with the code. Without one nobody may
-            use or copy it, and the tool that makes the package checks for one: until there is one,
-            <code>npm run package</code> skips that check. Git Info Extension carries the MIT licence, a short
-            one that allows nearly everything as long as your name stays on it.</div>
-          <div class="why"><b>Done when</b>You named the licence. Claude adds the <code>LICENSE</code> file and
-            the <code>license</code> field, and takes the skip out of <code>npm run package</code>.</div>
-          <div class="why"><b>More</b><a href="../../README.md#before-a-marketplace-release">README, Before a Marketplace release</a></div>
-          <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
-      <li data-id="OP-06" data-who="bert" data-since="2027-01-01" data-ask="Public? From when?"><input type="checkbox" aria-label="OP-06 settled">
-        <div><div class="title"><span class="n">OP-06</span><span class="text">Make the repository public: yes or no, and when</span></div>
-          <div class="why"><b>What</b>The repository is private, your choice of 2027-01-01 "until the release".
-            For the Marketplace that has two effects: pictures in the README do not show there, because the
-            Marketplace fetches them from GitHub, and other developers cannot read the code or report a fault.
-            A public repository also shows its whole history, this page included.</div>
-          <div class="why"><b>Done when</b>You decided. Claude records it, and the screenshots (OP-09) know
-            where their pictures can live.</div>
-          <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
 
   <section id="grp-C" class="group" aria-labelledby="grp-C-h">
     <h2 id="grp-C-h"><span class="gl">C</span>Release work<span class="gc" data-count="C"></span></h2>
-    <p>What has to be in place before the first version goes to the Marketplace. It starts after list B. The
-      short name <code>workspace-guides</code> was looked up on 2027-01-01 and is free (OP-01, under
-      <a href="#closed-h">Closed</a>).</p>
+    <p>What has to be in place before the first version goes to the Marketplace. Nothing holds it up any more:
+      your two decisions are made (OP-05 and OP-06), and the short name <code>workspace-guides</code> was looked
+      up on 2027-01-01 and is free (OP-01). All three are under <a href="#closed-h">Closed</a>.</p>
     <ol class="items" data-group="C">
       <li data-id="OP-07" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-07 settled">
         <div><div class="title"><span class="n">OP-07</span><span class="text">Tell the Marketplace that this repository may publish</span></div>
@@ -349,9 +334,10 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
       <li data-id="OP-09" data-who="both" data-since="2027-01-01"><input type="checkbox" aria-label="OP-09 settled">
         <div><div class="title"><span class="n">OP-09</span><span class="text">Screenshots in the README</span></div>
           <div class="why"><b>What</b>The README is the extension's page in the Marketplace, and it has no
-            pictures yet. They must be reachable over <code>https</code>, and they only show there once the
-            repository is public (OP-06). Which guides are in the pictures is yours to choose: the sample guides
-            of this repository, or guides of your own projects.</div>
+            pictures yet. The Marketplace fetches them from GitHub. That works since the repository is public
+            (OP-06, 2027-01-01), so the pictures can live in the repository itself: the icon, a picture kept
+            the same way, already comes through. Which guides are in the pictures is yours to choose: the
+            sample guides of this repository, or guides of your own projects. They are then public too.</div>
           <div class="why"><b>Done when</b>The README shows the Guides list and an open guide.</div>
           <div class="meta"><span class="chip who">You and Claude</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
       <li data-id="OP-10" data-who="claude" data-since="2027-01-01"><input type="checkbox" aria-label="OP-10 settled">
@@ -452,8 +438,8 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
   <section id="grp-F" class="group" aria-labelledby="grp-F-h">
     <h2 id="grp-F-h"><span class="gl">F</span>Offered, not asked for<span class="gc" data-count="F"></span></h2>
-    <p>Ideas from the hand-over that you never asked for. Nothing happens with them unless you say yes; tick one
-      with "drop it" and it leaves the list.</p>
+    <p>Ideas that you never asked for, most of them from the hand-over. Nothing happens with them unless you say
+      yes; tick one with "drop it" and it leaves the list.</p>
     <ol class="items" data-group="F">
       <li data-id="OP-19" data-who="bert" data-since="2027-01-01" data-ask="Do you want it?"><input type="checkbox" aria-label="OP-19 settled">
         <div><div class="title"><span class="n">OP-19</span><span class="text">A thin lighter edge around the icon</span></div>
@@ -483,6 +469,16 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
             the fields should count.</div>
           <div class="why"><b>Done when</b>You said yes or no.</div>
           <div class="why"><b>More</b><a href="../../README.md#writing-a-guide">README, Writing a guide</a></div>
+          <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+      <li data-id="OP-24" data-who="bert" data-since="2027-01-01" data-ask="Switch it on?"><input type="checkbox" aria-label="OP-24 settled">
+        <div><div class="title"><span class="n">OP-24</span><span class="text">Let GitHub watch for passwords in what is pushed</span></div>
+          <div class="why"><b>What</b>GitHub can search everything that is pushed for things that look like a
+            stored password or key (it calls this secret scanning), and refuse a push that holds one (push
+            protection). Both cost nothing for a public repository, and both are off here: Claude saw that on
+            2027-01-01, right after the repository became public. The history holds no such thing today, so
+            this is a guard for later. Offered by Claude, not asked for.</div>
+          <div class="why"><b>Done when</b>You said yes or no. With a yes: Claude switches both on in the
+            repository's settings and reads back that they are on.</div>
           <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
@@ -516,6 +512,10 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
     <details>
       <summary>Points that left the list, newest first</summary>
       <ol class="items">
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-06</span>Make the repository public: yes or no, and when</div>
+          <div class="why">Answered 2027-01-01 by Bert on this page: "Public from now". Claude first searched the whole history for what should not be public: no passwords, keys, folders of Bert's PC or addresses of his network. His e-mail address, the names of his machines and of two private projects, and the pull request texts are in it and are now readable. Then Claude made the repository public on GitHub and checked it: the page, the README and the icon open without a login, and the protection of <code>main</code> is still on. Recorded in AGENTS.md.</div></div></li>
+        <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-05</span>Choose a licence</div>
+          <div class="why">Answered 2027-01-01 by Bert on this page: "MIT". Done the same day: the file <code>LICENSE</code>, worded as in Git Info Extension, the <code>license</code> field in <code>package.json</code>, and the skip out of <code>npm run package</code>, which now checks for the licence and puts it in the package (15 files). No new version: the extension itself did not change.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title"><span class="n">OP-01</span>Is the short name <code>workspace-guides</code> free in the Marketplace?</div>
           <div class="why">Answered 2027-01-01, on Bert's word ("perform OP-01 on the open-points"): yes, it is free. Claude searched the Marketplace: no extension of any publisher has the short name <code>workspace-guides</code> or the display name "Workspace Guides", and the address <code>BerrevoetsSystems.workspace-guides</code> is not in use. Not visible from outside: a hidden extension, or a name that a removed one left reserved. The search is repeated just before the first release (OP-10). What was searched and how is in AGENTS.md, <i>Project Overview</i>.</div></div></li>
         <li class="fixed"><span class="tick">✓</span><div><div class="title">F5 wrote answers files into the sample guides</div>
