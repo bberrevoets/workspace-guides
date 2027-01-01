@@ -181,9 +181,13 @@ Not done yet, and all of it is needed first:
   The checkout in that workflow needs Git LFS, because the icon is an LFS file.
 - Screenshots in this README, as `https` pictures: the Marketplace does not show pictures from a private repository.
 - `"private": true` out of `package.json`, and a decision on making the repository public.
+- Just before publishing, one more search of the Marketplace for the two names (see below): nothing holds a name until
+  the first version is published.
 
 Done: the publisher is `BerrevoetsSystems`, the same Marketplace publisher as Bert's Visual Studio extension Git Info
 Extension (one publisher holds extensions for Visual Studio and for VS Code), and the icon is in (`media/icon.png`).
+The Marketplace wants an extension's short name (`workspace-guides`) and its display name ("Workspace Guides") each to
+be unique; both were free on 2027-01-01, when no extension of any publisher had either.
 
 ## Conventions
 
