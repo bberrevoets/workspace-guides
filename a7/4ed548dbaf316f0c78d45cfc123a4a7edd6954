@@ -1,0 +1,29 @@
+docs/guides/open-points.html
+  s_93cd9a0115e1f5::t_305175d46e0ef5 134,138,173-175,206,211-212,217-218,223-224,229-234,493-516
+package.json
+  s_93cd9a0115e1f5::t_11cb9fdc253463 219-223
+CHANGELOG.md
+  s_93cd9a0115e1f5::t_9fa8ffb615a94c 130-135
+  s_93cd9a0115e1f5::t_034c26b8ff0768 124-129,136-140
+  s_93cd9a0115e1f5::t_5c9e1af6a58178 123
+AGENTS.md
+  s_93cd9a0115e1f5::t_17c98961efaf34 154-162
+package-lock.json
+  s_93cd9a0115e1f5::t_10ff797e20a6fa 201-207,2272-2274,2278-2279,2282
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a74ed548dbaf316f0c78d45cfc123a4a7edd6954",
+  "prompts": {},
+  "sessions": {
+    "s_93cd9a0115e1f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "825f406f-815b-4278-add2-3212272ff2b9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
