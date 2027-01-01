@@ -131,7 +131,7 @@ export async function run(): Promise<void> {
             'the Guides list finds every sample guide, also in a folder spelled Docs/Guides',
             async () => {
                 assert.deepEqual((await api.listGuides()).sort(), [
-                    'Manual/Docs/Guides/Cased.HTML',
+                    'Manual/Docs/Guides/Cased.hTmL',
                     'docs/guides/existing.html',
                     'docs/guides/linked.html',
                     'docs/guides/sample.html',

@@ -123,7 +123,8 @@ npx markdownlint-cli2 "**/*.md"
 - **`vscode.workspace.findFiles` takes the case of a pattern literally, on Windows too:** `**/docs/guides/**` does
   not find `Docs/guides` (Bert's WeatherMonitor, 0.2.0). So `findGuides()` asks VS Code only for every HTML file and
   matches `workspaceGuides.include` / `exclude` itself with `core/glob.ts`, ignoring case. Do not hand the include
-  pattern to `findFiles` again.
+  pattern to `findFiles` again. That first search has no result limit (a limit would count the HTML files that are
+  not guides) and spells the ending with character sets, `[hH][tT][mM][lL]`, so `.hTmL` is found too.
 - **The page gets a `<base href>`** to its folder, so relative pictures and styles load. With a base, `href="#id"`
   no longer means "this page": that is why the bridge scrolls to the target itself.
 - **Storage maps are built with `Object.fromEntries` / `Object.create(null)`,** never `map[key] = value` on a plain
