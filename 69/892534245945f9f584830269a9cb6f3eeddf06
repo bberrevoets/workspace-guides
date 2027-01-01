@@ -1,0 +1,39 @@
+AGENTS.md
+  s_671e550b72d0a2::t_b187f74f12cb06 49,67,92,123-126
+CHANGELOG.md
+  s_671e550b72d0a2::t_fabeb0965ded71 35-41
+README.md
+  s_671e550b72d0a2::t_5005d68b19fad8 12,40-42,118,149
+package-lock.json
+  s_671e550b72d0a2::t_b4d71fad9b22f5 3,9
+package.json
+  s_671e550b72d0a2::t_27ac4ebe99f53d 5,191,197
+src/core/glob.ts
+  s_671e550b72d0a2::t_699539b7540226 1-104
+src/extension.ts
+  s_671e550b72d0a2::t_e52e4856a25429 17-18,173
+src/guideTree.ts
+  s_671e550b72d0a2::t_e89a08456fec9b 8,36-40,46-50,52-54,57-60,64
+src/test/integration/index.ts
+  s_671e550b72d0a2::t_f0015fee1df8a1 131,133-138
+src/test/unit/glob.test.ts
+  s_671e550b72d0a2::t_86114cdb84a290 1-74
+test-fixtures/workspace/Manual/Docs/Guides/Cased.HTML
+  s_671e550b72d0a2::t_f04bac9dcc518a 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69892534245945f9f584830269a9cb6f3eeddf06",
+  "prompts": {},
+  "sessions": {
+    "s_671e550b72d0a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "596813e3-4d51-4dfe-935b-9a25304e87b6",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
