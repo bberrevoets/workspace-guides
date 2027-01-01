@@ -11,6 +11,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+Author: *Claude*
+
+- **Documents only: version 0.4.0 is in the Visual Studio Marketplace** (2027-01-02, Bert: "yes, merge and make the
+  release v0.4.0"; this closes OP-08 and OP-10, and with them list C of the open points). Claude made the release
+  `v0.4.0` on GitHub. The release workflow, on its first real run, checked the tag, ran the unit tests, made the
+  package, attached it to the release and published it without a stored password: "Published
+  BerrevoetsSystems.workspace-guides v0.4.0." Within five minutes the Marketplace listed it as validated and
+  public. Its page shows the README with both pictures and the icon. On Bert's PCKantoor the extension is now
+  installed from the Marketplace (0.4.0, in place of 0.3.1 from a file). The README links to the Marketplace page.
+
 ## [0.4.0] - 2027-01-02
 
 The first release for the Visual Studio Marketplace. The versions before it, 0.1.0 to 0.3.1, were made on 2027-01-01
