@@ -43,7 +43,7 @@ export async function run(): Promise<void> {
     };
     const sampleState = () => answers('sample.answers.json')?.['sample-guide-state'] as { opened: number; ticks: object } | undefined;
 
-    const extension = vscode.extensions.getExtension<WorkspaceGuidesApi>('berrevoets-systems.workspace-guides');
+    const extension = vscode.extensions.getExtension<WorkspaceGuidesApi>('BerrevoetsSystems.workspace-guides');
     assert.ok(extension, 'the extension is installed in the test copy of VS Code');
     const api = await extension.activate();
     const clipboardBefore = await vscode.env.clipboard.readText();

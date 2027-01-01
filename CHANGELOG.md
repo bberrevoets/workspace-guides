@@ -11,6 +11,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+Author: *Claude*
+
+- **0.2.0: the extension carries the Berrevoets Systems brand** (2027-01-01, Bert: "at least the extension must be
+  branded by Berrevoets Systems. but i need a new icon for the extension in that style that represents the extension
+  clearly").
+  - **Icon:** the steps of a guide drawn as solder points on a copper trace; two are done (green, ticked), the third
+    is an open via. Graphite tile, copper lines with round ends, the green of the brand for "done". Bert chose it
+    from three candidates (a check list on a page, this one, an open book with a tick). The drawing is
+    `media/icon.svg`; `npm run icon` makes the 256 × 256 PNG the Marketplace wants.
+  - **Publisher:** `BerrevoetsSystems`, Bert's existing Marketplace publisher (his Visual Studio extension Git Info
+    Extension is published under it). **This changes the extension's id** to `BerrevoetsSystems.workspace-guides`:
+    a copy installed as `berrevoets-systems.workspace-guides` (0.1.x) has to be uninstalled by hand.
+  - **Marketplace banner** in the brand's graphite (`galleryBanner`), and "A Berrevoets Systems extension" in the
+    README.
+
 ### Fixed
 
 Author: *Claude*

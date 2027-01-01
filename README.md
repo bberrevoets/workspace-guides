@@ -1,5 +1,7 @@
 # Workspace Guides
 
+*A Berrevoets Systems extension.*
+
 A Visual Studio Code extension that opens the HTML guides of a project in a VS Code tab, and keeps what you tick and
 fill in as a text file next to the guide, so it can go into git.
 
@@ -7,7 +9,7 @@ A guide here is an ordinary, standalone HTML page: a check list, a test procedur
 manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
 Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
 
-**State:** version 0.1.1 (2027-01-01), the first working version with one fix. Not in the Marketplace yet.
+**State:** version 0.2.0 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
 
 ## What it does
 
@@ -112,7 +114,7 @@ Until it is in the Marketplace the extension is one file, `workspace-guides-<ver
 ```sh
 npm install
 npm run package
-code --install-extension build/workspace-guides-0.1.1.vsix
+code --install-extension build/workspace-guides-0.2.0.vsix
 ```
 
 Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.
@@ -127,6 +129,7 @@ npm run compile          # TypeScript to out/
 npm test                 # unit tests, plain Node, a few seconds
 npm run test:integration # the extension in a separate copy of VS Code (a window opens for some seconds)
 npm run package          # build/workspace-guides-<version>.vsix
+npm run icon             # media/icon.png from media/icon.svg, after a change to the drawing
 ```
 
 `F5` in VS Code starts a second VS Code window with the extension loaded and the sample guides of
@@ -144,16 +147,21 @@ the clipboard for a moment and puts back what was on it.
 | `src/guideTree.ts` | Finds the guides and lists them |
 | `src/core/` | The parts without VS Code in them: the answers file, the page preparation, what a link points to |
 | `media/bridge.js` | Runs inside the guide's page: the stand-in for `localStorage`, the clipboard, the link clicks |
+| `media/icon.svg`, `icon.png` | The icon: the steps of a guide as solder points on a copper trace, two of them done |
 
 ## Before a Marketplace release
 
 Not done yet, and all of it is needed first:
 
-- A publisher account at the Visual Studio Marketplace; its id goes into `publisher` in `package.json` (the value
-  there now, `berrevoets-systems`, is a working name).
 - A licence (`LICENSE` file and the `license` field). Until then `npm run package` skips the licence check.
-- An icon (128 × 128 PNG) and screenshots in this README.
+- Publishing without a stored token: a *Trusted Publishing* policy for this repository on the publisher's page
+  (<https://marketplace.visualstudio.com/manage>) and a release workflow that runs `npx @vscode/vsce publish --oidc`.
+  The checkout in that workflow needs Git LFS, because the icon is an LFS file.
+- Screenshots in this README, as `https` pictures: the Marketplace does not show pictures from a private repository.
 - `"private": true` out of `package.json`, and a decision on making the repository public.
+
+Done: the publisher is `BerrevoetsSystems`, the same Marketplace publisher as Bert's Visual Studio extension Git Info
+Extension (one publisher holds extensions for Visual Studio and for VS Code), and the icon is in (`media/icon.png`).
 
 ## Conventions
 

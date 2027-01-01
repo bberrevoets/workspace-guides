@@ -2,8 +2,9 @@
   "name": "workspace-guides",
   "displayName": "Workspace Guides",
   "description": "Open the interactive HTML guides that live in your project in a VS Code tab. Ticks and answers are stored as text next to the guide, so they can go into git.",
-  "version": "0.1.1",
-  "publisher": "berrevoets-systems",
+  "version": "0.2.0",
+  "publisher": "BerrevoetsSystems",
+  "icon": "media/icon.png",
   "private": true,
   "author": {
     "name": "Bert Berrevoets"
@@ -25,6 +26,10 @@
     "documentation",
     "markdown"
   ],
+  "galleryBanner": {
+    "color": "#1E2328",
+    "theme": "dark"
+  },
   "main": "./out/extension.js",
   "activationEvents": [
     "onWebviewPanel:workspaceGuides.guide"
@@ -200,9 +205,11 @@
     "test": "npm run compile && node --test \"out/test/unit/**/*.test.js\"",
     "test:integration": "npm run compile && node out/test/integration/runTest.js",
     "package": "vsce package --out build/ --skip-license",
-    "vscode:prepublish": "npm run compile"
+    "vscode:prepublish": "npm run compile",
+    "icon": "node tools/make-icon.js"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
     "@types/node": "22.20.8",
     "@types/vscode": "1.100.0",
     "@vscode/test-electron": "4.0.0",
