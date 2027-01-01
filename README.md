@@ -9,7 +9,7 @@ A guide here is an ordinary, standalone HTML page: a check list, a test procedur
 manual. Opened in a web browser such a page works, but its ticks stay locked inside that browser, and a link to a
 Markdown file shows plain text. Workspace Guides shows the same page inside VS Code and takes care of both.
 
-**State:** version 0.2.0 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
+**State:** version 0.2.1 (2027-01-01): working, with its icon and its publisher name. Not in the Marketplace yet.
 
 ## What it does
 
@@ -37,8 +37,9 @@ Markdown file shows plain text. Workspace Guides shows the same page inside VS C
 | See the HTML of the guide | The **Open Guide Source** button in the tab's title bar |
 | See the stored answers | `Ctrl+Shift+P`, **Workspace Guides: Open Answers File** |
 
-The **Guides** view lists every HTML file under a `docs/guides` folder. The setting `workspaceGuides.include` changes
-that, `workspaceGuides.exclude` names the folders that are skipped.
+The **Guides** view lists every HTML file under a `docs/guides` folder, however the folder is spelled: `Docs/Guides`
+counts too. The setting `workspaceGuides.include` changes the pattern, `workspaceGuides.exclude` names the folders
+that are skipped; upper and lower case make no difference in either.
 
 A guide tab comes back after a restart of VS Code, scrolled to where you were.
 
@@ -114,7 +115,7 @@ Until it is in the Marketplace the extension is one file, `workspace-guides-<ver
 ```sh
 npm install
 npm run package
-code --install-extension build/workspace-guides-0.2.0.vsix
+code --install-extension build/workspace-guides-0.2.1.vsix
 ```
 
 Or in VS Code: the **Extensions** view, the `...` menu, **Install from VSIX...**. Reload the window afterwards.
@@ -145,7 +146,7 @@ the clipboard for a moment and puts back what was on it.
 | `src/extension.ts` | Commands, the Guides view, bringing tabs back after a restart |
 | `src/guidePanel.ts` | One guide in one tab: shows the page, writes the answers file, follows links, watches files |
 | `src/guideTree.ts` | Finds the guides and lists them |
-| `src/core/` | The parts without VS Code in them: the answers file, the page preparation, what a link points to |
+| `src/core/` | The parts without VS Code in them: the answers file, the page preparation, links, glob patterns |
 | `media/bridge.js` | Runs inside the guide's page: the stand-in for `localStorage`, the clipboard, the link clicks |
 | `media/icon.svg`, `icon.png` | The icon: the steps of a guide as solder points on a copper trace, two of them done |
 

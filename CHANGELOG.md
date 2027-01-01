@@ -32,6 +32,16 @@ Author: *Claude*
 
 Author: *Claude*
 
+- **0.2.1: the Guides list finds guides in a folder spelled `Docs/guides`** (2027-01-01, Bert: "weatherstation does
+  not see the guides"; WeatherMonitor keeps its seven guides in `Docs/guides`, with a capital D). VS Code's file
+  search takes the case of a pattern literally, also on Windows, so the default pattern `**/docs/guides/**` found
+  nothing there. The extension now asks VS Code for every HTML file and decides itself which ones fit
+  `workspaceGuides.include` and `workspaceGuides.exclude`, without looking at upper and lower case (new
+  `src/core/glob.ts`, with its own tests). A file name that ends in `.HTML` or `.hTmL` is found too, and that first
+  search has no limit on its number of results (both found by Codex in the review: a limit of 20,000 counted the
+  HTML files that are not guides, and only three spellings of the ending were listed). 46 unit tests and the 8
+  checks in the test copy of VS Code pass, one of them with a guide in `Manual/Docs/Guides/Cased.hTmL`. **Seen by Bert
+  (2027-01-01):** WeatherMonitor lists its guides ("Yes, the guides are showing now").
 - **0.1.1: a document opened from a link now appears in the guide's own panel** (2027-01-01, Bert, with screenshots:
   with the guide in the right half of a split view, a click on a README link opened the preview "in the other panel
   as a tab"). The Markdown preview was opened with VS Code's command `markdown.showPreview`, which picks the editor

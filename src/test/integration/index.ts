@@ -128,10 +128,14 @@ export async function run(): Promise<void> {
             },
         ],
         [
-            'the Guides list finds every sample guide',
+            'the Guides list finds every sample guide, also in a folder spelled Docs/Guides',
             async () => {
-                const found = await vscode.workspace.findFiles('**/docs/guides/**/*.{html,htm}');
-                assert.deepEqual(found.map((uri) => path.basename(uri.fsPath)).sort(), ['existing.html', 'linked.html', 'sample.html']);
+                assert.deepEqual((await api.listGuides()).sort(), [
+                    'Manual/Docs/Guides/Cased.hTmL',
+                    'docs/guides/existing.html',
+                    'docs/guides/linked.html',
+                    'docs/guides/sample.html',
+                ]);
                 await vscode.commands.executeCommand('workspaceGuides.refresh');
             },
         ],

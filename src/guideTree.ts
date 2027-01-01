@@ -5,6 +5,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { answersPathFor } from './core/answers';
+import { globToRegExp } from './core/glob';
 import { extractTitle } from './core/html';
 
 export interface GuideEntry {
@@ -32,23 +33,35 @@ function readTitle(fsPath: string): string | undefined {
     }
 }
 
+const DEFAULT_INCLUDE = '**/docs/guides/**/*.{html,htm}';
+/** Every HTML file, in every spelling of the ending: `.html`, `.HTM`, `.hTmL`. */
+const ALL_HTML = '**/*.{[hH][tT][mM],[hH][tT][mM][lL]}';
+
 /** Every guide in the workspace, sorted by title. */
 export async function findGuides(): Promise<GuideEntry[]> {
     const entries: GuideEntry[] = [];
     for (const folder of vscode.workspace.workspaceFolders ?? []) {
         const settings = vscode.workspace.getConfiguration('workspaceGuides', folder.uri);
-        const include = settings.get<string>('include') || '**/docs/guides/**/*.{html,htm}';
-        const exclude = settings.get<string>('exclude') || undefined;
+        const include = globToRegExp(settings.get<string>('include') || DEFAULT_INCLUDE);
+        const excludeSetting = settings.get<string>('exclude') || undefined;
+        const exclude = excludeSetting ? globToRegExp(excludeSetting) : undefined;
+        // VS Code's file search takes the case of a pattern literally (`docs/guides` does not find `Docs/guides`),
+        // so it only collects the HTML files here; which of them are guides is decided without looking at case.
+        // No limit on this search: a limit would count the HTML files that are not guides, and in a large project
+        // the guides could fall outside it.
         const found = await vscode.workspace.findFiles(
-            new vscode.RelativePattern(folder, include),
-            exclude ? new vscode.RelativePattern(folder, exclude) : undefined,
-            2000,
+            new vscode.RelativePattern(folder, ALL_HTML),
+            excludeSetting ? new vscode.RelativePattern(folder, excludeSetting) : undefined,
         );
         for (const uri of found) {
+            const relativePath = path.relative(folder.uri.fsPath, uri.fsPath).split(path.sep).join('/');
+            if (!include.test(relativePath) || exclude?.test(relativePath)) {
+                continue;
+            }
             entries.push({
                 uri,
                 title: readTitle(uri.fsPath) ?? path.basename(uri.fsPath),
-                relativePath: path.relative(folder.uri.fsPath, uri.fsPath).split(path.sep).join('/'),
+                relativePath,
                 hasAnswers: fs.existsSync(answersPathFor(uri.fsPath)),
             });
         }

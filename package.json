@@ -2,7 +2,7 @@
   "name": "workspace-guides",
   "displayName": "Workspace Guides",
   "description": "Open the interactive HTML guides that live in your project in a VS Code tab. Ticks and answers are stored as text next to the guide, so they can go into git.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "BerrevoetsSystems",
   "icon": "media/icon.png",
   "private": true,
@@ -188,13 +188,13 @@
           "type": "string",
           "default": "**/docs/guides/**/*.{html,htm}",
           "scope": "resource",
-          "markdownDescription": "Which HTML files are listed as guides in the **Guides** view: a glob pattern, relative to each workspace folder. Any other HTML file can still be opened with **Open as Guide**."
+          "markdownDescription": "Which HTML files are listed as guides in the **Guides** view: a glob pattern, relative to each workspace folder. Upper and lower case make no difference: `docs/guides` also finds `Docs/Guides`. Any other HTML file can still be opened with **Open as Guide**."
         },
         "workspaceGuides.exclude": {
           "type": "string",
           "default": "**/{node_modules,.git,bin,obj,out,dist,build}/**",
           "scope": "resource",
-          "markdownDescription": "Folders that are skipped when looking for guides: a glob pattern."
+          "markdownDescription": "Folders that are skipped when looking for guides: a glob pattern. Upper and lower case make no difference."
         }
       }
     }

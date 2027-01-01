@@ -46,7 +46,7 @@ belong: a Markdown file to VS Code's Markdown preview, another HTML file to a gu
 - **Who uses it:** Bert, for the guides in his hardware and software projects (FilamentScale has twelve). Later other
   developers: it is meant for the Visual Studio Marketplace. So nothing in it may assume Bert's projects, folder
   names or brand; his conventions arrive through settings and defaults only.
-- **State:** active. Version 0.2.0 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
+- **State:** active. Version 0.2.1 (2027-01-01); installed from its `.vsix` file in VS Code on Bert's PCKantoor, not
   published yet. What a release still needs is in README *Before a Marketplace release* (publisher id, licence, icon).
 - **Identity:** `BerrevoetsSystems.workspace-guides`. `BerrevoetsSystems` is Bert's existing Marketplace publisher
   (his Visual Studio extension Git Info Extension is published under it, with trusted publishing and no stored
@@ -64,7 +64,7 @@ Node.js 22 or newer and npm. VS Code itself runs extensions on its own Node (24 
 ```bash
 npm install                 # once
 npm run compile             # tsc: src/ -> out/
-npm test                    # compile + 37 unit tests in plain Node (node --test), a few seconds
+npm test                    # compile + 46 unit tests in plain Node (node --test), a few seconds
 npm run test:integration    # compile + 8 checks in a separate copy of VS Code
 npm run package             # build/workspace-guides-<version>.vsix
 npx markdownlint-cli2 "**/*.md"
@@ -89,6 +89,7 @@ npx markdownlint-cli2 "**/*.md"
 | `src/core/answers.ts` | The answers file: path, text format, load, save |
 | `src/core/html.ts` | `prepareGuideHtml()`: the additions to the page's head; title; security policy |
 | `src/core/links.ts` | `classifyLink()`: what a link in a guide points to |
+| `src/core/glob.ts` | `globToRegExp()`: the include and exclude patterns, matched without looking at case |
 | `media/bridge.js` | The script that runs inside the guide's page (plain JavaScript, not compiled) |
 | `media/icon.svg` | The icon's drawing, the source; `npm run icon` (`tools/make-icon.js`) makes `media/icon.png` from it |
 | `src/test/unit/` | Unit tests, `node:test`; `bridge.test.ts` runs `bridge.js` in a stand-in page (`node:vm`) |
@@ -119,6 +120,11 @@ npx markdownlint-cli2 "**/*.md"
   in the guide's group, with a message; that path is not covered by a test. The integration test checks the group
   and the fragment; that the preview really scrolls to the heading
   can only be seen by a person (Bert saw it with 0.1.1).
+- **`vscode.workspace.findFiles` takes the case of a pattern literally, on Windows too:** `**/docs/guides/**` does
+  not find `Docs/guides` (Bert's WeatherMonitor, 0.2.0). So `findGuides()` asks VS Code only for every HTML file and
+  matches `workspaceGuides.include` / `exclude` itself with `core/glob.ts`, ignoring case. Do not hand the include
+  pattern to `findFiles` again. That first search has no result limit (a limit would count the HTML files that are
+  not guides) and spells the ending with character sets, `[hH][tT][mM][lL]`, so `.hTmL` is found too.
 - **The page gets a `<base href>`** to its folder, so relative pictures and styles load. With a base, `href="#id"`
   no longer means "this page": that is why the bridge scrolls to the target itself.
 - **Storage maps are built with `Object.fromEntries` / `Object.create(null)`,** never `map[key] = value` on a plain

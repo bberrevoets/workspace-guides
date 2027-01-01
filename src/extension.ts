@@ -14,6 +14,8 @@ export interface WorkspaceGuidesApi {
     openGuides(): string[];
     /** Writes every answer that is still waiting to be written. */
     flush(): void;
+    /** The guides the Guides view lists, as paths inside their workspace folder with forward slashes. */
+    listGuides(): Promise<string[]>;
 }
 
 let panels: GuidePanels | undefined;
@@ -168,6 +170,7 @@ export function activate(context: vscode.ExtensionContext): WorkspaceGuidesApi {
     return {
         openGuides: () => guidePanels.openGuides(),
         flush: () => guidePanels.flush(),
+        listGuides: async () => (await findGuides()).map((guide) => guide.relativePath),
     };
 }
 
