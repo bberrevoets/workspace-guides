@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_95c0d9b77b55ad::t_3772f8d31ba9b7 42-45
+tools/playground.js
+  s_95c0d9b77b55ad::t_6f346268134a48 13-19,23
+AGENTS.md
+  s_95c0d9b77b55ad::t_d50d552738e167 160-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de2fb7163e234847f9a69802316d729e396009d4",
+  "prompts": {},
+  "sessions": {
+    "s_95c0d9b77b55ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "854ed12f-4c34-49fd-ad8e-c7f66ecf6135",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
