@@ -1,0 +1,35 @@
+package.json
+  s_95c0d9b77b55ad::t_b686e6de20d1a0 209-210
+.vscode/tasks.json
+  s_95c0d9b77b55ad::t_2e9ed040c35ac0 10-16
+AGENTS.md
+  s_95c0d9b77b55ad::t_315f4781cbe9ec 155-162
+  s_95c0d9b77b55ad::t_bc7ca00ba343f2 98-99
+  s_95c0d9b77b55ad::t_b94736db3944a6 78-80
+README.md
+  s_95c0d9b77b55ad::t_6916373eaa98d1 147
+  s_95c0d9b77b55ad::t_e065318e85cb9b 150-152
+.vscode/launch.json
+  s_95c0d9b77b55ad::t_d736daa3235d04 8,10
+CHANGELOG.md
+  s_95c0d9b77b55ad::t_e38fbb1e6472e2 35
+  s_95c0d9b77b55ad::t_039707aa9fb63c 36-40
+tools/playground.js
+  s_95c0d9b77b55ad::t_94b5d1df7c196b 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d75b0300e643a6f145d827abc0594cca0ade390",
+  "prompts": {},
+  "sessions": {
+    "s_95c0d9b77b55ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "854ed12f-4c34-49fd-ad8e-c7f66ecf6135",
+        "model": "unknown"
+      },
+      "human_author": "B.N. Berrevoets <bert@berrevoets.net>"
+    }
+  }
+}
