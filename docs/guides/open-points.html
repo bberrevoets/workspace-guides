@@ -131,11 +131,11 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
   HOW THIS PAGE IS KEPT (for Claude and other agents; Bert asked for this page on 2027-01-01: "create the open-points
   guide here"; the model is docs/guides/open-points.html of FilamentScale)
 
-  - One <li data-id="OP-nn"> per open point, inside the <ol data-group="A".."F"> of what the point waits for.
+  - One <li data-id="OP-nn"> per open point, inside the <ol data-group="A".."G"> of what the point waits for.
       data-who    bert | claude | both | event   (event: nobody can act, it has to arrive or happen)
       data-since  the day the point opened, YYYY-MM-DD
       data-ask    optional: a question to Bert; the page then shows a field for his answer
-  - A new point gets the next free number, and a number is never used again. NEXT FREE: OP-23.
+  - A new point gets the next free number, and a number is never used again. NEXT FREE: OP-24.
     Write it as a short story in plain words: what it is, why it matters, when it is done. Say what a thing is the
     first time it comes up. A point from the hand-over or from notes, and not checked in the code, says so.
   - A point that moves on (a decision is made, so the work can start) moves to the list of what it waits for now
@@ -170,9 +170,9 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
       <svg viewBox="0 0 820 276" role="img" aria-labelledby="map-title map-desc">
         <title id="map-title">What the open points wait for</title>
         <desc id="map-desc">A chain of two groups leads to the goal: your decisions, then the release work, then the
-          extension in the Marketplace. Four other groups stand beside the chain: points that can be done now,
-          points that need another machine, points that were never tried, and points that were offered but not
-          asked for.</desc>
+          extension in the Marketplace. Five other groups stand beside the chain: points that can be done now,
+          points that need another machine, points that were never tried, points that were offered but not
+          asked for, and points that wait for somebody outside this project.</desc>
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
             <path d="M0 0 L10 5 L0 10 z" class="arrowhead"/>
@@ -203,28 +203,34 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
 
         <text x="10" y="162" class="cap">Beside the road: these wait for nothing above</text>
         <a href="#grp-A"><g class="box now" transform="translate(10,174)">
-          <rect width="170" height="92" rx="8"/>
+          <rect width="150" height="92" rx="8"/>
           <circle cx="24" cy="24" r="13" class="badge"/><text x="24" y="29" class="letter">A</text>
           <text x="46" y="21" class="t">Can be done</text><text x="46" y="37" class="t">now</text>
           <text x="14" y="78" class="num" data-count="A">0</text><text x="56" y="78" class="lbl">open</text>
         </g></a>
-        <a href="#grp-D"><g class="box" transform="translate(220,174)">
-          <rect width="170" height="92" rx="8"/>
+        <a href="#grp-D"><g class="box" transform="translate(172,174)">
+          <rect width="150" height="92" rx="8"/>
           <circle cx="24" cy="24" r="13" class="badge"/><text x="24" y="29" class="letter">D</text>
           <text x="46" y="21" class="t">On another</text><text x="46" y="37" class="t">machine</text>
           <text x="14" y="78" class="num" data-count="D">0</text><text x="56" y="78" class="lbl">open</text>
         </g></a>
-        <a href="#grp-E"><g class="box" transform="translate(430,174)">
-          <rect width="170" height="92" rx="8"/>
+        <a href="#grp-E"><g class="box" transform="translate(335,174)">
+          <rect width="150" height="92" rx="8"/>
           <circle cx="24" cy="24" r="13" class="badge"/><text x="24" y="29" class="letter">E</text>
           <text x="46" y="21" class="t">Never tried,</text><text x="46" y="37" class="t">nothing waits</text>
           <text x="14" y="78" class="num" data-count="E">0</text><text x="56" y="78" class="lbl">open</text>
         </g></a>
-        <a href="#grp-F"><g class="box" transform="translate(640,174)">
-          <rect width="170" height="92" rx="8"/>
+        <a href="#grp-F"><g class="box" transform="translate(497,174)">
+          <rect width="150" height="92" rx="8"/>
           <circle cx="24" cy="24" r="13" class="badge"/><text x="24" y="29" class="letter">F</text>
           <text x="46" y="21" class="t">Offered,</text><text x="46" y="37" class="t">not asked for</text>
           <text x="14" y="78" class="num" data-count="F">0</text><text x="56" y="78" class="lbl">open</text>
+        </g></a>
+        <a href="#grp-G"><g class="box" transform="translate(660,174)">
+          <rect width="150" height="92" rx="8"/>
+          <circle cx="24" cy="24" r="13" class="badge"/><text x="24" y="29" class="letter">G</text>
+          <text x="46" y="21" class="t">Waits for</text><text x="46" y="37" class="t">someone else</text>
+          <text x="14" y="78" class="num" data-count="G">0</text><text x="56" y="78" class="lbl">open</text>
         </g></a>
       </svg>
     </div>
@@ -484,6 +490,30 @@ textarea#copyout { min-height: 12em; font: 400 13px/18px var(--font-mono); }
           <div class="why"><b>Done when</b>You said yes or no.</div>
           <div class="why"><b>More</b><a href="../../README.md#writing-a-guide">README, Writing a guide</a></div>
           <div class="meta"><span class="chip who">You decide</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
+    </ol>
+  </section>
+
+  <section id="grp-G" class="group" aria-labelledby="grp-G-h">
+    <h2 id="grp-G-h"><span class="gl">G</span>Waits for someone else<span class="gc" data-count="G"></span></h2>
+    <p>Nothing to do here for you or for Claude: each point waits for something outside this project. Claude
+      looks whether it has happened when it works in that corner. To see this list, set "Who acts" to Everyone.</p>
+    <ol class="items" data-group="G">
+      <li data-id="OP-23" data-who="event" data-since="2027-01-01"><input type="checkbox" aria-label="OP-23 settled">
+        <div><div class="title"><span class="n">OP-23</span><span class="text">Take the forced version of <code>minimatch</code> out again</span></div>
+          <div class="why"><b>What</b><code>npm run package</code> uses Microsoft's packaging tool,
+            <code>@vscode/vsce</code>. That tool brings along a small library, <code>minimatch</code>, which
+            tells whether a file name fits a pattern such as <code>docs/**</code>. On 2027-01-01 GitHub
+            reported two known faults in the version the tool asks for (10.x); they are repaired only from
+            11.0.8 on. The tool's newest release, 4.1.1, still asks for 10.x, so <code>package.json</code> now
+            forces version 11 on it with a block named <code>overrides</code>. That is a patch of ours on
+            somebody else's tool, and it should not stay longer than needed. A trial version of the tool
+            (4.1.2-15) already asks for 11 by itself.</div>
+          <div class="why"><b>Done when</b>A release of the tool newer than 4.1.1 asks for <code>minimatch</code>
+            11 (<code>npm view @vscode/vsce version dependencies.minimatch</code> shows both). Claude then
+            updates the tool, takes the <code>overrides</code> block out, and checks that
+            <code>npm audit</code> stays clean and the package holds the same files.</div>
+          <div class="why"><b>More</b><a href="../../CHANGELOG.md">CHANGELOG, Security</a></div>
+          <div class="meta"><span class="chip who">Waits for Microsoft</span><span class="chip">Open since 2027-01-01</span><span class="chip when"></span></div></div></li>
     </ol>
   </section>
 

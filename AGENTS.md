@@ -151,8 +151,15 @@ npx markdownlint-cli2 "**/*.md"
 - **`webview.html` set to the same text does not reload the page.** A forced reload adds a counter comment.
 - **`@types/vscode` must not be newer than `engines.vscode`** (the packaging tool refuses), and `@types/node` stays
   at 22, the Node of the oldest VS Code the extension supports.
-- **`npm audit` reports `minimatch` (moderate) through `@vscode/vsce`:** the packaging tool, not part of the extension.
-  The extension has no runtime dependencies; keep it that way unless there is a strong reason.
+- **`package.json` forces `minimatch` 11 on the packaging tool** (`overrides`, 2027-01-01). `@vscode/vsce` 4.1.1 asks
+  for `minimatch` 10.x, which has two known faults (Dependabot alerts 1 and 2, GHSA-g3hv-75wg-m249 and
+  GHSA-c859-jr93-m5j4) that are repaired only from 11.0.8 on; there is no repaired 10.x. Do not run
+  `npm audit fix --force` for such a report: it goes back to vsce 3.9.1, and the release plan publishes with
+  `vsce publish --oidc` (README *Before a Marketplace release*). `minimatch` is what applies `.vscodeignore`, so after
+  a change to it or to vsce, compare `npx vsce ls` with the package's file list in *Repository Layout*. Take the
+  override out when a vsce release asks for `minimatch` 11 itself (OP-23 on the open-points page).
+- **The extension has no runtime dependencies;** keep it that way unless there is a strong reason. Everything in
+  `package.json` is a development tool, `minimatch` included: none of it is in the package.
 - **The icon is a PNG in Git LFS** (`media/icon.png`, 256 × 256): the Marketplace refuses an SVG as icon. Change
   `media/icon.svg`, run `npm run icon`, commit both. The drawing and `tools/` stay out of the package
   (`.vscodeignore`). A clone or a CI checkout without LFS has a pointer file in its place and packages a broken icon.
